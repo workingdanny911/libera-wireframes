@@ -232,7 +232,7 @@
     margin: 4px 0;
   }
 
-  .msg-row { display: flex; align-items: flex-end; gap: 10px; }
+  .msg-row { display: flex; align-items: flex-start; gap: 10px; }
   .msg-row.right { justify-content: flex-start; }
   .msg-row .av {
     width: 32px; height: 32px; border-radius: 50%;
@@ -243,19 +243,17 @@
   .msg-row .who-name { font-size: 11px; color: #6E7681; padding-left: 4px; }
 
   .bubble {
-    background: #F1F3F5;
-    padding: 10px 14px;
-    border-radius: 14px;
-    border-top-left-radius: 4px;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
     font-size: 13px;
     line-height: 1.55;
     color: #1F2328;
-    max-width: 520px;
+    max-width: 620px;
   }
   .msg-row.right .bubble {
-    background: #F1F3F5;
-    border-top-left-radius: 4px;
-    border-top-right-radius: 14px;
+    background: transparent;
+    border-radius: 0;
   }
   .msg-row.right::before {
     content: "";
@@ -819,7 +817,7 @@
 
 <div class="legend">
   <div class="row">
-    <div class="item"><div class="swatch" style="background:#F1F3F5;"></div>Slack 메시지 행</div>
+    <div class="item"><div class="swatch" style="background:#FFF; border-color:#D1D5DB;"></div>Slack 메시지 행</div>
     <div class="item"><div class="swatch" style="background:#F4EDFF; border-color:#5E27F0;"></div>선택된 시작 메시지</div>
     <div class="item"><div class="swatch" style="background:#FEF3C7; border-color:#F0E2A8;"></div>공지</div>
     <div class="item"><div class="swatch" style="background:#FFF; border:1.5px dashed #EF4444;"></div>선택 모드 border</div>
@@ -1625,7 +1623,7 @@
           </div>
         </div>
         <div class="tp-body">
-          <!-- 쓰레드 시작 메시지 (메인 채팅 말풍선과 시각 동일) -->
+          <!-- 쓰레드 시작 메시지 (메인 채팅 메시지 행과 시각 동일) -->
           <div class="msg-row right">
             <div class="stack">
               <div class="who-name" style="text-align:right;">Chloe · 오전 10:42</div>

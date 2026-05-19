@@ -227,7 +227,7 @@
     padding: 2px 12px; background: #F4F5F7; border-radius: 10px;
     margin: 4px 0;
   }
-  .msg-row { display: flex; align-items: flex-end; gap: 10px; position: relative; }
+  .msg-row { display: flex; align-items: flex-start; gap: 10px; position: relative; }
   .msg-row.right { justify-content: flex-start; }
   .msg-row .av {
     width: 32px; height: 32px; border-radius: 50%;
@@ -237,19 +237,17 @@
   .msg-row.right .stack { align-items: flex-start; }
   .msg-row .who-name { font-size: 11px; color: #6E7681; padding-left: 4px; }
   .bubble {
-    background: #F1F3F5;
-    padding: 10px 14px;
-    border-radius: 14px;
-    border-top-left-radius: 4px;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
     font-size: 13px; line-height: 1.55;
     color: #1F2328;
-    max-width: 520px;
+    max-width: 620px;
     position: relative;
   }
   .msg-row.right .bubble {
-    background: #F1F3F5;
-    border-top-left-radius: 4px;
-    border-top-right-radius: 14px;
+    background: transparent;
+    border-radius: 0;
   }
   .msg-row.right::before {
     content: "";
@@ -276,28 +274,31 @@
   .meta-line.read { color: #2563EB; }
 
   /* ---------- Hover action bar over message ---------- */
-  .msg-row.hover .bubble {
-    box-shadow: 0 0 0 2px #5E27F0;
+  .msg-row.hover {
+    background: #F8F8F8;
+    border-radius: 6px;
+    margin: -2px -8px;
+    padding: 2px 8px;
   }
   .msg-action-bar {
     position: absolute;
-    top: -16px; right: 0;
+    top: -18px; right: 8px;
     background: #FFF;
-    border: 1px solid #1F2328;
-    border-radius: 18px;
-    padding: 4px 6px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    padding: 2px;
     display: flex; gap: 2px;
     z-index: 10;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
   }
   .msg-action-bar .ab {
-    width: 26px; height: 26px;
+    width: 28px; height: 28px;
     display: flex; align-items: center; justify-content: center;
-    border-radius: 50%;
+    border-radius: 6px;
     font-size: 13px; color: #4B5563;
     background: #FFF;
   }
-  .msg-action-bar .ab.active { background: #F4EDFF; color: #5E27F0; }
+  .msg-action-bar .ab.active { background: #F4F5F7; color: #1F2328; }
 
   /* ---------- ⋯ 메뉴 dropdown (Screen 06) ---------- */
   .menu-pop {
@@ -457,10 +458,9 @@
   }
   .parent-msg .who-line .nm { color: #1F2328; font-weight: 600; }
   .parent-msg .bbl-parent {
-    background: #F1F3F5;
-    padding: 10px 12px;
-    border-radius: 12px;
-    border-top-left-radius: 4px;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
     font-size: 13px; line-height: 1.55;
     color: #1F2328;
   }
@@ -508,22 +508,21 @@
     background: #FFF;
   }
 
-  /* Compact reply bubble */
-  .cmt { display: flex; gap: 8px; }
+  /* Compact reply row */
+  .cmt { display: flex; align-items: flex-start; gap: 8px; }
   .cmt.right { justify-content: flex-start; }
   .cmt .av { width: 24px; height: 24px; border-radius: 50%; background: #D1D5DB; flex-shrink: 0; }
   .cmt .stack { display: flex; flex-direction: column; max-width: 78%; gap: 2px; }
   .cmt.right .stack { align-items: flex-start; }
   .cmt .who-name { font-size: 10px; color: #6E7681; padding: 0 4px; }
   .cmt .bbl {
-    background: #F1F3F5; padding: 8px 10px;
-    border-radius: 10px; border-top-left-radius: 4px;
+    background: transparent; padding: 0;
+    border-radius: 0;
     font-size: 12px; color: #1F2328; line-height: 1.45;
   }
   .cmt.right .bbl {
-    background: #F1F3F5;
-    border-top-left-radius: 4px;
-    border-top-right-radius: 10px;
+    background: transparent;
+    border-radius: 0;
   }
   .cmt.right::before {
     content: "";
@@ -770,8 +769,7 @@
 
 <div class="legend">
   <div class="row">
-    <div class="item"><div class="swatch" style="background:#F1F3F5;"></div>상대 메시지 / 답글</div>
-    <div class="item"><div class="swatch" style="background:#F1F3F5;"></div>Slack 메시지 / 답글</div>
+    <div class="item"><div class="swatch" style="background:#FFF; border-color:#D1D5DB;"></div>Slack 메시지 / 답글</div>
     <div class="item"><div class="swatch" style="background:#F4EDFF; border-color:#5E27F0;"></div>쓰레드 강조 (hover 액션 · 수식 · math region)</div>
     <div class="item"><div class="swatch" style="background:#FFFBEB; border-color:#B45309;"></div>공지 (Screen 08 detail variant)</div>
   </div>
@@ -994,7 +992,7 @@
       </div>
     </div>
   </div>
-  <p class="desc">패널 슬라이드-인 직후 (200ms ease-out). 쓰레드 시작 메시지 = 메인 채팅 말풍선과 시각 동일 (typography · 색상 · 리액션 원형 그대로). 빈 상태 placeholder "이 쓰레드에 첫 답글을 남겨보세요" (spec §3.5.4). 답글 composer 는 메인 composer 의 축약 버전 — B · I · 🔗 · fx · 📎 · 😊 미니 toolbar 포함.</p>
+  <p class="desc">패널 슬라이드-인 직후 (200ms ease-out). 쓰레드 시작 메시지 = 메인 채팅 메시지 행과 시각 동일 (typography · 색상 · 리액션 원형 그대로). 빈 상태 placeholder "이 쓰레드에 첫 답글을 남겨보세요" (spec §3.5.4). 답글 composer 는 메인 composer 의 축약 버전 — B · I · 🔗 · fx · 📎 · 😊 미니 toolbar 포함.</p>
 </div>
 
 <!-- ============================================================
@@ -1591,7 +1589,7 @@
       </div>
     </div>
   </div>
-  <p class="desc">D4.2 — 쓰레드 패널 안의 메시지는 메인 채팅 말풍선과 <b>완전히 같은 형태</b>. 인라인 수식 · 블록 수식 · 코드 블록 · 첨부 파일 · 이미지 모두 채팅 원형 그대로 노출 (max-width 만 패널 폭에 맞춤). 패널 길이가 늘어나면 detail-head sticky top + reply-composer sticky bottom 사이가 스크롤된다 (codex #2 구조 수정 반영).</p>
+  <p class="desc">D4.2 — 쓰레드 패널 안의 메시지는 메인 채팅 메시지 행과 <b>완전히 같은 형태</b>. 인라인 수식 · 블록 수식 · 코드 블록 · 첨부 파일 · 이미지 모두 채팅 원형 그대로 노출 (max-width 만 패널 폭에 맞춤). 패널 길이가 늘어나면 detail-head sticky top + reply-composer sticky bottom 사이가 스크롤된다 (codex #2 구조 수정 반영).</p>
 </div>
 
 <!-- ============================================================

@@ -285,7 +285,7 @@
     padding: 2px 12px; background: #F4F5F7; border-radius: 10px;
     margin: 4px 0;
   }
-  .msg-row { display: flex; align-items: flex-end; gap: 10px; position: relative; }
+  .msg-row { display: flex; align-items: flex-start; gap: 10px; position: relative; }
   .msg-row.right { justify-content: flex-start; }
   .msg-row .av {
     width: 32px; height: 32px; border-radius: 50%;
@@ -295,19 +295,17 @@
   .msg-row.right .stack { align-items: flex-start; }
   .msg-row .who-name { font-size: 11px; color: #6E7681; padding-left: 4px; }
   .bubble {
-    background: #F1F3F5;
-    padding: 10px 14px;
-    border-radius: 14px;
-    border-top-left-radius: 4px;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
     font-size: 13px; line-height: 1.55;
     color: #1F2328;
-    max-width: 520px;
+    max-width: 620px;
     position: relative;
   }
   .msg-row.right .bubble {
-    background: #F1F3F5;
-    border-top-left-radius: 4px;
-    border-top-right-radius: 14px;
+    background: transparent;
+    border-radius: 0;
   }
   .msg-row.right::before {
     content: "";
@@ -324,28 +322,31 @@
   .meta-line.read { color: #2563EB; }
 
   /* ---------- Hover action bar over message ---------- */
-  .msg-row.hover .bubble {
-    box-shadow: 0 0 0 2px #2563EB;
+  .msg-row.hover {
+    background: #F8F8F8;
+    border-radius: 6px;
+    margin: -2px -8px;
+    padding: 2px 8px;
   }
   .msg-action-bar {
     position: absolute;
-    top: -16px; right: 0;
+    top: -18px; right: 8px;
     background: #FFF;
-    border: 1px solid #1F2328;
-    border-radius: 18px;
-    padding: 4px 6px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    padding: 2px;
     display: flex; gap: 2px;
     z-index: 10;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
   }
   .msg-action-bar .ab {
-    width: 26px; height: 26px;
+    width: 28px; height: 28px;
     display: flex; align-items: center; justify-content: center;
-    border-radius: 50%;
+    border-radius: 6px;
     font-size: 13px; color: #4B5563;
     background: #FFF;
   }
-  .msg-action-bar .ab.active { background: #FFE89A; }
+  .msg-action-bar .ab.active { background: #F4F5F7; color: #1F2328; }
 
   /* ---------- Message context dropdown ---------- */
   .ctx-menu {
@@ -654,20 +655,19 @@
   }
 
   /* Compact comment bubble (in narrow side panel) */
-  .cmt { display: flex; gap: 8px; }
+  .cmt { display: flex; align-items: flex-start; gap: 8px; }
   .cmt.right { justify-content: flex-start; }
   .cmt .av { width: 24px; height: 24px; border-radius: 50%; background: #D1D5DB; flex-shrink: 0; }
   .cmt .stack { display: flex; flex-direction: column; max-width: 75%; gap: 2px; }
   .cmt.right .stack { align-items: flex-start; }
   .cmt .who-name { font-size: 10px; color: #6E7681; padding: 0 4px; }
   .cmt .bbl {
-    background: #F1F3F5; padding: 8px 10px;
-    border-radius: 10px; border-top-left-radius: 4px;
+    background: transparent; padding: 0;
+    border-radius: 0;
     font-size: 12px; color: #1F2328; line-height: 1.4;
   }
   .cmt.right .bbl {
-    background: #F1F3F5; border-top-left-radius: 4px;
-    border-top-right-radius: 10px;
+    background: transparent; border-radius: 0;
   }
   .cmt.right::before {
     content: "";
@@ -748,8 +748,7 @@
     <div class="item"><div class="dot-cat cat-material"></div>자료</div>
     <div class="item"><div class="dot-cat cat-info"></div>안내</div>
     <div class="item"><div class="dot-cat cat-urgent"></div>긴급</div>
-    <div class="item"><div class="swatch" style="background:#F1F3F5;"></div>상대 메시지/댓글</div>
-    <div class="item"><div class="swatch" style="background:#F1F3F5;"></div>Slack 메시지/댓글</div>
+    <div class="item"><div class="swatch" style="background:#FFF; border-color:#D1D5DB;"></div>Slack 메시지/댓글</div>
   </div>
   <div style="margin-top:10px; font-size:11px; color:#6E7681; line-height:1.7;">
     • 공지 막대 좌측의 <b>색상 점</b>은 카테고리 ・ 우측에는 <b>D-day</b>(만료 카운트다운) + <b>💬 N</b>(댓글 카운트) ・ 다건일 땐 "공지 N건 모두 보기 ▾".

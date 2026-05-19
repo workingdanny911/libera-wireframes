@@ -260,7 +260,7 @@
     padding: 2px 12px; background: #F4F5F7; border-radius: 10px;
     margin: 4px 0;
   }
-  .msg-row { display: flex; align-items: flex-end; gap: 10px; position: relative; }
+  .msg-row { display: flex; align-items: flex-start; gap: 10px; position: relative; }
   .msg-row.right { justify-content: flex-start; }
   .msg-row .av {
     width: 32px; height: 32px; border-radius: 50%;
@@ -270,19 +270,17 @@
   .msg-row.right .stack { align-items: flex-start; }
   .msg-row .who-name { font-size: 11px; color: #6E7681; padding-left: 4px; }
   .bubble {
-    background: #F1F3F5;
-    padding: 10px 14px;
-    border-radius: 14px;
-    border-top-left-radius: 4px;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
     font-size: 13px; line-height: 1.55;
     color: #1F2328;
-    max-width: 520px;
+    max-width: 620px;
     position: relative;
   }
   .msg-row.right .bubble {
-    background: #F1F3F5;
-    border-top-left-radius: 4px;
-    border-top-right-radius: 14px;
+    background: transparent;
+    border-radius: 0;
   }
   .msg-row.right::before {
     content: "";
@@ -780,21 +778,20 @@
     border-radius: 8px;
     background: #FFF;
   }
-  .cmt { display: flex; gap: 8px; }
+  .cmt { display: flex; align-items: flex-start; gap: 8px; }
   .cmt.right { justify-content: flex-start; }
   .cmt .av { width: 24px; height: 24px; border-radius: 50%; background: #D1D5DB; flex-shrink: 0; }
   .cmt .stack { display: flex; flex-direction: column; max-width: 78%; gap: 2px; }
   .cmt.right .stack { align-items: flex-start; }
   .cmt .who-name { font-size: 10px; color: #6E7681; padding: 0 4px; }
   .cmt .bbl {
-    background: #F1F3F5; padding: 8px 10px;
-    border-radius: 10px; border-top-left-radius: 4px;
+    background: transparent; padding: 0;
+    border-radius: 0;
     font-size: 12px; color: #1F2328; line-height: 1.45;
   }
   .cmt.right .bbl {
-    background: #F1F3F5;
-    border-top-left-radius: 4px;
-    border-top-right-radius: 10px;
+    background: transparent;
+    border-radius: 0;
   }
   .cmt.right::before {
     content: "";
@@ -1113,7 +1110,7 @@
     <div class="item"><b>역할</b></div>
     <div class="item"><div class="swatch" style="background:#2563EB; border-color:#1E40AF;"></div>컨설턴트 (C)</div>
     <div class="item"><div class="swatch" style="background:#16A34A; border-color:#15803D;"></div>학생 (S)</div>
-    <div class="item"><div class="swatch" style="background:#F1F3F5;"></div>Slack 메시지</div>
+    <div class="item"><div class="swatch" style="background:#FFF; border-color:#D1D5DB;"></div>Slack 메시지</div>
   </div>
   <div class="row" style="margin-bottom:8px;">
     <div class="item"><b>BlockKit thin bar</b> (좌측 4px)</div>

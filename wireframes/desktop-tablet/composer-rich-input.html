@@ -102,14 +102,14 @@
 
   .messages { flex: 1; overflow: hidden; padding: 18px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFF; position: relative; }
   .day-sep { align-self: center; font-size: 10px; color: #8B919A; padding: 2px 12px; background: #F4F5F7; border-radius: 10px; margin: 4px 0; }
-  .msg-row { display: flex; align-items: flex-end; gap: 10px; }
+  .msg-row { display: flex; align-items: flex-start; gap: 10px; }
   .msg-row.right { justify-content: flex-start; }
   .msg-row .av { width: 32px; height: 32px; border-radius: 50%; background: #D1D5DB; flex-shrink: 0; }
   .msg-row .stack { display: flex; flex-direction: column; max-width: 68%; gap: 4px; }
   .msg-row.right .stack { align-items: flex-start; }
   .msg-row .who-name { font-size: 11px; color: #6E7681; padding-left: 4px; }
-  .bubble { background: #F1F3F5; padding: 10px 14px; border-radius: 14px; border-top-left-radius: 4px; font-size: 13px; line-height: 1.55; color: #1F2328; max-width: 520px; }
-  .msg-row.right .bubble { background: #F1F3F5; border-top-left-radius: 4px; border-top-right-radius: 14px; }
+  .bubble { background: transparent; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.55; color: #1F2328; max-width: 620px; }
+  .msg-row.right .bubble { background: transparent; border-radius: 0; }
   .msg-row.right::before {
     content: "";
     width: 32px; height: 32px; border-radius: 50%;
