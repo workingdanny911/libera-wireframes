@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>채팅 UI 와이어프레임 — 시나리오 1</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 32px 80px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: #FAFAFA;
+    color: #222;
+  }
+  h1 { font-size: 22px; margin: 0 0 4px; font-weight: 600; }
+  .subtitle { font-size: 13px; color: #888; margin: 0 0 32px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 28px 24px;
+    max-width: 1500px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+  }
+  .card .label {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .card .label b { color: #111; font-weight: 600; }
+  .frame {
+    width: 100%;
+    max-width: 360px;
+    height: 720px;
+    background: #FFFFFF;
+    border: 1px solid #222;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .card .desc {
+    font-size: 11px;
+    color: #888;
+    margin-top: 8px;
+    line-height: 1.5;
+    max-width: 360px;
+  }
+
+  /* ---------- Common chat parts ---------- */
+  .topbar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #DDD;
+    background: #F5F5F5;
+    height: 48px;
+    flex-shrink: 0;
+  }
+  .topbar .back { width: 18px; height: 18px; border: 1px solid #888; border-radius: 4px; }
+  .topbar .avatar { width: 28px; height: 28px; border-radius: 50%; background: #D0D0D0; position: relative; }
+  .topbar .avatar.online::after {
+    content: ""; position: absolute; right: -1px; bottom: -1px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #4CAF50; border: 2px solid #F5F5F5;
+  }
+  .topbar .avatar.offline::after {
+    content: ""; position: absolute; right: -1px; bottom: -1px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #BBB; border: 2px solid #F5F5F5;
+  }
+  .topbar .who { display: flex; flex-direction: column; }
+  .topbar .who .name { font-size: 13px; font-weight: 600; }
+  .topbar .who .status { font-size: 10px; color: #888; }
+  .topbar .menu { margin-left: auto; display: flex; gap: 6px; }
+  .topbar .menu div { width: 18px; height: 18px; border: 1px solid #888; border-radius: 3px; font-size: 10px; display: flex; align-items: center; justify-content: center; color: #555; }
+
+  .notice {
+    padding: 8px 12px; background: #FFF8E1; border-bottom: 1px solid #E5DDB6;
+    font-size: 11px; color: #6A5A1A; display: flex; align-items: center; gap: 6px;
+  }
+  .notice .pin { width: 10px; height: 10px; border: 1px solid #B79900; border-radius: 50%; }
+
+  .messages {
+    flex: 1;
+    overflow: hidden;
+    padding: 14px 12px;
+    background: #FFF;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+
+  .msg-row { display: flex; align-items: flex-end; gap: 6px; }
+  .msg-row.right { justify-content: flex-end; }
+  .msg-row .av { width: 24px; height: 24px; border-radius: 50%; background: #D0D0D0; flex-shrink: 0; }
+  .msg-row .stack { display: flex; flex-direction: column; max-width: 70%; gap: 2px; }
+  .msg-row.right .stack { align-items: flex-end; }
+
+  .bubble {
+    background: #EEEEEE;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border-top-left-radius: 4px;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #333;
+  }
+  .msg-row.right .bubble {
+    background: #FFE6A1;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 4px;
+  }
+  .bubble .reply-quote {
+    border-left: 2px solid #999;
+    padding-left: 6px;
+    margin-bottom: 4px;
+    font-size: 10px;
+    color: #777;
+    background: rgba(0,0,0,0.03);
+    padding: 4px 6px;
+    border-radius: 4px;
+  }
+  .bubble .reply-quote b { color: #555; }
+  .meta {
+    font-size: 9px; color: #999;
+  }
+  .meta.read { color: #2563eb; }
+
+  .typing {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 8px 12px; background: #EEE; border-radius: 12px;
+    border-top-left-radius: 4px;
+    width: fit-content;
+  }
+  .typing span {
+    width: 5px; height: 5px; border-radius: 50%; background: #888;
+  }
+
+  .input {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px;
+    border-top: 1px solid #DDD;
+    background: #F9F9F9;
+    flex-shrink: 0;
+  }
+  .input .plus {
+    width: 26px; height: 26px; border: 1px solid #999; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 14px; color: #666;
+  }
+  .input .field {
+    flex: 1; height: 30px;
+    border: 1px solid #BBB; border-radius: 15px;
+    background: #FFF; display: flex; align-items: center;
+    padding: 0 10px; font-size: 11px; color: #999;
+  }
+  .input .send {
+    height: 30px; padding: 0 12px;
+    border: 1px solid #555; border-radius: 15px;
+    background: #222; color: #FFF; font-size: 11px;
+    display: flex; align-items: center;
+  }
+
+  .reply-context {
+    border: 1px dashed #AAA; background: #F8F8F8;
+    padding: 6px 10px; font-size: 10px; color: #555;
+    border-radius: 6px;
+    margin: 0 12px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .reply-context .close { margin-left: auto; color: #888; }
+
+  /* ---------- Screen 1: Empty State ---------- */
+  .empty {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px;
+    padding: 24px; text-align: center; color: #777;
+  }
+  .empty .illu {
+    width: 90px; height: 90px; border: 1px dashed #BBB; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #BBB; font-size: 32px;
+  }
+  .empty .title { font-size: 13px; color: #333; font-weight: 600; }
+  .empty .sub { font-size: 11px; color: #999; line-height: 1.5; }
+
+  /* ---------- Screen 2: Student main ---------- */
+  .stu-top {
+    padding: 14px 14px 8px;
+    background: #FFF;
+    border-bottom: 1px solid #EEE;
+  }
+  .stu-top h2 { font-size: 16px; margin: 0; }
+  .stu-top .greet { font-size: 11px; color: #888; margin-top: 2px; }
+
+  .section {
+    padding: 12px 14px 6px;
+    font-size: 11px; font-weight: 600; color: #555;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+
+  .lesson-card {
+    margin: 0 14px 12px;
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 12px;
+    background: #FFF;
+    position: relative;
+  }
+  .lesson-card .row { display: flex; align-items: center; gap: 10px; }
+  .lesson-card .ava { width: 40px; height: 40px; border-radius: 50%; background: #D0D0D0; }
+  .lesson-card .info { display: flex; flex-direction: column; }
+  .lesson-card .info .nm { font-size: 13px; font-weight: 600; }
+  .lesson-card .info .sub { font-size: 10px; color: #888; }
+  .lesson-card .badge {
+    position: absolute; top: 10px; right: 10px;
+    background: #E53935; color: #FFF;
+    width: 18px; height: 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700;
+  }
+  .lesson-card .meta-line {
+    display: flex; gap: 10px; font-size: 10px; color: #666; margin-top: 8px;
+  }
+  .lesson-card .enter {
+    margin-top: 10px;
+    height: 30px; border-radius: 15px;
+    background: #222; color: #FFF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600;
+  }
+
+  .feed-card {
+    margin: 0 14px 10px;
+    border: 1px solid #DDD;
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: #FFF;
+    font-size: 11px;
+    color: #555;
+  }
+  .feed-card .ttl { font-weight: 600; color: #222; font-size: 12px; margin-bottom: 2px; }
+
+  /* ---------- Selection mode ---------- */
+  .messages.selecting .msg-row { padding-left: 22px; position: relative; }
+  .messages.selecting .checkbox {
+    width: 16px; height: 16px;
+    border: 1.5px solid #888; border-radius: 50%;
+    position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+    background: #FFF;
+  }
+  .messages.selecting .msg-row.checked .checkbox {
+    background: #222; border-color: #222;
+  }
+  .messages.selecting .msg-row.checked .checkbox::after {
+    content: "✓"; color: #FFF; font-size: 11px;
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .select-border {
+    position: absolute;
+    left: 4px; right: 4px;
+    border: 1.5px dashed #E53935;
+    border-radius: 10px;
+    pointer-events: none;
+  }
+  .select-bottom-bar {
+    padding: 10px 12px;
+    background: #222;
+    color: #FFF;
+    display: flex; gap: 8px; justify-content: flex-end;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+  .select-bottom-bar .ghost {
+    color: #FFF;
+    border: 1px solid #FFF;
+    padding: 6px 12px; border-radius: 14px;
+  }
+  .select-bottom-bar .primary {
+    color: #222; background: #FFE6A1;
+    padding: 6px 14px; border-radius: 14px; font-weight: 600;
+  }
+
+  /* ---------- Thread block ---------- */
+  .thread-block {
+    margin: 4px 0;
+    border: 1px solid #222;
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: #F4F0FF;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .thread-block .icon {
+    width: 26px; height: 26px;
+    border: 1px solid #555; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: #555; background: #FFF;
+  }
+  .thread-block .body { flex: 1; }
+  .thread-block .body .t { font-size: 12px; font-weight: 600; color: #222; }
+  .thread-block .body .s { font-size: 10px; color: #777; }
+  .thread-block .arrow { color: #555; }
+
+  /* ---------- Unfolded thread (border + indicator) ---------- */
+  .unfolded {
+    position: relative;
+    border: 1.5px dashed #6A4FCB;
+    border-radius: 10px;
+    padding: 18px 8px 8px;
+    margin: 16px 0 8px;
+  }
+  .unfolded .ind {
+    position: absolute;
+    top: -10px; left: 12px;
+    background: #6A4FCB; color: #FFF;
+    font-size: 10px; padding: 3px 8px; border-radius: 10px;
+    display: flex; align-items: center; gap: 4px;
+  }
+
+  /* ---------- Modal ---------- */
+  .modal-overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.35);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .modal {
+    background: #FFF;
+    border: 1px solid #222;
+    border-radius: 12px;
+    width: 100%;
+    padding: 16px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .modal h3 { margin: 0; font-size: 14px; }
+  .modal .form-row { display: flex; flex-direction: column; gap: 4px; }
+  .modal .form-row label { font-size: 11px; color: #555; font-weight: 600; }
+  .modal .form-row .ipt {
+    border: 1px solid #BBB; border-radius: 6px;
+    height: 30px; padding: 0 10px; font-size: 11px;
+    color: #999; display: flex; align-items: center;
+  }
+  .modal .form-row .tags {
+    display: flex; gap: 4px; flex-wrap: wrap;
+    border: 1px solid #BBB; border-radius: 6px; padding: 6px;
+    min-height: 30px;
+  }
+  .modal .tag {
+    background: #EEE; color: #555; font-size: 10px;
+    padding: 3px 8px; border-radius: 10px;
+  }
+  .modal .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+  .modal .btn-cancel {
+    color: #555; border: 1px solid #BBB;
+    padding: 6px 14px; border-radius: 14px; font-size: 11px;
+  }
+  .modal .btn-confirm {
+    background: #222; color: #FFF;
+    padding: 6px 16px; border-radius: 14px; font-size: 11px; font-weight: 600;
+  }
+
+  /* ---------- Action panel (sliding) ---------- */
+  .action-panel {
+    border-top: 1px solid #DDD;
+    background: #F2F2F2;
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px 6px;
+    flex-shrink: 0;
+  }
+  .action-panel .a {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 4px;
+    font-size: 9px; color: #444;
+    text-align: center;
+  }
+  .action-panel .a .ic {
+    width: 36px; height: 36px;
+    border: 1px solid #888; border-radius: 10px;
+    background: #FFF;
+    display: flex; align-items: center; justify-content: center;
+    color: #555; font-size: 14px;
+  }
+  .action-panel .a.active .ic {
+    border-color: #222; background: #FFE6A1;
+  }
+
+  /* ---------- Legend ---------- */
+  .legend {
+    margin: 32px 0 20px;
+    padding: 14px 16px;
+    border: 1px dashed #888;
+    border-radius: 10px;
+    background: #FFF;
+    font-size: 12px; color: #444; line-height: 1.7;
+    max-width: 880px;
+  }
+  .legend b { color: #111; }
+  .legend .row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .legend .item { display: flex; align-items: center; gap: 6px; }
+  .legend .swatch { width: 18px; height: 12px; border-radius: 3px; }
+
+  .step-badge {
+    display: inline-block;
+    background: #222; color: #FFF;
+    padding: 2px 8px; border-radius: 10px;
+    font-size: 10px; margin-right: 6px;
+  }
+</style>
+</head>
+<body>
+
+<h1>채팅 UI 와이어프레임 — 시나리오 1</h1>
+<p class="subtitle">학생 배정 완료 → 첫 수업 시작 메시지. 핵심 화면 8종 + 범례.</p>
+
+<div class="legend">
+  <div class="row">
+    <div class="item"><div class="swatch" style="background:#EEE;"></div>상대 메시지 (왼쪽)</div>
+    <div class="item"><div class="swatch" style="background:#FFE6A1;"></div>내 메시지 (오른쪽)</div>
+    <div class="item"><div class="swatch" style="background:#F4F0FF; border:1px solid #555;"></div>쓰레드 블럭</div>
+    <div class="item"><div class="swatch" style="background:#FFF8E1; border:1px solid #E5DDB6;"></div>공지</div>
+    <div class="item"><div class="swatch" style="background:#FFF; border:1.5px dashed #E53935;"></div>선택 모드 border</div>
+    <div class="item"><div class="swatch" style="background:#FFF; border:1.5px dashed #6A4FCB;"></div>풀어보기 border</div>
+  </div>
+  <div style="margin-top:8px; font-size:11px; color:#777;">
+    • <b>아바타 위 초록 점</b> = 접속 중 / 회색 점 = 오프라인 ・ <b>전송됨 / 읽음</b> 은 말풍선 하단 작은 텍스트로 표시 ・ <b>[+]</b> 는 액션 패널 트리거 ・ <b>점선 박스</b>는 와이어프레임에서의 시각 강조용
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- =========================================================
+       Screen 1 — [C] 채팅방 Empty State
+  ========================================================== -->
+  <div class="card">
+    <div class="label"><span class="step-badge">Step 1</span><b>[C] 채팅방 Empty State</b><br/>학생 행을 처음 클릭한 직후. 아직 어떤 메시지도 없다.</div>
+    <div class="frame">
+      <div class="topbar">
+        <div class="back"></div>
+        <div class="avatar offline"></div>
+        <div class="who">
+          <div class="name">민수 (학생)</div>
+          <div class="status">오프라인</div>
+        </div>
+        <div class="menu"><div>🔍</div><div>≡</div></div>
+      </div>
+      <div class="messages">
+        <div class="empty">
+          <div class="illu">💬</div>
+          <div class="title">아직 메시지가 없어요</div>
+          <div class="sub">민수 학생에게 첫 인삿말을<br/>보내보세요. 입시 여정의 시작!</div>
+        </div>
+      </div>
+      <div class="input">
+        <div class="plus">+</div>
+        <div class="field">메시지 입력...</div>
+        <div class="send">전송</div>
+      </div>
+    </div>
+    <div class="desc">Empty State 일러스트 + 짧은 안내. 입력창은 즉시 사용 가능 상태.</div>
+  </div>
+
+  <!-- =========================================================
+       Screen 2 — [S] 메인페이지 (수업 카드 + 안 읽은 1)
+  ========================================================== -->
+  <div class="card">
+    <div class="label"><span class="step-badge">Step 2</span><b>[S] 학생 메인페이지</b><br/>새로 매칭된 수업 카드에 빨간 ❶ 배지. 클릭 → 채팅방 진입.</div>
+    <div class="frame">
+      <div class="stu-top">
+        <h2>안녕하세요, 민수님 👋</h2>
+        <div class="greet">오늘도 좋은 하루 보내요</div>
+      </div>
+
+      <div class="section">내 수업</div>
+      <div class="lesson-card">
+        <div class="badge">1</div>
+        <div class="row">
+          <div class="ava"></div>
+          <div class="info">
+            <div class="nm">Chloe 컨설턴트</div>
+            <div class="sub">정치외교 · 서울대</div>
+          </div>
+        </div>
+        <div class="meta-line">
+          <div>잔여 12회</div>
+          <div>· 첫 수업 미정</div>
+        </div>
+        <div class="enter">입장하기</div>
+      </div>
+
+      <div class="section">유용한 글</div>
+      <div class="feed-card">
+        <div class="ttl">생기부 작성 핵심 5가지</div>
+        <div>입시 컨설턴트가 직접 정리한 가이드…</div>
+      </div>
+      <div class="feed-card">
+        <div class="ttl">2026 입시 일정 한눈에</div>
+        <div>주요 대학별 모집 일정을 모았습니다…</div>
+      </div>
+    </div>
+    <div class="desc">메인 영역에 수업 카드. 우상단 빨간 1 배지가 안 읽은 메시지 카운트.</div>
+  </div>
+
+  <!-- =========================================================
+       Screen 3 — [S] 채팅방 — 답장 입력 중
+  ========================================================== -->
+  <div class="card">
+    <div class="label"><span class="step-badge">Step 2</span><b>[S] 채팅방 - 답장 입력 중</b><br/>인삿말의 ↳답장 버튼을 누르면 입력창 위에 인용 박스가 붙는다.</div>
+    <div class="frame">
+      <div class="topbar">
+        <div class="back"></div>
+        <div class="avatar online"></div>
+        <div class="who">
+          <div class="name">Chloe 컨설턴트</div>
+          <div class="status">접속 중</div>
+        </div>
+        <div class="menu"><div>🔍</div><div>≡</div></div>
+      </div>
+      <div class="messages">
+        <div class="msg-row">
+          <div class="av"></div>
+          <div class="stack">
+            <div class="bubble">
+              안녕하세요! 만나서 반가워요~<br/>
+              이번에 민수 학생과 함께 수업 달려볼<br/>
+              컨설턴트 Chloe입니다…
+            </div>
+            <div class="meta">오전 10:42</div>
+          </div>
+        </div>
+      </div>
+      <div class="reply-context">
+        <span>↳</span>
+        <div><b>Chloe</b> · 안녕하세요! 만나서 반가워요~…</div>
+        <div class="close">✕</div>
+      </div>
+      <div class="input">
+        <div class="plus">+</div>
+        <div class="field">안녕하세요, 저는 민수…</div>
+        <div class="send">전송</div>
+      </div>
+    </div>
+    <div class="desc">↳ 답장 = 입력창 위 인용 박스. 본문 작성 중 상태.</div>
+  </div>
+
+  <!-- =========================================================
+       Screen 4 — [C] 채팅방 — 작성중 인디케이터 + 읽음 전환
+  ========================================================== -->
+  <div class="card">
+    <div class="label"><span class="step-badge">Step 3</span><b>[C] 채팅방 - 작성 중 ・・・</b><br/>학생이 답장 작성 중. 인삿말 상태는 <b>전송됨 → 읽음</b>으로 전이.</div>
+    <div class="frame">
+      <div class="topbar">
+        <div class="back"></div>
+        <div class="avatar online"></div>
+        <div class="who">
+          <div class="name">민수 (학생)</div>
+          <div class="status">접속 중</div>
+        </div>
+        <div class="menu"><div>🔍</div><div>≡</div></div>
+      </div>
+      <div class="messages">
+        <div class="msg-row right">
+          <div class="stack">
+            <div class="bubble">
+              안녕하세요! 만나서 반가워요~<br/>
+              이번에 민수 학생과 함께 수업…<br/>
+              <span style="color:#aa8800; font-size:10px;">(긴 인삿말)</span>
+            </div>
+            <div class="meta read">읽음 · 오전 10:42</div>
+          </div>
+        </div>
+
+        <div class="msg-row">
+          <div class="av"></div>
+          <div class="typing">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+      <div class="input">
+        <div class="plus">+</div>
+        <div class="field">메시지 입력...</div>
+        <div class="send">전송</div>
+      </div>
+    </div>
+    <div class="desc">상태 <b>C01 → S01</b>. 아바타 위 동그라미도 회색 → 초록으로 전환되어 있음.</div>
+  </div>
+
+  <!-- =========================================================
+       Screen 5 — [C] 액션 패널 열림
+  ========================================================== -->
+  <div class="card">
+    <div class="label"><span class="step-badge">Step 4</span><b>[C] [+] 액션 패널</b><br/>새 쓰레드 / 화상수업 / 자료 요청 / 공지 등 도메인 액션이 한 곳에.</div>
+    <div class="frame">
+      <div class="topbar">
+        <div class="back"></div>
+        <div class="avatar online"></div>
+        <div class="who">
+          <div class="name">민수 (학생)</div>
+          <div class="status">접속 중</div>
+        </div>
+        <div class="menu"><div>🔍</div><div>≡</div></div>
+      </div>
+      <div class="messages">
+        <div class="msg-row right">
+          <div class="stack">
+            <div class="bubble">안녕하세요! 만나서 반가워요~ …</div>
+            <div class="meta read">읽음 · 10:42</div>
+          </div>
+        </div>
+        <div class="msg-row">
+          <div class="av"></div>
+          <div class="stack">
+            <div class="bubble">
+              안녕하세요, 저는 민수입니다.<br/>
+              정치외교 분야에 관심이…
+            </div>
+            <div class="meta">10:51</div>
+          </div>
+        </div>
+      </div>
+      <div class="action-panel">
+        <div class="a active"><div class="ic">🧵</div>새 쓰레드</div>
+        <div class="a"><div class="ic">🎥</div>화상수업</div>
+        <div class="a"><div class="ic">📎</div>자료 요청</div>
+        <div class="a"><div class="ic">📌</div>공지</div>
+        <div class="a"><div class="ic">🗓️</div>일정 등록</div>
+        <div class="a"><div class="ic">📊</div>설문</div>
+        <div class="a"><div class="ic">🖼️</div>이미지</div>
+        <div class="a"><div class="ic">📁</div>파일</div>
+      </div>
+    </div>
+    <div class="desc">"새 쓰레드"가 강조된 상태 (호버/탭). 클릭 시 메시지 선택 모드로 전환.</div>
+  </div>
+
+  <!-- =========================================================
+       Screen 6 — [C] 메시지 선택 모드 (체크박스 + border)
+  ========================================================== -->
+  <div class="card">
+    <div class="label"><span class="step-badge">Step 4</span><b>[C] 메시지 선택 모드</b><br/>좌측 체크박스 + 선택 범위를 감싸는 빨간 점선 border.</div>
+    <div class="frame">
+      <div class="topbar" style="background:#222; color:#FFF;">
+        <div style="color:#FFF; font-size:11px;">✕ 취소</div>
+        <div style="margin-left:8px; font-size:12px; font-weight:600;">메시지 2개 선택됨</div>
+        <div class="menu"><div style="color:#FFF; border-color:#FFF;">i</div></div>
+      </div>
+      <div class="messages selecting" style="position:relative;">
+
+        <div class="select-border" style="top: 12px; bottom: 12px;"></div>
+
+        <div class="msg-row right checked">
+          <div class="checkbox"></div>
+          <div class="stack">
+            <div class="bubble">안녕하세요! 만나서 반가워요~ …</div>
+            <div class="meta read">읽음 · 10:42</div>
+          </div>
+        </div>
+
+        <div class="msg-row checked">
+          <div class="checkbox"></div>
+          <div class="av"></div>
+          <div class="stack">
+            <div class="bubble">안녕하세요, 저는 민수입니다…</div>
+            <div class="meta">10:51</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="select-bottom-bar">
+        <div class="ghost">취소</div>
+        <div class="primary">쓰레드 등록 (2)</div>
+      </div>
+    </div>
+    <div class="desc">상단 헤더가 검정으로 전환되어 선택 모드를 명시. 하단 "등록 (n)" CTA.</div>
+  </div>
+
+  <!-- =========================================================
+       Screen 7 — [C] 쓰레드 등록 모달
+  ========================================================== -->
+  <div class="card">
+    <div class="label"><span class="step-badge">Step 4</span><b>[C] 쓰레드 등록 모달</b><br/>제목 · 태그 · 본문이 될 메시지 선택.</div>
+    <div class="frame" style="position:relative;">
+      <div class="topbar">
+        <div class="back"></div>
+        <div class="avatar online"></div>
+        <div class="who">
+          <div class="name">민수 (학생)</div>
+          <div class="status">접속 중</div>
+        </div>
+        <div class="menu"><div>🔍</div><div>≡</div></div>
+      </div>
+      <div class="messages" style="filter:blur(0.5px); opacity:0.5;">
+        <div class="msg-row right">
+          <div class="stack">
+            <div class="bubble">안녕하세요! 만나서…</div>
+          </div>
+        </div>
+        <div class="msg-row">
+          <div class="av"></div>
+          <div class="stack">
+            <div class="bubble">안녕하세요, 저는 민수…</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-overlay">
+        <div class="modal">
+          <h3>새 쓰레드 등록</h3>
+          <div class="form-row">
+            <label>제목</label>
+            <div class="ipt" style="color:#222;">자기소개</div>
+          </div>
+          <div class="form-row">
+            <label>태그 (선택)</label>
+            <div class="tags">
+              <div class="tag">#인사</div>
+              <div class="tag">#첫수업</div>
+              <div class="tag" style="background:#FFE6A1; color:#222;">+ 추가</div>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>본문이 될 메시지</label>
+            <div style="display:flex; align-items:center; gap:8px; padding:8px; border:1px solid #BBB; border-radius:6px;">
+              <div style="width:14px; height:14px; border:1.5px solid #222; border-radius:50%; background:#222; position:relative;">
+                <div style="position:absolute; inset:3px; background:#FFF; border-radius:50%;"></div>
+              </div>
+              <div style="font-size:11px; color:#222;">Chloe의 인삿말</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; padding:8px; border:1px solid #DDD; border-radius:6px;">
+              <div style="width:14px; height:14px; border:1.5px solid #BBB; border-radius:50%;"></div>
+              <div style="font-size:11px; color:#777;">민수의 자기소개</div>
+            </div>
+          </div>
+          <div class="actions">
+            <div class="btn-cancel">취소</div>
+            <div class="btn-confirm">등록</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="desc">선택된 메시지들이 본문/댓글 후보. 첫 메시지가 본문 기본값.</div>
+  </div>
+
+  <!-- =========================================================
+       Screen 8 — [C] 쓰레드 블럭으로 치환된 채팅방
+  ========================================================== -->
+  <div class="card">
+    <div class="label"><span class="step-badge">Step 4 완료</span><b>[C] 쓰레드 블럭 치환</b><br/>두 메시지가 사라지고 그 자리에 "자기소개" 쓰레드 블럭.</div>
+    <div class="frame">
+      <div class="topbar">
+        <div class="back"></div>
+        <div class="avatar online"></div>
+        <div class="who">
+          <div class="name">민수 (학생)</div>
+          <div class="status">접속 중</div>
+        </div>
+        <div class="menu"><div>🔍</div><div>≡</div></div>
+      </div>
+      <div class="notice">
+        <div class="pin"></div>
+        <div>첫 수업 일정 조율 중 · 2/4 (수) 9시 후보</div>
+      </div>
+      <div class="messages">
+
+        <div class="thread-block">
+          <div class="icon">🧵</div>
+          <div class="body">
+            <div class="t">자기소개</div>
+            <div class="s">Chloe → 민수 · 댓글 1 · 방금</div>
+          </div>
+          <div class="arrow">›</div>
+        </div>
+
+        <div style="text-align:center; font-size:10px; color:#999; padding:6px 0;">
+          ─ 오늘 ─
+        </div>
+
+        <div class="msg-row right">
+          <div class="stack">
+            <div class="bubble">2/4 수요일 오전 9시 어떨까요?</div>
+            <div class="meta">10:55</div>
+          </div>
+        </div>
+      </div>
+      <div class="input">
+        <div class="plus">+</div>
+        <div class="field">메시지 입력...</div>
+        <div class="send">전송</div>
+      </div>
+    </div>
+    <div class="desc">상단 공지 + 본문에 쓰레드 블럭 + 이후 일반 메시지가 자연스럽게 이어짐.</div>
+  </div>
+
+  <!-- =========================================================
+       Screen 9 — [C] 풀어보기 모드 (border + indicator)
+  ========================================================== -->
+  <div class="card">
+    <div class="label"><span class="step-badge">Step 5</span><b>[C] 풀어보기 모드</b><br/>토글 OFF → 원본 메시지가 다시 나타나고 보라색 점선 border + → 인디케이터.</div>
+    <div class="frame">
+      <div class="topbar">
+        <div class="back"></div>
+        <div class="avatar online"></div>
+        <div class="who">
+          <div class="name">민수 (학생)</div>
+          <div class="status">접속 중</div>
+        </div>
+        <div class="menu">
+          <div style="background:#FFE6A1; border-color:#222;">↕</div>
+          <div>≡</div>
+        </div>
+      </div>
+      <div style="padding:6px 12px; background:#F4F0FF; font-size:10px; color:#6A4FCB; border-bottom:1px solid #DDD;">
+        🔓 쓰레드 풀어보기 모드 — 원본 메시지가 표시됩니다
+      </div>
+      <div class="messages">
+        <div class="unfolded">
+          <div class="ind">→ 자기소개</div>
+
+          <div class="msg-row right">
+            <div class="stack">
+              <div class="bubble">안녕하세요! 만나서 반가워요~ …</div>
+              <div class="meta read">읽음 · 10:42</div>
+            </div>
+          </div>
+          <div class="msg-row" style="margin-top:6px;">
+            <div class="av"></div>
+            <div class="stack">
+              <div class="bubble">
+                <div class="reply-quote"><b>Chloe</b> · 안녕하세요! 만나서…</div>
+                안녕하세요, 저는 민수입니다…
+              </div>
+              <div class="meta">10:51</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="msg-row right">
+          <div class="stack">
+            <div class="bubble">2/4 수요일 오전 9시 어떨까요?</div>
+            <div class="meta">10:55</div>
+          </div>
+        </div>
+      </div>
+      <div class="input">
+        <div class="plus">+</div>
+        <div class="field">메시지 입력...</div>
+        <div class="send">전송</div>
+      </div>
+    </div>
+    <div class="desc">상단 토글 활성화 표시. 묶였던 메시지가 보라색 점선 안에 나타나고 → 라벨 클릭 시 상세로 이동.</div>
+  </div>
+
+</div>
+
+</body>
+</html>

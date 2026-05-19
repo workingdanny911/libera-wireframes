@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>채팅 UI 와이어프레임 — composer-rich-input (Desktop+Tablet)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 48px 32px 96px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: #F4F5F7;
+    color: #1F2328;
+  }
+  h1 { font-size: 24px; margin: 0 0 6px; font-weight: 700; }
+  .subtitle { font-size: 13px; color: #6E7681; margin: 0 0 32px; }
+  .page-meta {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 12px;
+    background: #1F2328; color: #FFF;
+    font-size: 11px; font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  /* ---------- Legend ---------- */
+  .legend {
+    margin: 0 0 40px;
+    padding: 16px 20px;
+    border: 1px dashed #6E7681;
+    border-radius: 12px;
+    background: #FFF;
+    font-size: 12px; color: #444; line-height: 1.7;
+    max-width: 1280px;
+  }
+  .legend b { color: #1F2328; }
+  .legend .row { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+  .legend .item { display: flex; align-items: center; gap: 6px; }
+  .legend .swatch { width: 18px; height: 12px; border-radius: 3px; border: 1px solid #1F2328; }
+
+  /* ---------- Card wrapper ---------- */
+  .screens { display: flex; flex-direction: column; gap: 56px; max-width: 1280px; }
+  .screen { display: flex; flex-direction: column; }
+  .screen-label { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .screen-label .num { background: #1F2328; color: #FFF; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+  .screen-label .step { color: #5E27F0; font-size: 11px; font-weight: 700; background: #EEE7FF; padding: 4px 10px; border-radius: 12px; }
+  .screen-label .title { font-size: 15px; font-weight: 600; color: #1F2328; }
+  .screen-label .who { font-size: 11px; color: #FFF; padding: 4px 8px; border-radius: 10px; font-weight: 600; }
+  .who.consultant { background: #2563EB; }
+  .who.student { background: #16A34A; }
+  .who.both { background: #1F2328; }
+  .tablet-hint {
+    display: inline-flex; gap: 6px; align-items: center;
+    font-size: 11px; color: #6E7681;
+    padding: 2px 8px; border: 1px dashed #C7CACF; border-radius: 10px; background: #FFF;
+  }
+  .desc { font-size: 12px; color: #6E7681; margin: 10px 0 0; line-height: 1.6; max-width: 1280px; }
+  .desc code { background: #EEF2FF; color: #1E40AF; padding: 1px 6px; border-radius: 4px; font-size: 11px; }
+
+  /* ---------- Frame & 3-column ---------- */
+  .frame {
+    width: 100%; max-width: 1280px; height: 760px;
+    background: #FFFFFF; border: 1.5px solid #1F2328; border-radius: 14px;
+    overflow: hidden; display: grid;
+    grid-template-columns: 260px 1fr 320px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    position: relative;
+  }
+
+  /* ---------- Sidebar ---------- */
+  .sb { border-right: 1px solid #E5E7EB; background: #FBFBFC; display: flex; flex-direction: column; overflow: hidden; }
+  .sb-brand { height: 56px; padding: 0 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #E5E7EB; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; }
+  .sb-brand .logo { width: 24px; height: 24px; border-radius: 6px; background: #1F2328; color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; }
+  .sb-section { padding: 14px 16px 6px; font-size: 10px; font-weight: 700; color: #8B919A; letter-spacing: 0.8px; text-transform: uppercase; }
+  .sb-nav { padding: 0 8px; }
+  .sb-nav .item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; font-size: 12px; color: #4B5563; margin-bottom: 2px; }
+  .sb-nav .item .ic { width: 16px; height: 16px; background: #D1D5DB; border-radius: 4px; }
+  .sb-nav .item.active { background: #EEF2FF; color: #1E40AF; font-weight: 600; }
+  .sb-nav .item.active .ic { background: #2563EB; }
+  .sb-list { padding: 4px 8px 16px; overflow-y: hidden; flex: 1; }
+  .sb-list .item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; font-size: 12px; margin-bottom: 2px; position: relative; }
+  .sb-list .item .av { width: 28px; height: 28px; border-radius: 50%; background: #D1D5DB; position: relative; flex-shrink: 0; }
+  .sb-list .item .av.online::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 9px; height: 9px; border-radius: 50%; background: #16A34A; border: 2px solid #FBFBFC; }
+  .sb-list .item .info { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+  .sb-list .item .nm { font-size: 12px; font-weight: 600; color: #1F2328; }
+  .sb-list .item .last { font-size: 10px; color: #8B919A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sb-list .item .badge { background: #EF4444; color: #FFF; border-radius: 9px; padding: 1px 6px; font-size: 9px; font-weight: 700; }
+  .sb-list .item.active { background: #1F2328; color: #FFF; }
+  .sb-list .item.active .nm { color: #FFF; }
+  .sb-list .item.active .last { color: #C0C4CB; }
+
+  /* ---------- Chat ---------- */
+  .chat { display: flex; flex-direction: column; min-width: 0; position: relative; }
+  .chat-top { height: 56px; padding: 0 18px; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; gap: 12px; background: #FFF; flex-shrink: 0; }
+  .chat-top .av { width: 32px; height: 32px; border-radius: 50%; background: #D1D5DB; position: relative; }
+  .chat-top .av.online::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 50%; background: #16A34A; border: 2px solid #FFF; }
+  .chat-top .who { display: flex; flex-direction: column; }
+  .chat-top .who .name { font-size: 14px; font-weight: 600; }
+  .chat-top .who .status { font-size: 11px; color: #6E7681; }
+  .chat-top .tools { margin-left: auto; display: flex; gap: 8px; }
+  .chat-top .tools .t { height: 32px; padding: 0 10px; border: 1px solid #D1D5DB; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 11px; color: #4B5563; background: #FFF; }
+
+  .messages { flex: 1; overflow: hidden; padding: 18px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFF; position: relative; }
+  .day-sep { align-self: center; font-size: 10px; color: #8B919A; padding: 2px 12px; background: #F4F5F7; border-radius: 10px; margin: 4px 0; }
+  .msg-row { display: flex; align-items: flex-end; gap: 10px; }
+  .msg-row.right { justify-content: flex-end; }
+  .msg-row .av { width: 32px; height: 32px; border-radius: 50%; background: #D1D5DB; flex-shrink: 0; }
+  .msg-row .stack { display: flex; flex-direction: column; max-width: 68%; gap: 4px; }
+  .msg-row.right .stack { align-items: flex-end; }
+  .msg-row .who-name { font-size: 11px; color: #6E7681; padding-left: 4px; }
+  .bubble { background: #F1F3F5; padding: 10px 14px; border-radius: 14px; border-top-left-radius: 4px; font-size: 13px; line-height: 1.55; color: #1F2328; max-width: 520px; }
+  .msg-row.right .bubble { background: #FFE89A; border-top-left-radius: 14px; border-top-right-radius: 4px; }
+  .bubble.media { padding: 6px; display: flex; flex-direction: column; gap: 6px; }
+  .meta-line { display: flex; gap: 8px; align-items: center; font-size: 10px; color: #8B919A; padding: 0 4px; }
+  .meta-line.read { color: #2563EB; }
+
+  /* ---------- Slack-style Composer (재사용) ---------- */
+  .input { padding: 12px 18px 16px; border-top: 1px solid #E5E7EB; background: #FFF; flex-shrink: 0; }
+  .slack-composer { border: 1.5px solid #1F2328; border-radius: 10px; background: #FFF; overflow: hidden; display: flex; flex-direction: column; }
+  .slack-composer.focused { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+  .slack-composer.math-active { border-color: #5E27F0; box-shadow: 0 0 0 3px rgba(94, 39, 240, 0.12); }
+
+  /* attach stripe (Slack-style) */
+  .attach-stripe { padding: 10px 12px; background: #F4F7FB; border-bottom: 1px solid #E5E7EB; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .attach-stripe .thumb {
+    position: relative; width: 60px; height: 60px;
+    border-radius: 8px; background: linear-gradient(135deg, #C7CACF 0%, #9CA3AF 100%);
+    border: 1px solid #C7CACF;
+    display: flex; align-items: center; justify-content: center;
+    color: #FFF; font-size: 18px;
+  }
+  .attach-stripe .thumb .x {
+    position: absolute; top: -6px; right: -6px;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #1F2328; color: #FFF; font-size: 10px;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid #FFF;
+  }
+  .attach-stripe .thumb.uploading::after {
+    content: "";
+    position: absolute; left: 4px; right: 4px; bottom: 4px;
+    height: 3px; background: rgba(255,255,255,0.4); border-radius: 2px;
+    box-shadow: inset 24px 0 0 #16A34A;
+  }
+  .attach-stripe .filecard {
+    height: 60px; padding: 0 14px;
+    border: 1px solid #C7CACF; border-radius: 8px; background: #FFF;
+    display: flex; align-items: center; gap: 10px;
+    position: relative; min-width: 220px;
+  }
+  .attach-stripe .filecard .ico {
+    width: 36px; height: 36px; border-radius: 6px;
+    background: #DC2626; color: #FFF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+  }
+  .attach-stripe .filecard .meta { display: flex; flex-direction: column; }
+  .attach-stripe .filecard .nm { font-size: 12px; font-weight: 600; color: #1F2328; }
+  .attach-stripe .filecard .sz { font-size: 10px; color: #6E7681; }
+  .attach-stripe .filecard .x { position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%; background: #1F2328; color: #FFF; font-size: 10px; display: flex; align-items: center; justify-content: center; border: 2px solid #FFF; }
+  .attach-stripe .add-more {
+    width: 60px; height: 60px; border: 1.5px dashed #9CA3AF; border-radius: 8px;
+    color: #6E7681; font-size: 18px;
+    display: flex; align-items: center; justify-content: center; background: #FFF;
+  }
+
+  .slack-format { padding: 6px 8px; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; gap: 1px; background: #FAFAFC; flex-wrap: wrap; position: relative; }
+  .slack-format .fbtn { width: 28px; height: 28px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #4B5563; font-size: 12px; background: transparent; }
+  .slack-format .fbtn:hover { background: #E5E7EB; }
+  .slack-format .fbtn.bold { font-weight: 800; }
+  .slack-format .fbtn.italic { font-style: italic; }
+  .slack-format .fbtn.strike { text-decoration: line-through; }
+  .slack-format .fbtn.code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 10px; }
+  .slack-format .fbtn.math { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-style: italic; font-size: 16px; color: #5E27F0; font-weight: 600; }
+  .slack-format .fbtn.math.active { background: #EEE7FF; }
+  .slack-format .fbtn.math-caret { width: 18px; font-size: 9px; color: #5E27F0; }
+  .slack-format .fdiv { width: 1px; height: 16px; background: #D1D5DB; margin: 0 6px; }
+
+  .slack-body { padding: 12px 14px 14px; min-height: 80px; font-size: 13px; color: #9CA3AF; line-height: 1.55; background: #FFF; position: relative; }
+  .slack-body.typed { color: #1F2328; }
+  .caret { display: inline-block; width: 1px; height: 14px; background: #1F2328; vertical-align: middle; animation: blink 1s steps(2) infinite; margin-left: 1px; }
+  .caret.math { background: #5E27F0; height: 16px; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Inline math region (in composer body) */
+  .math-region {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #F4EDFF; color: #1F2328;
+    padding: 2px 8px; border-radius: 6px;
+    border: 1px solid #DCC9FF;
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+    font-style: italic;
+    margin: 0 2px;
+  }
+  .math-region .ind {
+    color: #5E27F0; font-weight: 700; font-style: normal;
+    font-size: 10px; font-family: -apple-system, sans-serif;
+    background: #E0D2FA; padding: 1px 5px; border-radius: 4px;
+  }
+
+  /* Live preview box */
+  .math-preview {
+    margin: 8px 14px 12px;
+    padding: 10px 14px;
+    border: 1.5px solid #5E27F0;
+    border-radius: 8px;
+    background: #FCFAFF;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 11px; color: #5E27F0;
+  }
+  .math-preview .ico { font-size: 14px; }
+  .math-preview .lbl { font-weight: 700; }
+  .math-preview .rendered {
+    flex: 1;
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+    font-style: italic; color: #1F2328; font-size: 16px;
+    text-align: center;
+  }
+  .math-preview .empty {
+    flex: 1; color: #9CA3AF; font-style: italic; text-align: center; font-size: 11px;
+  }
+
+  /* Math autocomplete popup */
+  .math-ac {
+    position: absolute;
+    background: #FFF; border: 1.5px solid #5E27F0; border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(94, 39, 240, 0.18);
+    padding: 6px; min-width: 280px;
+    z-index: 40;
+  }
+  .math-ac .head { font-size: 9px; color: #8B919A; padding: 6px 10px 8px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+  .math-ac .item { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; }
+  .math-ac .item.active { background: #F4EDFF; }
+  .math-ac .item .preview { width: 60px; text-align: center; font-family: "Cambria Math", serif; font-style: italic; color: #1F2328; font-size: 16px; }
+  .math-ac .item .code { flex: 1; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; color: #5E27F0; }
+  .math-ac .item .desc { font-size: 10px; color: #6E7681; }
+  .math-ac .foot { padding: 6px 10px 4px; font-size: 9px; color: #8B919A; border-top: 1px solid #E5E7EB; margin-top: 4px; }
+  .math-ac .foot kbd { background: #F1F3F5; border: 1px solid #D1D5DB; border-bottom-width: 2px; padding: 1px 5px; border-radius: 3px; font-family: ui-monospace, monospace; font-size: 9px; }
+
+  /* Math palette popover */
+  .math-palette {
+    position: absolute;
+    background: #FFF; border: 1.5px solid #5E27F0; border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(94, 39, 240, 0.2);
+    width: 420px; padding: 12px;
+    z-index: 40;
+  }
+  .math-palette .ptabs { display: flex; gap: 4px; border-bottom: 1px solid #E5E7EB; padding-bottom: 8px; margin-bottom: 10px; overflow-x: auto; }
+  .math-palette .ptab { padding: 5px 10px; font-size: 10px; color: #6E7681; border-radius: 6px; flex-shrink: 0; font-weight: 600; }
+  .math-palette .ptab.active { background: #5E27F0; color: #FFF; }
+  .math-palette .pgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .math-palette .pitem {
+    aspect-ratio: 1;
+    border: 1px solid #E5E7EB; border-radius: 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; background: #FFF;
+    font-family: "Cambria Math", serif; font-style: italic;
+    font-size: 16px; color: #1F2328;
+    position: relative;
+  }
+  .math-palette .pitem:hover { border-color: #5E27F0; background: #F4EDFF; }
+  .math-palette .pitem .lbl { font-family: -apple-system, sans-serif; font-style: normal; font-size: 8px; color: #6E7681; font-weight: 600; }
+  .math-palette .pitem.hover { border-color: #5E27F0; background: #F4EDFF; }
+  .math-palette .ptip {
+    position: absolute; top: -38px; left: 50%; transform: translateX(-50%);
+    background: #1F2328; color: #FFF;
+    padding: 4px 10px; border-radius: 6px; font-size: 10px;
+    font-family: ui-monospace, monospace; font-style: normal;
+    white-space: nowrap;
+  }
+  .math-palette .ptip::after {
+    content: ""; position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%) rotate(45deg);
+    width: 8px; height: 8px; background: #1F2328;
+  }
+  .math-palette .pfoot {
+    margin-top: 10px; padding-top: 8px; border-top: 1px solid #E5E7EB;
+    font-size: 10px; color: #6E7681;
+    display: flex; gap: 12px; align-items: center;
+  }
+  .math-palette .pfoot b { color: #5E27F0; }
+
+  /* Shorthand ghost preview */
+  .shorthand-ghost {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-left: 6px; padding: 2px 8px; border-radius: 6px;
+    background: rgba(94, 39, 240, 0.08);
+    border: 1px dashed #5E27F0;
+    font-family: "Cambria Math", serif; font-style: italic;
+    color: #5E27F0; font-size: 13px;
+  }
+  .shorthand-ghost .kbd {
+    font-family: ui-monospace, monospace; font-style: normal; font-size: 9px;
+    background: #FFF; border: 1px solid #5E27F0;
+    color: #5E27F0; padding: 1px 4px; border-radius: 3px;
+  }
+
+  .slack-actions { padding: 6px 6px; border-top: 1px solid #E5E7EB; display: flex; align-items: center; gap: 1px; background: #FFF; }
+  .slack-actions .abtn { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #4B5563; font-size: 14px; background: transparent; }
+  .slack-actions .abtn:hover { background: #F1F3F5; }
+  .slack-actions .abtn.plus { border: 1px solid #C7CACF; color: #4B5563; width: 30px; height: 30px; border-radius: 6px; margin-right: 4px; font-size: 16px; }
+  .slack-actions .abtn.aa { font-weight: 800; font-size: 11px; letter-spacing: -0.5px; }
+  .slack-actions .spacer { flex: 1; }
+  .slack-actions .send { display: flex; align-items: stretch; border-radius: 6px; overflow: hidden; margin-left: 6px; }
+  .slack-actions .send .main { height: 30px; padding: 0 12px; background: #007A5A; color: #FFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .slack-actions .send .arrow { width: 26px; background: #007A5A; color: #FFF; border-left: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 9px; }
+  .slack-actions .send.disabled .main, .slack-actions .send.disabled .arrow { background: #E5E7EB; color: #9CA3AF; }
+
+  /* ---------- Right panel ---------- */
+  .rp { border-left: 1px solid #E5E7EB; background: #FBFBFC; display: flex; flex-direction: column; overflow: hidden; }
+  .rp-top { height: 56px; padding: 0 18px; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; font-size: 13px; font-weight: 600; }
+  .rp-tabs { display: flex; gap: 4px; padding: 8px 14px; border-bottom: 1px solid #E5E7EB; }
+  .rp-tabs .tab { padding: 6px 10px; font-size: 11px; color: #6E7681; border-radius: 6px; }
+  .rp-tabs .tab.active { background: #1F2328; color: #FFF; font-weight: 600; }
+  .rp-content { padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+  .rp-item { border: 1px solid #E5E7EB; border-radius: 8px; padding: 10px; background: #FFF; display: flex; flex-direction: column; gap: 4px; }
+  .rp-item .t { font-size: 12px; font-weight: 600; color: #1F2328; }
+  .rp-item .s { font-size: 10px; color: #6E7681; }
+  .rp-item.tip { background: #F4EDFF; border-color: #DCC9FF; }
+  .rp-item.tip .t { color: #5E27F0; }
+  .rp-item.tip kbd { background: #FFF; border: 1px solid #DCC9FF; padding: 1px 5px; border-radius: 3px; font-family: ui-monospace, monospace; font-size: 9px; color: #5E27F0; }
+
+  /* ---------- Rendered math block (sent message) ---------- */
+  .math-block {
+    margin: 10px 0 4px;
+    padding: 14px 18px;
+    background: #FFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    text-align: center;
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+    font-style: italic;
+    font-size: 20px;
+    color: #1F2328;
+  }
+  .math-inline {
+    font-family: "Cambria Math", serif; font-style: italic;
+    color: #1F2328;
+  }
+
+  /* ---------- DnD overlay ---------- */
+  .dnd-overlay {
+    position: absolute;
+    top: 56px; bottom: 0; left: 0; right: 0;
+    background: rgba(94, 39, 240, 0.10);
+    border: 3px dashed #5E27F0;
+    border-radius: 0;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 10px;
+    z-index: 30;
+    pointer-events: none;
+  }
+  .dnd-overlay .icon {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: #5E27F0; color: #FFF;
+    display: flex; align-items: center; justify-content: center; font-size: 32px;
+  }
+  .dnd-overlay .lbl { font-size: 16px; font-weight: 700; color: #5E27F0; }
+  .dnd-overlay .sub { font-size: 12px; color: #6E7681; }
+  .ghost-file {
+    position: absolute; top: 220px; right: 80px;
+    transform: rotate(-6deg);
+    width: 110px; height: 80px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #9CA3AF, #6E7681);
+    box-shadow: 0 16px 30px rgba(0,0,0,0.25);
+    z-index: 35;
+    display: flex; align-items: center; justify-content: center;
+    color: #FFF; font-size: 12px; font-weight: 700;
+  }
+  .ghost-file::before {
+    content: ""; position: absolute; top: -4px; left: -4px; right: -4px; bottom: -4px;
+    border-radius: 10px; border: 2px solid rgba(255,255,255,0.3);
+    pointer-events: none;
+  }
+
+  /* ---------- KakaoTalk-style photo grid (sent message) ---------- */
+  /* ---------- Attachment box (Slack 식 인라인 누적) ---------- */
+  .attachment-box {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 6px;
+    max-width: 480px;
+  }
+  .attachment-box .ph {
+    width: 100px; height: 100px;
+    border-radius: 8px; overflow: hidden;
+    background: linear-gradient(135deg, #9CA3AF, #4B5563);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.7); font-size: 11px; font-weight: 600;
+    cursor: pointer;
+  }
+  .attachment-box .ph.p2 { background: linear-gradient(135deg, #D6BCFA, #7C3AED); }
+  .attachment-box .ph.p3 { background: linear-gradient(135deg, #FBCFE8, #DB2777); }
+  .attachment-box .ph.p4 { background: linear-gradient(135deg, #BAE6FD, #0284C7); }
+  .attachment-box .ph.p5 { background: linear-gradient(135deg, #FED7AA, #EA580C); }
+  .attachment-box .ph.p6 { background: linear-gradient(135deg, #BBF7D0, #16A34A); }
+  .attachment-box .ph.single {
+    width: 280px; height: 220px;
+    border-radius: 10px;
+  }
+
+  /* ---------- ✓ Reaction chip (Slack 모델, onboarding 과 공유) ---------- */
+  .rxn-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px;
+    background: #ECFDF5; border: 1px solid #A7F3D0;
+    border-radius: 12px;
+    font-size: 11px; color: #047857; font-weight: 600;
+    margin-top: 6px;
+  }
+
+  /* ---------- Message hover toolbar (Slack 모델) ---------- */
+  .msg-toolbar {
+    position: absolute;
+    top: -14px; right: 12px;
+    display: inline-flex; align-items: center;
+    background: #FFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.10);
+    padding: 2px;
+    z-index: 5;
+  }
+  .msg-toolbar .tb {
+    width: 28px; height: 28px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 14px; color: #4B5563;
+    border-radius: 8px;
+  }
+  .msg-toolbar .tb.check { color: #16A34A; font-weight: 700; }
+  .msg-toolbar .tb.reply-thread { color: #5E27F0; }
+
+  /* ---------- File card (sent) ---------- */
+  .file-card {
+    border: 1px solid #E5E7EB; border-radius: 10px;
+    padding: 10px 12px; background: #FFF;
+    display: flex; align-items: center; gap: 12px;
+    width: 320px;
+    margin-top: 4px;
+  }
+  .file-card .ico {
+    width: 40px; height: 40px; border-radius: 6px;
+    background: #DC2626; color: #FFF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800;
+  }
+  .file-card .meta { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .file-card .nm { font-size: 12px; font-weight: 600; color: #1F2328; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file-card .sz { font-size: 10px; color: #6E7681; }
+  .file-card .dl { width: 30px; height: 30px; border: 1px solid #D1D5DB; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #4B5563; font-size: 13px; }
+
+  .caption { font-size: 12px; color: #1F2328; padding: 6px 4px; }
+
+</style>
+</head>
+<body>
+
+<div class="page-meta">DESKTOP + TABLET · <code style="background:rgba(255,255,255,0.15); padding:1px 6px; border-radius:4px; font-family:ui-monospace,monospace; color:#FFF;">composer-rich-input</code></div>
+<h1>정말정말 간편한 수식 입력과 사진·파일 첨부</h1>
+<p class="subtitle">
+  <span style="background:#EEF2FF; color:#1E40AF; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600; margin-right:4px;">#feature</span>
+  <span style="background:#EEF2FF; color:#1E40AF; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600; margin-right:4px;">#composer</span>
+  <span style="background:#EEF2FF; color:#1E40AF; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600; margin-right:4px;">#math</span>
+  <span style="background:#EEF2FF; color:#1E40AF; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600; margin-right:4px;">#attachment</span>
+  <span style="background:#EEF2FF; color:#1E40AF; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600;">#drag-drop</span>
+  &nbsp;&nbsp;두 가지 핵심 기능 — <b>수식 입력</b> (5 화면) + <b>사진·파일 첨부</b> (4 화면). LaTeX 모르는 사용자도 1초 안에 시작, 작성·수신 모두 Slack 식 (인라인 누적 + 파일 카드).
+</p>
+
+<div class="legend">
+  <div class="row">
+    <div class="item"><div class="swatch" style="background:#F4EDFF; border-color:#DCC9FF;"></div>수식 영역</div>
+    <div class="item"><div class="swatch" style="background:#FCFAFF; border-color:#5E27F0;"></div>Live Preview</div>
+    <div class="item"><div class="swatch" style="background:#F4F7FB; border-color:#E5E7EB;"></div>첨부 Preview Stripe</div>
+    <div class="item"><div class="swatch" style="background:rgba(94,39,240,0.10); border:3px dashed #5E27F0;"></div>드래그 앤 드롭 overlay</div>
+    <div class="item"><div class="swatch" style="background:#E5E7EB; border-color:#9CA3AF;"></div>첨부 인라인 (Slack 식)</div>
+  </div>
+  <div style="margin-top:10px; font-size:11px; color:#6E7681; line-height:1.7;">
+    • 기준 해상도: <b>1280px</b>. 슬랙-스타일 composer (멘션 제외, ∑ 수식 추가) 를 그대로 재사용.
+    <br/>• <b>수식 트리거 4종</b>: <code style="background:#EEF2FF;color:#1E40AF;padding:1px 5px;border-radius:4px;">$</code> 입력 · <code style="background:#EEF2FF;color:#1E40AF;padding:1px 5px;border-radius:4px;">$$</code> · 툴바 ∑ · <code style="background:#EEF2FF;color:#1E40AF;padding:1px 5px;border-radius:4px;">⌘/Ctrl + M</code>
+    <br/>• <b>첨부 트리거 3종</b>: 드래그 앤 드롭 · 액션 패널 📎🖼️ · 클립보드 붙여넣기
+  </div>
+</div>
+
+<div class="screens">
+
+  <!-- ============================================================
+       Screen 1 — [C] 수식 모드 진입 ($)
+  ============================================================= -->
+  <div class="screen">
+    <div class="screen-label">
+      <div class="num">01</div>
+      <div class="step">수식 #1</div>
+      <div class="who consultant">컨설턴트</div>
+      <div class="title">수식 모드 진입 — <code>$</code> 트리거 + Live Preview 박스 표시</div>
+      <div class="tablet-hint">📐 1280 × 760</div>
+    </div>
+    <div class="frame">
+      <aside class="sb">
+        <div class="sb-brand"><div class="logo">L</div>Libera Console</div>
+        <div class="sb-section">담당 학생</div>
+        <div class="sb-list">
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm">민수</div><div class="last">화이팅!</div></div></div>
+          <div class="item"><div class="av online"></div><div class="info"><div class="nm">서연</div><div class="last">감사합니다!</div></div></div>
+          <div class="item"><div class="av"></div><div class="info"><div class="nm">현우</div><div class="last">네 알겠습니다</div></div></div>
+          <div class="item"><div class="av"></div><div class="info"><div class="nm">지민</div><div class="last">자료 잘 받았어요</div></div></div>
+        </div>
+      </aside>
+
+      <section class="chat">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
+          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        </div>
+        <div class="messages">
+          <div class="day-sep">2026년 2월 7일 (토)</div>
+          <div class="msg-row"><div class="av"></div><div class="stack">
+            <div class="who-name">민수 · 오후 3:12</div>
+            <div class="bubble">선생님, 적분 문제 잘 모르겠어요... 정규분포 적분이요!</div>
+          </div></div>
+        </div>
+        <div class="input">
+          <div class="slack-composer math-active">
+            <div class="slack-format">
+              <div class="fbtn bold">B</div>
+              <div class="fbtn italic">I</div>
+              <div class="fbtn strike">S</div>
+              <div class="fdiv"></div>
+              <div class="fbtn">🔗</div>
+              <div class="fdiv"></div>
+              <div class="fbtn">1.</div>
+              <div class="fbtn">•</div>
+              <div class="fbtn">❝</div>
+              <div class="fdiv"></div>
+              <div class="fbtn code">&lt;/&gt;</div>
+              <div class="fbtn code">{ }</div>
+              <div class="fdiv"></div>
+              <div class="fbtn math active" title="수식 모드 ON">∑</div>
+              <div class="fbtn math-caret">▾</div>
+            </div>
+            <div class="slack-body typed">
+              다음 풀이 같이 보자!<br/>
+              <span class="math-region">
+                <span class="ind">∑</span>
+                <span>&nbsp;</span><span class="caret math"></span>
+              </span>
+            </div>
+            <div class="math-preview">
+              <div class="ico">∑</div>
+              <div class="lbl">Live Preview</div>
+              <div class="empty">수식을 입력하면 여기에 미리보기가 나타나요</div>
+            </div>
+            <div class="slack-actions">
+              <div class="abtn plus">+</div>
+              <div class="abtn aa">Aa</div>
+              <div class="abtn">😀</div>
+              <div class="abtn">📎</div>
+              <div class="abtn">🎥</div>
+              <div class="abtn">🎙️</div>
+              <div class="abtn">⋯</div>
+              <div class="spacer"></div>
+              <div class="send"><div class="main">전송</div><div class="arrow">▾</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rp">
+        <div class="rp-top">수식 입력 도움말</div>
+        <div class="rp-content">
+          <div class="rp-item tip">
+            <div class="t">✨ 수식 모드 진입 방법</div>
+            <div class="s">아무거나 4가지:<br/>1. <kbd>$</kbd> 입력 (인라인)<br/>2. <kbd>$$</kbd> 입력 (블록)<br/>3. 툴바 <kbd>∑</kbd> 버튼 클릭<br/>4. <kbd>⌘ M</kbd> 단축키</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">📐 수식 영역의 신호</div>
+            <div class="s">보라색 배경 + 보라색 caret + 아래 Live Preview 박스로 "지금 수식 입력 중"임을 항상 알 수 있어요</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">↩ 수식 모드 종료</div>
+            <div class="s">Esc 키 또는 영역 밖 클릭</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="desc">컨설턴트가 입력 중에 <code>$</code> 를 치자 수식 모드로 즉시 전환됨. composer border가 보라색으로 강조되고, 본문에 보라색 caret이 깜빡이는 수식 영역이 생기며 아래 Live Preview 박스가 함께 등장한다. 우측 패널은 자동으로 도움말 표시.</div>
+  </div>
+
+  <!-- ============================================================
+       Screen 2 — [C] LaTeX 자동완성 popup
+  ============================================================= -->
+  <div class="screen">
+    <div class="screen-label">
+      <div class="num">02</div>
+      <div class="step">수식 #2</div>
+      <div class="who consultant">컨설턴트</div>
+      <div class="title">LaTeX 자동완성 — <code>\f</code> 입력 → 추천 popup</div>
+    </div>
+    <div class="frame">
+      <aside class="sb">
+        <div class="sb-brand"><div class="logo">L</div>Libera Console</div>
+        <div class="sb-section">담당 학생</div>
+        <div class="sb-list">
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm">민수</div><div class="last">화이팅!</div></div></div>
+          <div class="item"><div class="av online"></div><div class="info"><div class="nm">서연</div><div class="last">감사합니다!</div></div></div>
+          <div class="item"><div class="av"></div><div class="info"><div class="nm">현우</div><div class="last">네 알겠습니다</div></div></div>
+        </div>
+      </aside>
+
+      <section class="chat">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
+          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        </div>
+        <div class="messages">
+          <div class="msg-row"><div class="av"></div><div class="stack">
+            <div class="who-name">민수 · 오후 3:12</div>
+            <div class="bubble">선생님, 적분 문제 잘 모르겠어요... 정규분포 적분이요!</div>
+          </div></div>
+        </div>
+        <div class="input">
+          <div class="slack-composer math-active" style="position:relative;">
+            <div class="slack-format">
+              <div class="fbtn bold">B</div>
+              <div class="fbtn italic">I</div>
+              <div class="fbtn strike">S</div>
+              <div class="fdiv"></div>
+              <div class="fbtn">🔗</div>
+              <div class="fdiv"></div>
+              <div class="fbtn">1.</div>
+              <div class="fbtn">•</div>
+              <div class="fbtn">❝</div>
+              <div class="fdiv"></div>
+              <div class="fbtn code">&lt;/&gt;</div>
+              <div class="fbtn code">{ }</div>
+              <div class="fdiv"></div>
+              <div class="fbtn math active">∑</div>
+              <div class="fbtn math-caret">▾</div>
+            </div>
+            <div class="slack-body typed" style="position:relative;">
+              다음 풀이 같이 보자!<br/>
+              <span class="math-region">
+                <span class="ind">∑</span>
+                <span style="font-family:ui-monospace,monospace; font-style:normal; color:#5E27F0;">\f</span><span class="caret math"></span>
+              </span>
+
+              <!-- Autocomplete popup -->
+              <div class="math-ac" style="left: 90px; top: 28px;">
+                <div class="head">LaTeX 자동완성 — <code style="background:#F4EDFF; color:#5E27F0; padding:1px 4px; border-radius:3px;">\f</code> 로 시작</div>
+                <div class="item active">
+                  <div class="preview" style="font-size:18px;">a&frasl;b</div>
+                  <div>
+                    <div class="code">\frac{a}{b}</div>
+                    <div class="desc">분수</div>
+                  </div>
+                </div>
+                <div class="item">
+                  <div class="preview">∀</div>
+                  <div>
+                    <div class="code">\forall</div>
+                    <div class="desc">전체 한정자</div>
+                  </div>
+                </div>
+                <div class="item">
+                  <div class="preview" style="border:1px solid #1F2328; padding:0 4px; border-radius:3px; font-style:normal; font-size:11px;">x</div>
+                  <div>
+                    <div class="code">\fbox{ }</div>
+                    <div class="desc">박스 처리</div>
+                  </div>
+                </div>
+                <div class="foot">
+                  <kbd>↑↓</kbd> 이동 · <kbd>Tab</kbd> 선택 · <kbd>Esc</kbd> 닫기
+                </div>
+              </div>
+            </div>
+            <div class="math-preview">
+              <div class="ico">∑</div>
+              <div class="lbl">Live Preview</div>
+              <div class="empty">자동완성을 선택하면 여기에 결과가 표시돼요</div>
+            </div>
+            <div class="slack-actions">
+              <div class="abtn plus">+</div>
+              <div class="abtn aa">Aa</div>
+              <div class="abtn">😀</div>
+              <div class="abtn">📎</div>
+              <div class="abtn">🎥</div>
+              <div class="abtn">🎙️</div>
+              <div class="abtn">⋯</div>
+              <div class="spacer"></div>
+              <div class="send"><div class="main">전송</div><div class="arrow">▾</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rp">
+        <div class="rp-top">자동완성</div>
+        <div class="rp-content">
+          <div class="rp-item tip">
+            <div class="t">⌨️ LaTeX 익숙한 사용자</div>
+            <div class="s">백슬래시(\) + 명령어 일부만 쳐도 추천이 떠요. <kbd>Tab</kbd> 으로 선택하면 첫 placeholder로 caret 자동 진입</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">🎯 placeholder 이동</div>
+            <div class="s">삽입된 수식의 빈 칸 사이를 <kbd>Tab</kbd> 으로 점프 가능</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">📚 학생용 보조</div>
+            <div class="s">자동완성 항목마다 렌더링된 결과 + 코드 + 설명이 함께 표시되어 외울 필요 없어요</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="desc">수식 영역 안에 <code>\f</code> 까지 치자 caret 옆에 자동완성 popup이 떠 <code>\frac</code>, <code>\forall</code>, <code>\fbox</code> 추천. 항목마다 <b>렌더링된 미리보기 + 코드 + 한국어 설명</b>이 함께 표시되어 LaTeX를 모르는 사용자도 의미를 한눈에 파악할 수 있다.</div>
+  </div>
+
+  <!-- ============================================================
+       Screen 3 — [C] 수식 팔레트 popover
+  ============================================================= -->
+  <div class="screen">
+    <div class="screen-label">
+      <div class="num">03</div>
+      <div class="step">수식 #3</div>
+      <div class="who consultant">컨설턴트</div>
+      <div class="title">수식 팔레트 — 클릭만으로 입력 (LaTeX 없이)</div>
+    </div>
+    <div class="frame">
+      <aside class="sb">
+        <div class="sb-brand"><div class="logo">L</div>Libera Console</div>
+        <div class="sb-section">담당 학생</div>
+        <div class="sb-list">
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm">민수</div><div class="last">화이팅!</div></div></div>
+          <div class="item"><div class="av online"></div><div class="info"><div class="nm">서연</div><div class="last">감사합니다!</div></div></div>
+        </div>
+      </aside>
+
+      <section class="chat">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
+          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        </div>
+        <div class="messages">
+          <div class="msg-row"><div class="av"></div><div class="stack">
+            <div class="who-name">민수 · 오후 3:12</div>
+            <div class="bubble">선생님, 적분 문제 잘 모르겠어요...</div>
+          </div></div>
+        </div>
+        <div class="input">
+          <div class="slack-composer math-active" style="position:relative;">
+            <div class="slack-format">
+              <div class="fbtn bold">B</div>
+              <div class="fbtn italic">I</div>
+              <div class="fbtn strike">S</div>
+              <div class="fdiv"></div>
+              <div class="fbtn">🔗</div>
+              <div class="fdiv"></div>
+              <div class="fbtn">1.</div>
+              <div class="fbtn">•</div>
+              <div class="fbtn">❝</div>
+              <div class="fdiv"></div>
+              <div class="fbtn code">&lt;/&gt;</div>
+              <div class="fbtn code">{ }</div>
+              <div class="fdiv"></div>
+              <div class="fbtn math active">∑</div>
+              <div class="fbtn math-caret" style="background:#EEE7FF;">▾</div>
+
+              <!-- Palette popover (anchored to ∑▾) -->
+              <div class="math-palette" style="left: 360px; top: 32px;">
+                <div class="ptabs">
+                  <div class="ptab active">기본</div>
+                  <div class="ptab">관계</div>
+                  <div class="ptab">연산</div>
+                  <div class="ptab">집합</div>
+                  <div class="ptab">미적분</div>
+                  <div class="ptab">합·곱</div>
+                  <div class="ptab">그리스</div>
+                  <div class="ptab">행렬</div>
+                </div>
+                <div class="pgrid">
+                  <div class="pitem hover">
+                    <div class="ptip">\frac{a}{b}</div>
+                    <span style="font-size:18px;">a&frasl;b</span>
+                    <span class="lbl">분수</span>
+                  </div>
+                  <div class="pitem">x<sup style="font-size:11px;">n</sup><span class="lbl">거듭제곱</span></div>
+                  <div class="pitem">x<sub style="font-size:11px;">n</sub><span class="lbl">첨자</span></div>
+                  <div class="pitem">√x<span class="lbl">제곱근</span></div>
+                  <div class="pitem">|x|<span class="lbl">절댓값</span></div>
+                  <div class="pitem">∫<span class="lbl">적분</span></div>
+                  <div class="pitem">Σ<span class="lbl">시그마</span></div>
+                  <div class="pitem">∏<span class="lbl">곱</span></div>
+                  <div class="pitem">lim<span class="lbl">극한</span></div>
+                  <div class="pitem">∂<span class="lbl">편미분</span></div>
+                  <div class="pitem">∞<span class="lbl">무한</span></div>
+                  <div class="pitem">≤<span class="lbl">이하</span></div>
+                </div>
+                <div class="pfoot">
+                  <div>호버 시 <b>LaTeX 코드 미리보기</b></div>
+                  <div style="margin-left:auto;">클릭하면 본문에 삽입되고 첫 빈칸으로 caret 이동</div>
+                </div>
+              </div>
+            </div>
+            <div class="slack-body typed">
+              다음 풀이 같이 보자!<br/>
+              <span class="math-region">
+                <span class="ind">∑</span>
+                <span class="caret math"></span>
+              </span>
+            </div>
+            <div class="math-preview">
+              <div class="ico">∑</div>
+              <div class="lbl">Live Preview</div>
+              <div class="empty">팔레트에서 항목을 골라보세요</div>
+            </div>
+            <div class="slack-actions">
+              <div class="abtn plus">+</div>
+              <div class="abtn aa">Aa</div>
+              <div class="abtn">😀</div>
+              <div class="abtn">📎</div>
+              <div class="abtn">🎥</div>
+              <div class="abtn">🎙️</div>
+              <div class="abtn">⋯</div>
+              <div class="spacer"></div>
+              <div class="send"><div class="main">전송</div><div class="arrow">▾</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rp">
+        <div class="rp-top">수식 팔레트</div>
+        <div class="rp-content">
+          <div class="rp-item tip">
+            <div class="t">🎨 LaTeX 몰라도 OK</div>
+            <div class="s">자주 쓰는 수식 템플릿을 카테고리별로 묶어놨어요. 클릭 한 번이면 본문에 삽입돼요</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">카테고리 (8종)</div>
+            <div class="s">기본 / 관계 / 연산 / 집합 / 미적분 / 합·곱 / 그리스 / 행렬</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">💡 호버 툴팁</div>
+            <div class="s">각 항목 위에 마우스를 올리면 LaTeX 코드 미리보기 표시</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="desc">툴바의 <code>∑▾</code> 클릭 시 팔레트 popover 등장. 8개 카테고리 탭으로 분류되어 있고, 각 항목 호버 시 <b>LaTeX 코드 툴팁</b>이 떠 어떤 코드가 삽입될지 미리 알 수 있다. 분수 항목에 hover 한 상태 — 위쪽에 <code>\frac{a}{b}</code> 툴팁.</div>
+  </div>
+
+  <!-- ============================================================
+       Screen 4 — [C] 단축 입력 (shorthand ghost preview)
+  ============================================================= -->
+  <div class="screen">
+    <div class="screen-label">
+      <div class="num">04</div>
+      <div class="step">수식 #4</div>
+      <div class="who consultant">컨설턴트</div>
+      <div class="title">단축 입력 — <code>1/2</code> → 자동으로 분수 (LaTeX 없이도 OK)</div>
+    </div>
+    <div class="frame">
+      <aside class="sb">
+        <div class="sb-brand"><div class="logo">L</div>Libera Console</div>
+        <div class="sb-section">담당 학생</div>
+        <div class="sb-list">
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm">민수</div><div class="last">화이팅!</div></div></div>
+          <div class="item"><div class="av online"></div><div class="info"><div class="nm">서연</div><div class="last">감사합니다!</div></div></div>
+        </div>
+      </aside>
+
+      <section class="chat">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
+          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        </div>
+        <div class="messages">
+          <div class="msg-row"><div class="av"></div><div class="stack">
+            <div class="who-name">민수 · 오후 3:12</div>
+            <div class="bubble">선생님, 적분 문제 잘 모르겠어요...</div>
+          </div></div>
+        </div>
+        <div class="input">
+          <div class="slack-composer math-active">
+            <div class="slack-format">
+              <div class="fbtn bold">B</div>
+              <div class="fbtn italic">I</div>
+              <div class="fbtn strike">S</div>
+              <div class="fdiv"></div>
+              <div class="fbtn">🔗</div>
+              <div class="fdiv"></div>
+              <div class="fbtn">1.</div>
+              <div class="fbtn">•</div>
+              <div class="fbtn">❝</div>
+              <div class="fdiv"></div>
+              <div class="fbtn code">&lt;/&gt;</div>
+              <div class="fbtn code">{ }</div>
+              <div class="fdiv"></div>
+              <div class="fbtn math active">∑</div>
+              <div class="fbtn math-caret">▾</div>
+            </div>
+            <div class="slack-body typed">
+              표준편차 공식 기억해? σ² =
+              <span class="math-region">
+                <span class="ind">∑</span>
+                <span style="font-family:ui-monospace,monospace; font-style:normal; color:#5E27F0;">1/2</span><span class="caret math"></span>
+              </span>
+              <span class="shorthand-ghost">
+                <span style="font-size:14px;">½</span>
+                <span class="kbd">Tab</span>
+                <span style="color:#6E7681; font-style:normal; font-family:-apple-system,sans-serif;">분수로 변환</span>
+              </span>
+            </div>
+            <div class="math-preview">
+              <div class="ico">⚡</div>
+              <div class="lbl">단축 입력 감지</div>
+              <div class="rendered"><span style="display:inline-block; text-align:center;"><span style="display:block; border-bottom:1.5px solid #1F2328; padding:0 4px;">1</span><span style="display:block; padding:0 4px;">2</span></span></div>
+            </div>
+            <div class="slack-actions">
+              <div class="abtn plus">+</div>
+              <div class="abtn aa">Aa</div>
+              <div class="abtn">😀</div>
+              <div class="abtn">📎</div>
+              <div class="abtn">🎥</div>
+              <div class="abtn">🎙️</div>
+              <div class="abtn">⋯</div>
+              <div class="spacer"></div>
+              <div class="send"><div class="main">전송</div><div class="arrow">▾</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rp">
+        <div class="rp-top">단축 입력 (LaTeX 없이)</div>
+        <div class="rp-content">
+          <div class="rp-item tip">
+            <div class="t">✨ 자연스럽게 치면 변환</div>
+            <div class="s">수학 표기 그대로 치면 자동으로 LaTeX로 변환을 제안해요. <kbd>Tab</kbd> 으로 확정, <kbd>Esc</kbd> 로 무시</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">📐 변환 규칙 (일부)</div>
+            <div class="s" style="font-family:ui-monospace,monospace; line-height:1.8;">
+              <code style="background:#F1F3F5;padding:1px 4px;border-radius:3px;">1/2</code> → ½<br/>
+              <code style="background:#F1F3F5;padding:1px 4px;border-radius:3px;">x^2</code> → x²<br/>
+              <code style="background:#F1F3F5;padding:1px 4px;border-radius:3px;">sqrt(x)</code> → √x<br/>
+              <code style="background:#F1F3F5;padding:1px 4px;border-radius:3px;">a_n</code> → 첨자<br/>
+              <code style="background:#F1F3F5;padding:1px 4px;border-radius:3px;">alpha</code> → α<br/>
+              <code style="background:#F1F3F5;padding:1px 4px;border-radius:3px;">pi</code> → π
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="desc"><code>1/2</code> 를 치자 옆에 보라색 점선 ghost preview가 떠 분수로의 변환을 제안. <code>Tab</code> 으로 확정하면 LaTeX 분수로 바뀐다. <b>LaTeX를 전혀 모르는 학생</b>도 평소 쓰는 표기 그대로 입력 가능. Live Preview에도 분수 결과 미리 렌더링.</div>
+  </div>
+
+  <!-- ============================================================
+       Screen 5 — [C] 전송 후 — 채팅방에 렌더링된 수식
+  ============================================================= -->
+  <div class="screen">
+    <div class="screen-label">
+      <div class="num">05</div>
+      <div class="step">수식 #5</div>
+      <div class="who consultant">컨설턴트</div>
+      <div class="title">전송 후 — 채팅방에 KaTeX 렌더링된 메시지</div>
+    </div>
+    <div class="frame">
+      <aside class="sb">
+        <div class="sb-brand"><div class="logo">L</div>Libera Console</div>
+        <div class="sb-section">담당 학생</div>
+        <div class="sb-list">
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm">민수</div><div class="last">∫... = √π/2</div></div></div>
+          <div class="item"><div class="av online"></div><div class="info"><div class="nm">서연</div><div class="last">감사합니다!</div></div></div>
+        </div>
+      </aside>
+
+      <section class="chat">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
+          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        </div>
+        <div class="messages">
+          <div class="msg-row"><div class="av"></div><div class="stack">
+            <div class="who-name">민수 · 오후 3:12</div>
+            <div class="bubble">선생님, 적분 문제 잘 모르겠어요... 정규분포 적분이요!</div>
+          </div></div>
+
+          <div class="msg-row right"><div class="stack">
+            <div class="bubble" style="max-width:380px;">
+              다음 풀이 같이 보자! 표준편차 공식부터:
+              <div class="math-block" style="background:#FFFAE0; border-color:#F0E2A8;">
+                σ² = <span style="display:inline-block; text-align:center;"><span style="display:block; border-bottom:1.5px solid #1F2328; padding:0 6px;">1</span><span style="display:block; padding:0 6px;">n</span></span>
+                Σ<sub style="font-size:11px;">i=1</sub><sup style="font-size:11px;">n</sup>
+                (x<sub style="font-size:11px;">i</sub> − μ)<sup style="font-size:11px;">2</sup>
+              </div>
+              가우스 적분도 같이:
+              <div class="math-block" style="background:#FFFAE0; border-color:#F0E2A8;">
+                ∫<sub style="font-size:11px;">−∞</sub><sup style="font-size:11px;">+∞</sup> e<sup style="font-size:11px;">−x²</sup> dx = √π
+              </div>
+            </div>
+            <div class="rxn-chip">✓ 1</div><div class="meta-line">오후 3:18</div>
+          </div></div>
+
+          <div class="msg-row"><div class="av"></div><div class="stack">
+            <div class="who-name">민수 · 오후 3:19</div>
+            <div class="bubble">오 깔끔하게 보여요! 인라인으로도 되나요? 예를 들면 <span class="math-inline" style="background:#F4EDFF; padding:1px 4px; border-radius:3px;">e<sup style="font-size:10px;">iπ</sup>+1=0</span> 같은 거?</div>
+          </div></div>
+        </div>
+        <div class="input">
+          <div class="slack-composer">
+            <div class="slack-format">
+              <div class="fbtn bold">B</div>
+              <div class="fbtn italic">I</div>
+              <div class="fbtn strike">S</div>
+              <div class="fdiv"></div>
+              <div class="fbtn">🔗</div>
+              <div class="fdiv"></div>
+              <div class="fbtn">1.</div>
+              <div class="fbtn">•</div>
+              <div class="fbtn">❝</div>
+              <div class="fdiv"></div>
+              <div class="fbtn code">&lt;/&gt;</div>
+              <div class="fbtn code">{ }</div>
+              <div class="fdiv"></div>
+              <div class="fbtn math">∑</div>
+              <div class="fbtn math-caret">▾</div>
+            </div>
+            <div class="slack-body">메시지 입력…</div>
+            <div class="slack-actions">
+              <div class="abtn plus">+</div>
+              <div class="abtn aa">Aa</div>
+              <div class="abtn">😀</div>
+              <div class="abtn">📎</div>
+              <div class="abtn">🎥</div>
+              <div class="abtn">🎙️</div>
+              <div class="abtn">⋯</div>
+              <div class="spacer"></div>
+              <div class="send disabled"><div class="main">전송</div><div class="arrow">▾</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rp">
+        <div class="rp-top">학생 정보</div>
+        <div class="rp-content">
+          <div class="rp-item">
+            <div class="t">민수 (고2)</div>
+            <div class="s">정치외교 + 수학 보충 중</div>
+          </div>
+          <div class="rp-item tip">
+            <div class="t">🧮 수식 메시지</div>
+            <div class="s">호버 시 "LaTeX 보기" 메뉴로 원본 코드 복사 가능 (학생이 노트에 옮길 때 유용)</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">📊 오늘 수식 사용</div>
+            <div class="s">블록 2건 · 인라인 1건</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="desc">컨설턴트가 보낸 메시지에 <b>블록 수식 2건</b>이 가운데 정렬로 깔끔히 렌더링. 학생의 답장은 <b>인라인 수식</b> 사용 — 본문 흐름 안에 보라색 배경으로 자연스럽게 녹아 있음. 메시지 호버 시 "LaTeX 보기"로 원본 코드 확인/복사 가능.</div>
+  </div>
+
+  <!-- ============================================================
+       Screen 6 — [S] 드래그 앤 드롭 — overlay
+  ============================================================= -->
+  <div class="screen">
+    <div class="screen-label">
+      <div class="num">06</div>
+      <div class="step">첨부 #1</div>
+      <div class="who student">학생</div>
+      <div class="title">드래그 앤 드롭 — 파일을 끌어오는 중 (보라색 점선 overlay)</div>
+    </div>
+    <div class="frame">
+      <aside class="sb">
+        <div class="sb-brand"><div class="logo">L</div>Libera</div>
+        <div class="sb-section">대화</div>
+        <div class="sb-list">
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm">Chloe 컨설턴트</div><div class="last">∫... = √π</div></div></div>
+          <div class="item"><div class="av"></div><div class="info"><div class="nm">Libera 운영팀</div><div class="last">결제가 완료되었어요</div></div></div>
+        </div>
+      </aside>
+
+      <section class="chat" style="position:relative;">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who"><div class="name">Chloe 컨설턴트</div><div class="status">접속 중</div></div>
+          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        </div>
+        <div class="messages" style="opacity:0.5;">
+          <div class="msg-row"><div class="av"></div><div class="stack">
+            <div class="who-name">Chloe · 오후 3:18</div>
+            <div class="bubble">다음 풀이 같이 보자! 표준편차 공식부터:</div>
+          </div></div>
+          <div class="msg-row right"><div class="stack">
+            <div class="bubble">오 깔끔하게 보여요!</div>
+          </div></div>
+        </div>
+
+        <!-- DnD Overlay -->
+        <div class="dnd-overlay">
+          <div class="icon">📥</div>
+          <div class="lbl">여기에 놓아 첨부하기</div>
+          <div class="sub">사진 4장 · PDF 1개 — 한 메시지로 함께 전송됩니다</div>
+        </div>
+        <div class="ghost-file">📸 +5</div>
+
+        <div class="input" style="opacity:0.5;">
+          <div class="slack-composer">
+            <div class="slack-format">
+              <div class="fbtn bold">B</div><div class="fbtn italic">I</div><div class="fbtn strike">S</div>
+              <div class="fdiv"></div>
+              <div class="fbtn">🔗</div>
+              <div class="fdiv"></div>
+              <div class="fbtn">1.</div><div class="fbtn">•</div><div class="fbtn">❝</div>
+              <div class="fdiv"></div>
+              <div class="fbtn code">&lt;/&gt;</div><div class="fbtn code">{ }</div>
+              <div class="fdiv"></div>
+              <div class="fbtn math">∑</div><div class="fbtn math-caret">▾</div>
+            </div>
+            <div class="slack-body">메시지 입력…</div>
+            <div class="slack-actions">
+              <div class="abtn plus">+</div><div class="abtn aa">Aa</div>
+              <div class="abtn">😀</div><div class="abtn">📎</div><div class="abtn">🎥</div><div class="abtn">🎙️</div><div class="abtn">⋯</div>
+              <div class="spacer"></div>
+              <div class="send disabled"><div class="main">전송</div><div class="arrow">▾</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rp">
+        <div class="rp-top">첨부 방법 3가지</div>
+        <div class="rp-content">
+          <div class="rp-item tip">
+            <div class="t">🖱️ 1. 드래그 앤 드롭</div>
+            <div class="s">파일을 채팅방 어디에든 끌어다 놓기 — 가장 빠른 방법</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">📎 2. 액션 패널</div>
+            <div class="s">[+] 또는 입력창 📎 / 🖼️ 클릭 → 파일 선택 다이얼로그</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">📋 3. 클립보드</div>
+            <div class="s">이미지 캡쳐 후 ⌘V 로 바로 붙여넣기 가능</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="desc">학생이 바탕화면에서 파일을 끌어 채팅방 위로 가져옴. 채팅 영역 전체에 보라색 점선 overlay + "여기에 놓아 첨부하기" 안내 + 안내문에 첨부 개수 미리 표시. 떠다니는 회색 카드는 드래그 중인 파일의 시각적 ghost.</div>
+  </div>
+
+  <!-- ============================================================
+       Screen 7 — [S] composer preview stripe (Slack-style)
+  ============================================================= -->
+  <div class="screen">
+    <div class="screen-label">
+      <div class="num">07</div>
+      <div class="step">첨부 #2</div>
+      <div class="who student">학생</div>
+      <div class="title">composer preview stripe — 사진 4장 + PDF 1개 + 캡션 작성 중</div>
+    </div>
+    <div class="frame">
+      <aside class="sb">
+        <div class="sb-brand"><div class="logo">L</div>Libera</div>
+        <div class="sb-section">대화</div>
+        <div class="sb-list">
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm">Chloe 컨설턴트</div><div class="last">∫... = √π</div></div></div>
+        </div>
+      </aside>
+
+      <section class="chat">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who"><div class="name">Chloe 컨설턴트</div><div class="status">접속 중</div></div>
+          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        </div>
+        <div class="messages">
+          <div class="msg-row"><div class="av"></div><div class="stack">
+            <div class="who-name">Chloe · 오후 3:18</div>
+            <div class="bubble">다음 풀이 같이 보자!</div>
+          </div></div>
+          <div class="msg-row right"><div class="stack">
+            <div class="bubble">알겠습니다! 수행평가 자료 정리해서 보내드릴게요</div>
+            <div class="rxn-chip">✓ 1</div><div class="meta-line">오후 3:22</div>
+          </div></div>
+        </div>
+        <div class="input">
+          <div class="slack-composer focused">
+            <div class="attach-stripe">
+              <div class="thumb" style="background:linear-gradient(135deg, #D6BCFA, #7C3AED);">
+                <div class="x">✕</div>
+              </div>
+              <div class="thumb" style="background:linear-gradient(135deg, #FBCFE8, #DB2777);"></div>
+              <div class="thumb" style="background:linear-gradient(135deg, #BAE6FD, #0284C7);"></div>
+              <div class="thumb uploading" style="background:linear-gradient(135deg, #FED7AA, #EA580C);"></div>
+              <div class="filecard">
+                <div class="ico">PDF</div>
+                <div class="meta">
+                  <div class="nm">수행평가_정리.pdf</div>
+                  <div class="sz">2.4 MB</div>
+                </div>
+                <div class="x">✕</div>
+              </div>
+              <div class="add-more">+</div>
+            </div>
+            <div class="slack-format">
+              <div class="fbtn bold">B</div><div class="fbtn italic">I</div><div class="fbtn strike">S</div>
+              <div class="fdiv"></div>
+              <div class="fbtn">🔗</div>
+              <div class="fdiv"></div>
+              <div class="fbtn">1.</div><div class="fbtn">•</div><div class="fbtn">❝</div>
+              <div class="fdiv"></div>
+              <div class="fbtn code">&lt;/&gt;</div><div class="fbtn code">{ }</div>
+              <div class="fdiv"></div>
+              <div class="fbtn math">∑</div><div class="fbtn math-caret">▾</div>
+            </div>
+            <div class="slack-body typed">
+              수행평가 자료입니다! 사진 4장 + PDF 1개 보냅니다 📤<span class="caret"></span>
+            </div>
+            <div class="slack-actions">
+              <div class="abtn plus">+</div><div class="abtn aa">Aa</div>
+              <div class="abtn">😀</div><div class="abtn">📎</div><div class="abtn">🎥</div><div class="abtn">🎙️</div><div class="abtn">⋯</div>
+              <div class="spacer"></div>
+              <div class="send"><div class="main">전송</div><div class="arrow">▾</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rp">
+        <div class="rp-top">첨부 작성 가이드</div>
+        <div class="rp-content">
+          <div class="rp-item tip">
+            <div class="t">📦 한 메시지에 묶어 전송</div>
+            <div class="s">사진과 파일을 한 번에 첨부하고 캡션도 같이 작성 — 받는 사람도 한 묶음으로 봐요</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">🖼️ Thumbnail 인터랙션</div>
+            <div class="s">호버 시 ✕ (첫 사진에 표시 중) · 클릭 시 큰 미리보기 · 드래그로 순서 변경</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">⏫ 업로드 진행</div>
+            <div class="s">4번째 사진은 업로드 중 (하단 초록 bar) · 완료된 것은 즉시 전송 가능</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="desc">composer 본문 위쪽에 가로 stripe로 첨부 미리보기. 사진 4장 thumbnail + PDF 카드 + "더 추가" 버튼. 첫 thumbnail에 호버 ✕ 표시. 4번째는 업로드 진행 bar. 캡션 텍스트도 함께 작성 — 모두 한 메시지로 묶여 전송.</div>
+  </div>
+
+  <!-- ============================================================
+       Screen 8 — [C측 수신] Slack 식 인라인 4장 + PDF + 캡션
+  ============================================================= -->
+  <div class="screen">
+    <div class="screen-label">
+      <div class="num">08</div>
+      <div class="step">첨부 #3</div>
+      <div class="who consultant">컨설턴트</div>
+      <div class="title">수신 메시지 — Slack 식 인라인 썸네일 누적 + 파일 카드</div>
+    </div>
+    <div class="frame">
+      <aside class="sb">
+        <div class="sb-brand"><div class="logo">L</div>Libera Console</div>
+        <div class="sb-section">담당 학생</div>
+        <div class="sb-list">
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm">민수</div><div class="last">📷 사진 4장 + 📎 1</div></div></div>
+          <div class="item"><div class="av online"></div><div class="info"><div class="nm">서연</div><div class="last">감사합니다!</div></div></div>
+          <div class="item"><div class="av"></div><div class="info"><div class="nm">현우</div><div class="last">네 알겠습니다</div></div></div>
+        </div>
+      </aside>
+
+      <section class="chat">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
+          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        </div>
+        <div class="messages">
+          <div class="msg-row right"><div class="stack">
+            <div class="bubble">다음 풀이 같이 보자!</div>
+            <div class="rxn-chip">✓ 1</div><div class="meta-line">오후 3:18</div>
+          </div></div>
+
+          <div class="msg-row"><div class="av"></div><div class="stack">
+            <div class="who-name">민수 · 오후 3:24</div>
+            <div class="bubble">수행평가 자료입니다! 사진 4장 + PDF 1개 보냅니다 📤</div>
+            <div class="attachment-box">
+              <div class="ph p2">📷 1</div>
+              <div class="ph p3">📷 2</div>
+              <div class="ph p4">📷 3</div>
+              <div class="ph p5">📷 4</div>
+            </div>
+            <div class="file-card" style="margin-top:6px;">
+              <div class="ico">PDF</div>
+              <div class="meta">
+                <div class="nm">수행평가_정리.pdf</div>
+                <div class="sz">2.4 MB · 클릭하여 미리보기</div>
+              </div>
+              <div class="dl">⬇</div>
+            </div>
+            <div class="meta-line">오후 3:24</div>
+          </div></div>
+        </div>
+        <div class="input">
+          <div class="slack-composer">
+            <div class="slack-format">
+              <div class="fbtn bold">B</div><div class="fbtn italic">I</div><div class="fbtn strike">S</div>
+              <div class="fdiv"></div>
+              <div class="fbtn">🔗</div>
+              <div class="fdiv"></div>
+              <div class="fbtn">1.</div><div class="fbtn">•</div><div class="fbtn">❝</div>
+              <div class="fdiv"></div>
+              <div class="fbtn code">&lt;/&gt;</div><div class="fbtn code">{ }</div>
+              <div class="fdiv"></div>
+              <div class="fbtn math">∑</div><div class="fbtn math-caret">▾</div>
+            </div>
+            <div class="slack-body">메시지 입력…</div>
+            <div class="slack-actions">
+              <div class="abtn plus">+</div><div class="abtn aa">Aa</div>
+              <div class="abtn">😀</div><div class="abtn">📎</div><div class="abtn">🎥</div><div class="abtn">🎙️</div><div class="abtn">⋯</div>
+              <div class="spacer"></div>
+              <div class="send disabled"><div class="main">전송</div><div class="arrow">▾</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rp">
+        <div class="rp-top">메시지 디테일</div>
+        <div class="rp-content">
+          <div class="rp-item tip">
+            <div class="t">🎯 Slack 식 인라인 누적</div>
+            <div class="s">사진 썸네일 100px 가로 wrap. 카톡식 1+2 / 2×2 / +N 오버레이 그리드는 사용하지 않음</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">📁 파일은 별도 카드</div>
+            <div class="s">사진과 시각적으로 분리되어 한눈에 구분. 미리보기 + 다운로드 버튼</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">💬 본문 + 첨부 = 한 메시지</div>
+            <div class="s">텍스트 → 이미지 인라인 → 파일 카드 순. 자료실 (§3.15 우측 패널 탭) 에도 자동 누적</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="desc">학생이 보낸 묶음 메시지가 컨설턴트 채팅방에 도착. <b>본문 텍스트 → 사진 인라인 (100px 가로 wrap, Slack 식) → PDF 파일 카드</b> 순. 사진 클릭 시 라이트박스 뷰어 (좌우 화살표·다운로드·닫기). 첨부물은 우측 패널 "자료" 탭에도 자동 누적.</div>
+  </div>
+
+  <!-- ============================================================
+       Screen 9 — [C측 수신] 6장 — Slack 식 인라인 wrap (+N 오버레이 없음)
+  ============================================================= -->
+  <div class="screen">
+    <div class="screen-label">
+      <div class="num">09</div>
+      <div class="step">첨부 #4</div>
+      <div class="who consultant">컨설턴트</div>
+      <div class="title">사진 6장 — Slack 식 가로 wrap (한 줄에 4 + 다음 줄에 2)</div>
+    </div>
+    <div class="frame">
+      <aside class="sb">
+        <div class="sb-brand"><div class="logo">L</div>Libera Console</div>
+        <div class="sb-section">담당 학생</div>
+        <div class="sb-list">
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm">민수</div><div class="last">📷 사진 6장</div></div></div>
+          <div class="item"><div class="av online"></div><div class="info"><div class="nm">서연</div><div class="last">감사합니다!</div></div></div>
+        </div>
+      </aside>
+
+      <section class="chat">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
+          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        </div>
+        <div class="messages">
+          <div class="msg-row right"><div class="stack">
+            <div class="bubble">오늘 수업 정리해서 사진으로 보내볼래?</div>
+            <div class="rxn-chip">✓ 1</div><div class="meta-line">오후 7:02</div>
+          </div></div>
+
+          <div class="msg-row"><div class="av"></div><div class="stack">
+            <div class="who-name">민수 · 오후 7:30</div>
+            <div class="bubble">오늘 수업 정리해서 보내드려요! (총 6장)</div>
+            <div class="attachment-box">
+              <div class="ph p2">📷 1</div>
+              <div class="ph p3">📷 2</div>
+              <div class="ph p4">📷 3</div>
+              <div class="ph p5">📷 4</div>
+              <div class="ph p6">📷 5</div>
+              <div class="ph p2">📷 6</div>
+            </div>
+            <div class="meta-line">오후 7:30</div>
+          </div></div>
+
+          <!-- 두 번째 예시: 사진 1장 단독 (단일 시 큰 썸네일) -->
+          <div class="msg-row"><div class="av"></div><div class="stack">
+            <div class="who-name">민수 · 오후 7:32</div>
+            <div class="bubble">이건 따로 한 장 더!</div>
+            <div class="attachment-box">
+              <div class="ph p4 single">📷 단독 (큰 썸네일)</div>
+            </div>
+            <div class="meta-line">오후 7:32</div>
+          </div></div>
+        </div>
+        <div class="input">
+          <div class="slack-composer">
+            <div class="slack-format">
+              <div class="fbtn bold">B</div><div class="fbtn italic">I</div><div class="fbtn strike">S</div>
+              <div class="fdiv"></div>
+              <div class="fbtn">🔗</div>
+              <div class="fdiv"></div>
+              <div class="fbtn">1.</div><div class="fbtn">•</div><div class="fbtn">❝</div>
+              <div class="fdiv"></div>
+              <div class="fbtn code">&lt;/&gt;</div><div class="fbtn code">{ }</div>
+              <div class="fdiv"></div>
+              <div class="fbtn math">∑</div><div class="fbtn math-caret">▾</div>
+            </div>
+            <div class="slack-body">메시지 입력…</div>
+            <div class="slack-actions">
+              <div class="abtn plus">+</div><div class="abtn aa">Aa</div>
+              <div class="abtn">😀</div><div class="abtn">📎</div><div class="abtn">🎥</div><div class="abtn">🎙️</div><div class="abtn">⋯</div>
+              <div class="spacer"></div>
+              <div class="send disabled"><div class="main">전송</div><div class="arrow">▾</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rp">
+        <div class="rp-top">첨부 수신 규칙 (Slack 식)</div>
+        <div class="rp-content">
+          <div class="rp-item tip">
+            <div class="t">🎨 자동 레이아웃</div>
+            <div class="s" style="line-height:1.8;">
+              <b>1장</b>: 단독 큰 썸네일 (280×220)<br/>
+              <b>2장 이상</b>: 100px 가로 wrap. 채팅 영역 너비 부족 시 다음 줄로 자동 wrap<br/>
+              <b>+N 오버레이 없음</b> — 모든 사진이 그대로 노출
+            </div>
+          </div>
+          <div class="rp-item">
+            <div class="t">🔍 사진 클릭</div>
+            <div class="s">라이트박스 뷰어 (좌우 화살표·다운로드·닫기)</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">📊 위 메시지</div>
+            <div class="s">사진 6장 모두 인라인 노출 (한 줄에 4 + 다음 줄에 2)</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="desc">사진 6장 묶음 — <b>Slack 식 인라인 wrap</b>. 카톡식 2×2 + <code>+N</code> 오버레이 패턴은 사용하지 않음 (Slack pivot 결정). 비교용으로 1장 단독 패턴도 함께 표시 (단일 시 큰 썸네일).</div>
+  </div>
+
+</div>
+
+</body>
+</html>

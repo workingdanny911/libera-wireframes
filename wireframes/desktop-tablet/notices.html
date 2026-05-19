@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>채팅 UI 와이어프레임 — notices (Desktop+Tablet)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 48px 32px 96px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: #F4F5F7;
+    color: #1F2328;
+  }
+  h1 { font-size: 24px; margin: 0 0 6px; font-weight: 700; }
+  .subtitle { font-size: 13px; color: #6E7681; margin: 0 0 32px; }
+  .page-meta {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 12px;
+    background: #1F2328; color: #FFF;
+    font-size: 11px; font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  /* ---------- Legend ---------- */
+  .legend {
+    margin: 0 0 40px;
+    padding: 16px 20px;
+    border: 1px dashed #6E7681;
+    border-radius: 12px;
+    background: #FFF;
+    font-size: 12px; color: #444; line-height: 1.7;
+    max-width: 1280px;
+  }
+  .legend b { color: #1F2328; }
+  .legend .row { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+  .legend .item { display: flex; align-items: center; gap: 6px; }
+  .legend .swatch { width: 18px; height: 12px; border-radius: 3px; border: 1px solid #1F2328; }
+  .dot-cat { width: 10px; height: 10px; border-radius: 50%; }
+  .cat-schedule { background: #2563EB; }
+  .cat-material { background: #5E27F0; }
+  .cat-info { background: #16A34A; }
+  .cat-urgent { background: #EF4444; }
+
+  /* ---------- Card wrapper ---------- */
+  .screens {
+    display: flex; flex-direction: column; gap: 56px;
+    max-width: 1280px;
+  }
+  .screen { display: flex; flex-direction: column; }
+  .screen-label {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .screen-label .num {
+    background: #1F2328; color: #FFF;
+    padding: 4px 10px; border-radius: 12px;
+    font-size: 11px; font-weight: 700;
+  }
+  .screen-label .step {
+    color: #B45309; font-size: 11px; font-weight: 700;
+    background: #FEF3C7; padding: 4px 10px; border-radius: 12px;
+  }
+  .screen-label .title { font-size: 15px; font-weight: 600; color: #1F2328; }
+  .screen-label .who {
+    font-size: 11px; color: #FFF;
+    padding: 4px 8px; border-radius: 10px; font-weight: 600;
+  }
+  .who.consultant { background: #2563EB; }
+  .who.student { background: #16A34A; }
+  .desc {
+    font-size: 12px; color: #6E7681;
+    margin: 10px 0 0; line-height: 1.6;
+    max-width: 1280px;
+  }
+
+  .frame {
+    width: 100%;
+    max-width: 1280px;
+    height: 760px;
+    background: #FFFFFF;
+    border: 1.5px solid #1F2328;
+    border-radius: 14px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 260px 1fr 320px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    position: relative;
+  }
+
+  /* ---------- Left sidebar ---------- */
+  .sb {
+    border-right: 1px solid #E5E7EB;
+    background: #FBFBFC;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .sb-brand {
+    height: 56px; padding: 0 16px;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid #E5E7EB;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
+  }
+  .sb-brand .logo {
+    width: 24px; height: 24px; border-radius: 6px;
+    background: #1F2328; color: #FFF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800;
+  }
+  .sb-section {
+    padding: 14px 16px 6px;
+    font-size: 10px; font-weight: 700;
+    color: #8B919A; letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+  .sb-nav { padding: 0 8px; }
+  .sb-nav .item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px; border-radius: 8px;
+    font-size: 12px; color: #4B5563;
+    margin-bottom: 2px;
+  }
+  .sb-nav .item .ic {
+    width: 16px; height: 16px;
+    background: #D1D5DB; border-radius: 4px;
+  }
+  .sb-nav .item.active {
+    background: #EEF2FF; color: #1E40AF; font-weight: 600;
+  }
+  .sb-nav .item.active .ic { background: #2563EB; }
+  .sb-nav .item.sub {
+    padding: 6px 12px 6px 28px;
+    font-size: 11px; color: #6E7681;
+  }
+  .sb-list { padding: 4px 8px 16px; flex: 1; }
+  .sb-list .item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px; border-radius: 8px;
+    font-size: 12px; margin-bottom: 2px;
+  }
+  .sb-list .item .av {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #D1D5DB; position: relative; flex-shrink: 0;
+  }
+  .sb-list .item .av.online::after {
+    content: ""; position: absolute; right: -1px; bottom: -1px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #16A34A; border: 2px solid #FBFBFC;
+  }
+  .sb-list .item .info { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
+  .sb-list .item .nm { font-size: 12px; font-weight: 600; color: #1F2328; }
+  .sb-list .item .last { font-size: 10px; color: #8B919A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sb-list .item.active { background: #1F2328; }
+  .sb-list .item.active .nm { color: #FFF; }
+  .sb-list .item.active .last { color: #C0C4CB; }
+
+  /* ---------- Center: Chat ---------- */
+  .chat { display: flex; flex-direction: column; min-width: 0; }
+  .chat-top {
+    height: 56px; padding: 0 18px;
+    border-bottom: 1px solid #E5E7EB;
+    display: flex; align-items: center; gap: 12px;
+    background: #FFF;
+  }
+  .chat-top .av {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #D1D5DB; position: relative;
+  }
+  .chat-top .av.online::after {
+    content: ""; position: absolute; right: -1px; bottom: -1px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #16A34A; border: 2px solid #FFF;
+  }
+  .chat-top .who { display: flex; flex-direction: column; }
+  .chat-top .who .name { font-size: 14px; font-weight: 600; }
+  .chat-top .who .status { font-size: 11px; color: #6E7681; }
+  .chat-top .tools { margin-left: auto; display: flex; gap: 8px; }
+  .chat-top .tools .t {
+    height: 32px; padding: 0 10px;
+    border: 1px solid #D1D5DB; border-radius: 8px;
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; color: #4B5563; background: #FFF;
+  }
+
+  /* ---------- Notice bar ---------- */
+  .notice-bar {
+    padding: 12px 18px;
+    background: #FEF3C7;
+    border-bottom: 1px solid #F0E2A8;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 12px; color: #7A5B17;
+    position: relative;
+  }
+  .notice-bar .pin {
+    width: 18px; height: 18px; background: #B45309; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #FFF; font-size: 10px;
+  }
+  .notice-bar .title {
+    font-weight: 600; color: #5B400B;
+    display: flex; align-items: center; gap: 8px;
+    flex: 1;
+  }
+  .notice-bar .badge-new {
+    background: #EF4444; color: #FFF;
+    font-size: 9px; font-weight: 700;
+    padding: 2px 6px; border-radius: 8px;
+  }
+  .notice-bar .meta {
+    font-size: 11px; color: #92731A;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .notice-bar .more {
+    font-size: 11px; color: #7A5B17;
+    text-decoration: underline; cursor: pointer;
+  }
+  .notice-bar .dots {
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    color: #7A5B17;
+  }
+  .notice-bar .pulse {
+    position: absolute; inset: 0;
+    border: 3px solid #B45309; border-radius: 4px;
+    opacity: 0.4;
+    pointer-events: none;
+    animation: pulse 1.6s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { transform: scale(1); opacity: 0.5; }
+    100% { transform: scale(1.02); opacity: 0; }
+  }
+  .comment-count {
+    background: #FFF; color: #7A5B17;
+    border: 1px solid #E0CE7D;
+    font-size: 10px; font-weight: 700;
+    padding: 2px 8px; border-radius: 10px;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+
+  /* ---------- Notice expanded dropdown ---------- */
+  .notice-expanded {
+    background: #FFFBEB;
+    border-bottom: 1.5px solid #F0E2A8;
+    padding: 8px 14px 14px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .notice-card {
+    background: #FFF;
+    border: 1px solid #F0E2A8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px; align-items: center;
+  }
+  .notice-card .cat-line {
+    display: flex; align-items: center; gap: 6px;
+    width: 50px; flex-direction: column;
+  }
+  .notice-card .cat-line .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .notice-card .cat-line .lbl { font-size: 9px; color: #6E7681; font-weight: 600; text-transform: uppercase; }
+  .notice-card .body .t { font-size: 13px; font-weight: 700; color: #1F2328; margin-bottom: 2px; }
+  .notice-card .body .s { font-size: 11px; color: #6E7681; }
+  .notice-card .right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .notice-card .dday {
+    font-size: 10px; color: #B45309; font-weight: 700;
+    background: #FEF3C7; padding: 2px 8px; border-radius: 8px;
+  }
+  .notice-card .more { color: #6E7681; cursor: pointer; }
+
+  /* ---------- Messages ---------- */
+  .messages {
+    flex: 1; overflow: hidden;
+    padding: 18px 24px;
+    display: flex; flex-direction: column;
+    gap: 14px;
+    background: #FFF;
+    position: relative;
+  }
+  .day-sep {
+    align-self: center;
+    font-size: 10px; color: #8B919A;
+    padding: 2px 12px; background: #F4F5F7; border-radius: 10px;
+    margin: 4px 0;
+  }
+  .msg-row { display: flex; align-items: flex-end; gap: 10px; position: relative; }
+  .msg-row.right { justify-content: flex-end; }
+  .msg-row .av {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #D1D5DB; flex-shrink: 0;
+  }
+  .msg-row .stack { display: flex; flex-direction: column; max-width: 60%; gap: 4px; }
+  .msg-row.right .stack { align-items: flex-end; }
+  .msg-row .who-name { font-size: 11px; color: #6E7681; padding-left: 4px; }
+  .bubble {
+    background: #F1F3F5;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border-top-left-radius: 4px;
+    font-size: 13px; line-height: 1.55;
+    color: #1F2328;
+    max-width: 520px;
+    position: relative;
+  }
+  .msg-row.right .bubble {
+    background: #FFE89A;
+    border-top-left-radius: 14px;
+    border-top-right-radius: 4px;
+  }
+  .meta-line {
+    display: flex; gap: 8px; align-items: center;
+    font-size: 10px; color: #8B919A;
+    padding: 0 4px;
+  }
+  .meta-line.read { color: #2563EB; }
+
+  /* ---------- Hover action bar over message ---------- */
+  .msg-row.hover .bubble {
+    box-shadow: 0 0 0 2px #2563EB;
+  }
+  .msg-action-bar {
+    position: absolute;
+    top: -16px; right: 0;
+    background: #FFF;
+    border: 1px solid #1F2328;
+    border-radius: 18px;
+    padding: 4px 6px;
+    display: flex; gap: 2px;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .msg-action-bar .ab {
+    width: 26px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    font-size: 13px; color: #4B5563;
+    background: #FFF;
+  }
+  .msg-action-bar .ab.active { background: #FFE89A; }
+
+  /* ---------- Message context dropdown ---------- */
+  .ctx-menu {
+    position: absolute;
+    top: 22px; right: -180px;
+    width: 200px;
+    background: #FFF;
+    border: 1px solid #1F2328;
+    border-radius: 10px;
+    padding: 6px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+    z-index: 20;
+    font-size: 12px;
+  }
+  .ctx-menu .it {
+    padding: 7px 10px;
+    border-radius: 6px;
+    display: flex; align-items: center; gap: 8px;
+    color: #1F2328;
+  }
+  .ctx-menu .it .k { color: #9CA3AF; margin-left: auto; font-size: 10px; }
+  .ctx-menu .it.danger { color: #DC2626; }
+  .ctx-menu .it.highlight {
+    background: #FEF3C7; color: #7A5B17; font-weight: 700;
+  }
+  .ctx-menu .divider { height: 1px; background: #E5E7EB; margin: 4px 0; }
+
+  /* ---------- Input bar ---------- */
+  .input {
+    padding: 12px 18px 16px;
+    border-top: 1px solid #E5E7EB;
+    background: #FFF;
+    display: flex; flex-direction: column; gap: 8px;
+    flex-shrink: 0;
+  }
+  .input .toolbar {
+    display: flex; gap: 4px; font-size: 11px; color: #6E7681;
+  }
+  .input .toolbar .tb {
+    width: 26px; height: 26px;
+    border: 1px solid #E5E7EB; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    background: #FFF;
+  }
+  .input .composer { display: flex; align-items: center; gap: 10px; }
+  .input .plus {
+    width: 36px; height: 36px;
+    border: 1px solid #C7CACF; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #FFF; color: #4B5563; font-size: 18px; flex-shrink: 0;
+  }
+  .input .plus.active {
+    background: #1F2328; color: #FFF; border-color: #1F2328;
+  }
+  .input .field {
+    flex: 1; height: 40px;
+    border: 1px solid #C7CACF; border-radius: 20px;
+    background: #FFF; display: flex; align-items: center;
+    padding: 0 16px; font-size: 13px; color: #9CA3AF;
+  }
+  .input .send {
+    height: 40px; padding: 0 22px;
+    border: none; border-radius: 20px;
+    background: #1F2328; color: #FFF;
+    font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; flex-shrink: 0;
+  }
+
+  /* ---------- Right panel ---------- */
+  .rp {
+    border-left: 1px solid #E5E7EB;
+    background: #FBFBFC;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .rp-top {
+    height: 56px; padding: 0 18px;
+    border-bottom: 1px solid #E5E7EB;
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600;
+  }
+  .rp-top .close {
+    margin-left: auto; width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    color: #6E7681; font-size: 16px;
+  }
+  .rp-tabs {
+    display: flex; gap: 4px; padding: 8px 14px;
+    border-bottom: 1px solid #E5E7EB;
+  }
+  .rp-tabs .tab {
+    padding: 6px 10px; font-size: 11px; color: #6E7681; border-radius: 6px;
+  }
+  .rp-tabs .tab.active { background: #1F2328; color: #FFF; font-weight: 600; }
+  .rp-content { padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; flex: 1; }
+
+  .rp-item {
+    border: 1px solid #E5E7EB; border-radius: 8px;
+    padding: 10px; background: #FFF;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .rp-item .t { font-size: 12px; font-weight: 600; color: #1F2328; }
+  .rp-item .s { font-size: 10px; color: #6E7681; }
+  .rp-item.new { border-color: #B45309; background: #FFFBEB; }
+  .rp-item.expired { background: #F4F5F7; opacity: 0.7; }
+  .rp-item.expired .t { color: #6E7681; text-decoration: line-through; }
+
+  /* ---------- Modal ---------- */
+  .dim {
+    position: absolute; inset: 0;
+    background: rgba(15, 23, 42, 0.32);
+    backdrop-filter: blur(1.5px);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 30;
+  }
+  .modal {
+    width: 560px;
+    background: #FFF;
+    border: 1.5px solid #1F2328;
+    border-radius: 14px;
+    padding: 24px 26px;
+    display: flex; flex-direction: column; gap: 16px;
+    box-shadow: 0 24px 56px rgba(0,0,0,0.22);
+  }
+  .modal h3 {
+    margin: 0; font-size: 17px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .modal h3 .ic {
+    width: 26px; height: 26px; border-radius: 8px;
+    background: #B45309; color: #FFF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .form-row { display: flex; flex-direction: column; gap: 6px; }
+  .form-row label {
+    font-size: 11px; color: #4B5563; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .ipt {
+    border: 1px solid #C7CACF; border-radius: 8px;
+    height: 38px; padding: 0 12px; font-size: 13px;
+    color: #1F2328; display: flex; align-items: center;
+  }
+  .ipt.placeholder { color: #9CA3AF; }
+  .textarea {
+    border: 1px solid #C7CACF; border-radius: 8px;
+    min-height: 90px; padding: 10px 12px;
+    font-size: 13px; color: #1F2328; line-height: 1.5;
+    white-space: pre-line;
+  }
+  .quote-in-modal {
+    background: #F4F5F7; border-left: 3px solid #6E7681;
+    padding: 8px 12px; font-size: 12px;
+    color: #4B5563; margin-bottom: 6px; border-radius: 4px;
+  }
+  .quote-in-modal b { color: #1F2328; }
+
+  .cat-chips { display: flex; gap: 8px; }
+  .cat-chips .chip {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border: 1px solid #E5E7EB; border-radius: 16px;
+    font-size: 12px; color: #4B5563;
+    background: #FFF;
+  }
+  .cat-chips .chip.selected { border-color: #1F2328; background: #1F2328; color: #FFF; }
+  .cat-chips .chip .d { width: 8px; height: 8px; border-radius: 50%; }
+
+  .check-row {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: #1F2328;
+  }
+  .check-row .cb {
+    width: 16px; height: 16px;
+    border: 1.5px solid #1F2328; border-radius: 4px;
+    background: #1F2328; position: relative;
+  }
+  .check-row .cb::after {
+    content: "✓"; position: absolute; inset: 0;
+    color: #FFF; font-size: 11px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .check-row .hint { font-size: 11px; color: #6E7681; margin-left: auto; }
+
+  .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
+  .btn-cancel {
+    background: #FFF; color: #4B5563; border: 1px solid #C7CACF;
+    padding: 8px 18px; border-radius: 18px; font-size: 12px; font-weight: 600;
+  }
+  .btn-ok {
+    background: #1F2328; color: #FFF;
+    padding: 8px 22px; border-radius: 18px; font-size: 12px; font-weight: 700;
+  }
+  .btn-danger {
+    background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5;
+    padding: 8px 18px; border-radius: 18px; font-size: 12px; font-weight: 600;
+  }
+
+  /* ---------- Action panel popover ---------- */
+  .action-pop {
+    position: absolute;
+    left: 24px; bottom: 92px;
+    width: 380px;
+    background: #FFF;
+    border: 1px solid #1F2328;
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+    padding: 16px;
+    z-index: 20;
+  }
+  .action-pop::after {
+    content: ""; position: absolute;
+    left: 18px; bottom: -8px;
+    width: 14px; height: 14px;
+    background: #FFF;
+    border-right: 1px solid #1F2328;
+    border-bottom: 1px solid #1F2328;
+    transform: rotate(45deg);
+  }
+  .action-pop h4 {
+    margin: 0 0 12px; font-size: 12px;
+    color: #1F2328; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  .action-grid .a {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 12px 6px;
+    border: 1px solid #E5E7EB; border-radius: 10px;
+    font-size: 11px; color: #4B5563;
+    text-align: center; background: #FFF;
+  }
+  .action-grid .a .ic {
+    width: 32px; height: 32px;
+    border-radius: 8px; background: #F1F3F5;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .action-grid .a.hover {
+    border-color: #1F2328; background: #FEF3C7;
+    color: #1F2328; font-weight: 600;
+  }
+  .action-grid .a.hover .ic { background: #FCD34D; }
+
+  /* ---------- Notice detail side panel (right panel replaces) ---------- */
+  .detail-panel { display: flex; flex-direction: column; height: 100%; }
+  .detail-head {
+    padding: 14px 16px;
+    border-bottom: 1px solid #E5E7EB;
+    background: #FFFBEB;
+  }
+  .detail-head .row1 {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 10px; color: #B45309; font-weight: 700;
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .detail-head .row1 .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .detail-head h4 {
+    margin: 0; font-size: 14px; color: #1F2328;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .detail-head .ttl-actions {
+    margin-left: auto;
+    width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #6E7681; background: #FFF; border: 1px solid #E5E7EB;
+  }
+  .detail-meta {
+    padding: 10px 16px;
+    border-bottom: 1px solid #E5E7EB;
+    font-size: 11px; color: #6E7681;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .detail-body {
+    padding: 14px 16px;
+    border-bottom: 1px solid #E5E7EB;
+  }
+  .detail-body .quote {
+    background: #F4F5F7; border-left: 3px solid #6E7681;
+    padding: 8px 12px; font-size: 12px;
+    color: #4B5563; margin-bottom: 8px;
+    border-radius: 4px;
+  }
+  .detail-body .text {
+    font-size: 13px; line-height: 1.6; color: #1F2328;
+  }
+
+  .comments-area {
+    flex: 1; overflow: hidden;
+    padding: 14px 16px;
+    background: #FBFBFC;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .comments-area .label {
+    font-size: 10px; font-weight: 700;
+    color: #8B919A; text-transform: uppercase; letter-spacing: 0.5px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .comments-area .label .cnt {
+    background: #1F2328; color: #FFF;
+    padding: 1px 6px; border-radius: 8px; font-size: 9px;
+  }
+
+  /* Compact comment bubble (in narrow side panel) */
+  .cmt { display: flex; gap: 8px; }
+  .cmt.right { justify-content: flex-end; }
+  .cmt .av { width: 24px; height: 24px; border-radius: 50%; background: #D1D5DB; flex-shrink: 0; }
+  .cmt .stack { display: flex; flex-direction: column; max-width: 75%; gap: 2px; }
+  .cmt.right .stack { align-items: flex-end; }
+  .cmt .who-name { font-size: 10px; color: #6E7681; padding: 0 4px; }
+  .cmt .bbl {
+    background: #F1F3F5; padding: 8px 10px;
+    border-radius: 10px; border-top-left-radius: 4px;
+    font-size: 12px; color: #1F2328; line-height: 1.4;
+  }
+  .cmt.right .bbl {
+    background: #FFE89A; border-top-left-radius: 10px;
+    border-top-right-radius: 4px;
+  }
+  .cmt .meta { font-size: 9px; color: #9CA3AF; padding: 0 4px; }
+  .cmt .meta.read { color: #2563EB; }
+
+  .comment-input {
+    margin-top: auto;
+    background: #FFF;
+    border-top: 1px solid #E5E7EB;
+    padding: 10px 14px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .comment-input .ic-btn {
+    width: 30px; height: 30px;
+    border: 1px solid #C7CACF; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #4B5563; font-size: 14px; flex-shrink: 0;
+  }
+  .comment-input .ipt {
+    flex: 1; height: 32px;
+    border: 1px solid #C7CACF; border-radius: 16px;
+    padding: 0 12px; display: flex; align-items: center;
+    font-size: 12px; color: #9CA3AF; background: #FFF;
+  }
+  .comment-input .ipt.typed { color: #1F2328; }
+  .comment-input .send-sm {
+    height: 32px; padding: 0 14px;
+    background: #1F2328; color: #FFF;
+    border-radius: 16px; font-size: 11px; font-weight: 700;
+    display: flex; align-items: center;
+  }
+
+  /* ---------- Pulse override for screen 4 ---------- */
+  .pulse-strong {
+    position: absolute; inset: -4px;
+    border: 3px solid #B45309; border-radius: 6px;
+    animation: pulseStrong 1.4s ease-out infinite;
+    pointer-events: none;
+  }
+  @keyframes pulseStrong {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.03); opacity: 0; }
+  }
+
+  /* tablet hint */
+  .tablet-hint {
+    display: inline-flex; gap: 6px; align-items: center;
+    font-size: 11px; color: #6E7681;
+    padding: 2px 8px;
+    border: 1px dashed #C7CACF; border-radius: 10px;
+    background: #FFF;
+  }
+</style>
+</head>
+<body>
+
+<div class="page-meta">DESKTOP + TABLET · <code style="background:rgba(255,255,255,0.15); padding:1px 6px; border-radius:4px; font-family:ui-monospace,monospace; color:#FFF;">notices</code></div>
+<h1>공지 — 메시지 공지화에서 만료까지</h1>
+<p class="subtitle">
+  <span style="background:#EEF2FF; color:#1E40AF; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600; margin-right:4px;">#feature</span>
+  <span style="background:#EEF2FF; color:#1E40AF; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600; margin-right:4px;">#notices</span>
+  <span style="background:#EEF2FF; color:#1E40AF; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600; margin-right:4px;">#flow</span>
+  <span style="background:#EEF2FF; color:#1E40AF; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600;">#student-side</span>
+  &nbsp;&nbsp;메시지의 공지화 → 다건 관리 → 댓글 → 만료까지. 9개 화면. 공지는 본문+댓글 구조로 쓰레드와 사실상 동일 (카카오톡 공지 모델 참고).
+</p>
+
+<div class="legend">
+  <div class="row">
+    <div class="item"><div class="swatch" style="background:#FEF3C7; border-color:#F0E2A8;"></div>공지 막대</div>
+    <div class="item"><div class="swatch" style="background:#FFFBEB; border-color:#F0E2A8;"></div>펼친 공지 패널</div>
+    <div class="item"><div class="dot-cat cat-schedule"></div>일정</div>
+    <div class="item"><div class="dot-cat cat-material"></div>자료</div>
+    <div class="item"><div class="dot-cat cat-info"></div>안내</div>
+    <div class="item"><div class="dot-cat cat-urgent"></div>긴급</div>
+    <div class="item"><div class="swatch" style="background:#F1F3F5;"></div>상대 메시지/댓글</div>
+    <div class="item"><div class="swatch" style="background:#FFE89A;"></div>내 메시지/댓글</div>
+  </div>
+  <div style="margin-top:10px; font-size:11px; color:#6E7681; line-height:1.7;">
+    • 공지 막대 좌측의 <b>색상 점</b>은 카테고리 ・ 우측에는 <b>D-day</b>(만료 카운트다운) + <b>💬 N</b>(댓글 카운트) ・ 다건일 땐 "공지 N건 모두 보기 ▾".
+    <br/>• 공지 상세는 우측 사이드 패널로 열린다 (쓰레드 상세와 동일 컴포넌트 재사용). 본문 카드 + 댓글 영역 + 하단 댓글 입력창.
+    <br/>• 학생 측은 모든 액션 버튼(⋯, 수정/해제 등)이 숨겨진 <b>읽기 + 댓글 전용</b> 모드.
+  </div>
+</div>
+
+<div class="screens">
+
+  <!-- =========================================================
+       Screen 1 — [C] 메시지 호버 + 더보기 메뉴 (공지로 등록)
+  ========================================================== -->
+  <div class="screen">
+    <div class="screen-label">
+      <div class="num">01</div>
+      <div class="step">Step 1</div>
+      <div class="who consultant">컨설턴트</div>
+      <div class="title">메시지 더보기 메뉴 — "공지로 등록" 진입 (경로 B)</div>
+      <div class="tablet-hint">📐 1280 × 760</div>
+    </div>
+    <div class="frame">
+      <aside class="sb">
+        <div class="sb-brand"><div class="logo">L</div>Libera Console</div>
+        <div class="sb-section">담당 학생</div>
+        <div class="sb-list">
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm">민수</div><div class="last">2/4 수요일…</div></div></div>
+          <div class="item"><div class="av online"></div><div class="info"><div class="nm">서연</div><div class="last">감사합니다!</div></div></div>
+          <div class="item"><div class="av"></div><div class="info"><div class="nm">현우</div><div class="last">네 알겠습니다</div></div></div>
+          <div class="item"><div class="av"></div><div class="info"><div class="nm">지민</div><div class="last">자료 잘 받았어요</div></div></div>
+        </div>
+      </aside>
+
+      <section class="chat">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who">
+            <div class="name">민수 (학생)</div>
+            <div class="status">접속 중</div>
+          </div>
+          <div class="tools">
+            <div class="t">🔍 검색</div>
+            <div class="t">≡ 메뉴</div>
+          </div>
+        </div>
+        <div class="messages">
+          <div class="day-sep">2026년 2월 1일 (월)</div>
+
+          <div class="thread-block" style="
+            border: 1.5px solid #5E27F0; background: #F8F5FF;
+            border-radius: 12px; padding: 12px 16px;
+            display: grid; grid-template-columns: auto 1fr auto;
+            gap: 12px; align-items: center;
+          ">
+            <div style="width:32px; height:32px; border-radius:8px; background:#5E27F0; color:#FFF; display:flex; align-items:center; justify-content:center; font-size:14px;">🧵</div>
+            <div>
+              <div style="font-size:12px; font-weight:700; color:#1F2328;">자기소개</div>
+              <div style="font-size:10px; color:#6E7681; margin-top:2px;">Chloe → 민수 · 댓글 1 · #인사 #첫수업</div>
+            </div>
+            <div style="color:#5E27F0;">›</div>
+          </div>
+
+          <div class="msg-row right hover">
+            <div class="stack" style="position:relative;">
+              <div class="msg-action-bar">
+                <div class="ab">↳</div>
+                <div class="ab">😊</div>
+                <div class="ab active">⋯</div>
+              </div>
+              <div class="bubble">2/4 수요일 오전 9시 어떨까요? 첫 수업으로 만나봐요!</div>
+              <div class="meta-line">10:55</div>
+
+              <div class="ctx-menu">
+                <div class="it">↳ 답장 <span class="k">R</span></div>
+                <div class="it">→ 전달</div>
+                <div class="it">😊 리액션</div>
+                <div class="it">⎘ 복사 <span class="k">⌘C</span></div>
+                <div class="divider"></div>
+                <div class="it highlight">📌 공지로 등록</div>
+                
+                <div class="divider"></div>
+                <div class="it danger">🗑 삭제</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="input">
+          <div class="toolbar">
+            <div class="tb">B</div><div class="tb">I</div><div class="tb">U</div>
+          </div>
+          <div class="composer">
+            <div class="plus">+</div>
+            <div class="field">메시지 입력…</div>
+            <div class="send">전송</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rp">
+        <div class="rp-top">학생 정보</div>
+        <div class="rp-tabs">
+          <div class="tab active">프로필</div>
+          <div class="tab">쓰레드</div>
+          <div class="tab">공지</div>
+          <div class="tab">자료</div>
+        </div>
+        <div class="rp-content">
+          <div class="rp-item">
+            <div class="t">민수 · 고2</div>
+            <div class="s">정치외교 관심</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">🧵 자기소개</div>
+            <div class="s">댓글 1 · #인사 #첫수업</div>
+          </div>
+          <div style="font-size:11px; color:#8B919A; padding: 8px 0;">
+            아직 등록된 공지가 없어요
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="desc">메시지 hover → 우상단 액션바 + 더보기 ⋯ 드롭다운. "공지로 등록"이 노란색으로 강조됨. 이 메시지의 본문이 그대로 공지 작성 모달의 인용으로 자동 채워진다.</div>
+  </div>
+
+  <!-- =========================================================
+       Screen 2 — [C] 공지 작성 모달 (경로 B)
+  ========================================================== -->
+  <div class="screen">
+    <div class="screen-label">
+      <div class="num">02</div>
+      <div class="step">Step 2</div>
+      <div class="who consultant">컨설턴트</div>
+      <div class="title">공지 작성 모달 — 본문에 원본 메시지 인용 자동 채움</div>
+    </div>
+    <div class="frame">
+      <aside class="sb" style="opacity:0.55;">
+        <div class="sb-brand"><div class="logo">L</div>Libera Console</div>
+        <div class="sb-section">담당 학생</div>
+        <div class="sb-list">
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm">민수</div><div class="last">2/4 수요일…</div></div></div>
+          <div class="item"><div class="av"></div><div class="info"><div class="nm">서연</div><div class="last">감사합니다!</div></div></div>
+        </div>
+      </aside>
+
+      <section class="chat" style="opacity:0.55;">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
+        </div>
+        <div class="messages">
+          <div class="msg-row right"><div class="stack"><div class="bubble">2/4 수요일 오전 9시 어떨까요?</div></div></div>
+        </div>
+      </section>
+
+      <aside class="rp" style="opacity:0.55;">
+        <div class="rp-top">학생 정보</div>
+      </aside>
+
+      <div class="dim">
+        <div class="modal">
+          <h3><span class="ic">📌</span>새 공지 등록</h3>
+
+          <div class="form-row">
+            <label>제목 * (60자 이내)</label>
+            <div class="ipt">첫 수업 — 2/4(수) 오전 9시</div>
+          </div>
+
+          <div class="form-row">
+            <label>본문 * (원본 메시지 자동 인용)</label>
+            <div class="textarea"><div class="quote-in-modal"><b>Chloe</b> · 오전 10:55<br/>2/4 수요일 오전 9시 어떨까요? 첫 수업으로 만나봐요!</div>잊지 말고 9시까지 입장해주세요! 노트북은 미리 켜두기 👍</div>
+          </div>
+
+          <div class="form-row">
+            <label>카테고리</label>
+            <div class="cat-chips">
+              <div class="chip selected"><div class="d cat-schedule"></div>일정</div>
+              <div class="chip"><div class="d cat-material"></div>자료</div>
+              <div class="chip"><div class="d cat-info"></div>안내</div>
+              <div class="chip"><div class="d cat-urgent"></div>긴급</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>만료일 (선택)</label>
+            <div class="ipt">2026-02-04 12:00 <span style="margin-left:auto; color:#6E7681; font-size:11px;">수업 직후 자동 만료</span></div>
+          </div>
+
+          <div class="check-row">
+            <div class="cb"></div>
+            <div>학생에게 알림 발송</div>
+            <div class="hint">푸시 + 채팅방 배지로 강조</div>
+          </div>
+
+          <div class="actions">
+            <div class="btn-cancel">취소</div>
+            <div class="btn-ok">공지 등록</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="desc">경로 B: 원본 메시지가 본문 textarea의 인용 박스로 자동 채워지고, 그 위에 사용자가 코멘트를 덧붙일 수 있다. 카테고리는 4종(색상 점) 중 택1. 만료일·알림 발송 옵션.</div>
+  </div>
+
+  <!-- =========================================================
+       Screen 3 — [C] 단건 공지 등록 완료
+  ========================================================== -->
+  <div class="screen">
+    <div class="screen-label">
+      <div class="num">03</div>
+      <div class="step">Step 3</div>
+      <div class="who consultant">컨설턴트</div>
+      <div class="title">단건 공지 — 채팅방 상단 막대 (D-3, 댓글 0)</div>
+    </div>
+    <div class="frame">
+      <aside class="sb">
+        <div class="sb-brand"><div class="logo">L</div>Libera Console</div>
+        <div class="sb-section">담당 학생</div>
+        <div class="sb-list">
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm">민수</div><div class="last">📌 첫 수업 — 2/4(수)…</div></div></div>
+          <div class="item"><div class="av online"></div><div class="info"><div class="nm">서연</div><div class="last">감사합니다!</div></div></div>
+          <div class="item"><div class="av"></div><div class="info"><div class="nm">현우</div><div class="last">네 알겠습니다</div></div></div>
+        </div>
+      </aside>
+
+      <section class="chat">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
+          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        </div>
+
+        <div class="notice-bar">
+          <div class="dot-cat cat-schedule" style="width:10px; height:10px;"></div>
+          <div class="pin">📌</div>
+          <div class="title">첫 수업 — 2/4(수) 오전 9시</div>
+          <div class="meta">
+            <span class="comment-count">💬 0</span>
+            <span style="background:#FFF; border:1px solid #E0CE7D; padding:2px 8px; border-radius:10px; font-weight:700;">D-3</span>
+            <span class="more">자세히 보기 ›</span>
+          </div>
+          <div class="dots">⋯</div>
+        </div>
+
+        <div class="messages">
+          <div class="day-sep">2026년 2월 1일 (월)</div>
+          <div class="thread-block" style="border:1.5px solid #5E27F0; background:#F8F5FF; border-radius:12px; padding:12px 16px; display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center;">
+            <div style="width:32px; height:32px; border-radius:8px; background:#5E27F0; color:#FFF; display:flex; align-items:center; justify-content:center;">🧵</div>
+            <div>
+              <div style="font-size:12px; font-weight:700;">자기소개</div>
+              <div style="font-size:10px; color:#6E7681;">Chloe → 민수 · 댓글 1</div>
+            </div>
+            <div style="color:#5E27F0;">›</div>
+          </div>
+          <div class="msg-row right">
+            <div class="stack">
+              <div class="bubble">2/4 수요일 오전 9시 어떨까요? 첫 수업으로 만나봐요!</div>
+              <div class="meta-line">10:55</div>
+            </div>
+          </div>
+          <div class="msg-row right">
+            <div class="stack">
+              <div class="bubble" style="background: #FFFBEB; border: 1px dashed #F0E2A8;">📌 위 메시지가 공지로 등록되었습니다.</div>
+              <div class="meta-line">시스템 · 10:57</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="input">
+          <div class="toolbar"><div class="tb">B</div><div class="tb">I</div><div class="tb">U</div></div>
+          <div class="composer">
+            <div class="plus">+</div>
+            <div class="field">메시지 입력…</div>
+            <div class="send">전송</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rp">
+        <div class="rp-top">학생 정보</div>
+        <div class="rp-tabs">
+          <div class="tab">프로필</div>
+          <div class="tab active">공지</div>
+          <div class="tab">쓰레드</div>
+          <div class="tab">자료</div>
+        </div>
+        <div class="rp-content">
+          <div class="rp-item new">
+            <div class="t">📌 첫 수업 — 2/4(수) 오전 9시</div>
+            <div class="s">일정 · D-3 · 댓글 0</div>
+          </div>
+          <div class="rp-item" style="border-style:dashed; background:#FAFAFC; color:#9CA3AF; text-align:center;">
+            <div class="t" style="color:#9CA3AF;">+ 새 공지</div>
+          </div>
+          <div style="font-size:10px; color:#8B919A; margin-top:8px;">
+            ⏷ 지난 공지 (0)
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="desc">채팅방 상단에 노란 막대 등장. 좌측 파란 점(일정) + 📌 + 제목 + 댓글 카운트 + D-day. 채팅 흐름엔 시스템 안내 메시지(점선 박스)로 등록 사실이 한 줄 남는다.</div>
+  </div>
+
+  <!-- =========================================================
+       Screen 4 — [S] 학생 첫 진입 - 펄스 강조 + NEW
+  ========================================================== -->
+  <div class="screen">
+    <div class="screen-label">
+      <div class="num">04</div>
+      <div class="step">Step 4</div>
+      <div class="who student">학생</div>
+      <div class="title">학생 첫 진입 — 공지 막대 펄스 강조 + NEW</div>
+    </div>
+    <div class="frame">
+      <aside class="sb">
+        <div class="sb-brand"><div class="logo">L</div>Libera</div>
+        <div class="sb-section">대화</div>
+        <div class="sb-list">
+          <div class="item active">
+            <div class="av online"></div>
+            <div class="info">
+              <div class="nm">Chloe 컨설턴트</div>
+              <div class="last">📌 첫 수업 — 2/4(수)…</div>
+            </div>
+          </div>
+          <div class="item"><div class="av"></div><div class="info"><div class="nm">Libera 운영팀</div><div class="last">결제 완료</div></div></div>
+        </div>
+        <div class="sb-section">바로가기</div>
+        <nav class="sb-nav">
+          <div class="item"><div class="ic"></div>자료실</div>
+          <div class="item"><div class="ic"></div>캘린더</div>
+        </nav>
+      </aside>
+
+      <section class="chat">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who"><div class="name">Chloe 컨설턴트</div><div class="status">접속 중</div></div>
+          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        </div>
+
+        <div class="notice-bar" style="position:relative;">
+          <div class="pulse-strong"></div>
+          <div class="dot-cat cat-schedule" style="width:10px; height:10px;"></div>
+          <div class="pin">📌</div>
+          <div class="title">
+            첫 수업 — 2/4(수) 오전 9시
+            <span class="badge-new">NEW</span>
+          </div>
+          <div class="meta">
+            <span class="comment-count">💬 0</span>
+            <span style="background:#FFF; border:1px solid #E0CE7D; padding:2px 8px; border-radius:10px; font-weight:700;">D-3</span>
+            <span class="more">자세히 보기 ›</span>
+          </div>
+        </div>
+
+        <div class="messages">
+          <div class="day-sep">2026년 2월 1일 (월)</div>
+          <div class="thread-block" style="border:1.5px solid #5E27F0; background:#F8F5FF; border-radius:12px; padding:12px 16px; display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center;">
+            <div style="width:32px; height:32px; border-radius:8px; background:#5E27F0; color:#FFF; display:flex; align-items:center; justify-content:center;">🧵</div>
+            <div>
+              <div style="font-size:12px; font-weight:700;">자기소개</div>
+              <div style="font-size:10px; color:#6E7681;">댓글 1</div>
+            </div>
+            <div style="color:#5E27F0;">›</div>
+          </div>
+          <div class="msg-row">
+            <div class="av"></div>
+            <div class="stack">
+              <div class="who-name">Chloe · 10:55</div>
+              <div class="bubble">2/4 수요일 오전 9시 어떨까요? 첫 수업으로 만나봐요!</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="input">
+          <div class="toolbar"><div class="tb">B</div><div class="tb">I</div><div class="tb">U</div></div>
+          <div class="composer">
+            <div class="plus">+</div>
+            <div class="field">메시지 입력…</div>
+            <div class="send">전송</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rp">
+        <div class="rp-top">컨설턴트 정보</div>
+        <div class="rp-content">
+          <div class="rp-item">
+            <div class="t">Chloe</div>
+            <div class="s">서울대 정치외교 · 외대부고</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">잔여 수업</div>
+            <div class="s">12 / 12회</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="desc">학생 시점. 공지 막대 외곽으로 펄스 그림자가 한 번 펴졌다 사라지며 시선을 끈다. 우측에 NEW 라벨. <b>학생용 공지는 ⋯ 메뉴가 없다(읽기 전용).</b></div>
+  </div>
+
+  <!-- =========================================================
+       Screen 5 — [C] 두 번째 공지 작성 (액션 패널 → 공지 등록)
+  ========================================================== -->
+  <div class="screen">
+    <div class="screen-label">
+      <div class="num">05</div>
+      <div class="step">Step 5</div>
+      <div class="who consultant">컨설턴트</div>
+      <div class="title">두 번째 공지 작성 진입 — [+] 액션 패널 → "공지 등록"</div>
+    </div>
+    <div class="frame">
+      <aside class="sb">
+        <div class="sb-brand"><div class="logo">L</div>Libera Console</div>
+        <div class="sb-section">담당 학생</div>
+        <div class="sb-list">
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm">민수</div><div class="last">알겠습니다!</div></div></div>
+          <div class="item"><div class="av online"></div><div class="info"><div class="nm">서연</div><div class="last">감사합니다!</div></div></div>
+          <div class="item"><div class="av"></div><div class="info"><div class="nm">현우</div><div class="last">네 알겠습니다</div></div></div>
+        </div>
+      </aside>
+
+      <section class="chat" style="position:relative;">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
+          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        </div>
+
+        <div class="notice-bar">
+          <div class="dot-cat cat-schedule" style="width:10px; height:10px;"></div>
+          <div class="pin">📌</div>
+          <div class="title">첫 수업 — 2/4(수) 오전 9시</div>
+          <div class="meta">
+            <span class="comment-count">💬 2</span>
+            <span style="background:#FFF; border:1px solid #E0CE7D; padding:2px 8px; border-radius:10px; font-weight:700;">D-2</span>
+            <span class="more">자세히 보기 ›</span>
+          </div>
+          <div class="dots">⋯</div>
+        </div>
+
+        <div class="messages">
+          <div class="day-sep">2026년 2월 2일 (화)</div>
+          <div class="msg-row right">
+            <div class="stack">
+              <div class="bubble">자료 제출 마감을 공지로 올려둘게요</div>
+              <div class="meta-line">14:21</div>
+            </div>
+          </div>
+          <div class="msg-row">
+            <div class="av"></div>
+            <div class="stack">
+              <div class="who-name">민수 · 14:22</div>
+              <div class="bubble">넵 알겠습니다!</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-pop">
+          <h4>액션</h4>
+          <div class="action-grid">
+            <div class="a"><div class="ic">🧵</div>새 쓰레드</div>
+            <div class="a"><div class="ic">🎥</div>화상수업 예약</div>
+            <div class="a"><div class="ic">📎</div>자료 요청</div>
+            <div class="a hover"><div class="ic">📌</div>공지 등록</div>
+            <div class="a"><div class="ic">🗓️</div>일정 등록</div>
+            <div class="a"><div class="ic">📊</div>설문 / 투표</div>
+            <div class="a"><div class="ic">🖼️</div>이미지</div>
+            <div class="a"><div class="ic">📁</div>파일</div>
+          </div>
+        </div>
+
+        <div class="input">
+          <div class="toolbar"><div class="tb">B</div><div class="tb">I</div><div class="tb">U</div></div>
+          <div class="composer">
+            <div class="plus active">+</div>
+            <div class="field">메시지 입력…</div>
+            <div class="send">전송</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rp">
+        <div class="rp-top">학생 정보</div>
+        <div class="rp-tabs">
+          <div class="tab">프로필</div>
+          <div class="tab active">공지</div>
+          <div class="tab">쓰레드</div>
+          <div class="tab">자료</div>
+        </div>
+        <div class="rp-content">
+          <div class="rp-item new">
+            <div class="t">📌 첫 수업 — 2/4(수)</div>
+            <div class="s">일정 · D-2 · 댓글 2</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="desc">경로 A: 첫 공지 등록 이틀 뒤, 컨설턴트가 자료 제출 공지를 추가하려 한다. [+] 클릭 → 액션 패널 → "공지 등록"이 hover 강조된 상태. 클릭 시 빈 모달(인용 없음)이 열린다.</div>
+  </div>
+
+  <!-- =========================================================
+       Screen 6 — [C] 다건 공지 접힌 상태
+  ========================================================== -->
+  <div class="screen">
+    <div class="screen-label">
+      <div class="num">06</div>
+      <div class="step">Step 6</div>
+      <div class="who consultant">컨설턴트</div>
+      <div class="title">다건 공지 (2건) — 접힌 상태, 가장 최근 공지가 막대에 표시</div>
+    </div>
+    <div class="frame">
+      <aside class="sb">
+        <div class="sb-brand"><div class="logo">L</div>Libera Console</div>
+        <div class="sb-section">담당 학생</div>
+        <div class="sb-list">
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm">민수</div><div class="last">📌 자기소개서 초안…</div></div></div>
+          <div class="item"><div class="av online"></div><div class="info"><div class="nm">서연</div><div class="last">감사합니다!</div></div></div>
+        </div>
+      </aside>
+
+      <section class="chat">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
+          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        </div>
+
+        <div class="notice-bar">
+          <div class="dot-cat cat-material" style="width:10px; height:10px;"></div>
+          <div class="pin">📌</div>
+          <div class="title">수업 전 자기소개서 초안 제출</div>
+          <div class="meta">
+            <span class="comment-count">💬 0</span>
+            <span style="background:#FFF; border:1px solid #E0CE7D; padding:2px 8px; border-radius:10px; font-weight:700;">D-2</span>
+            <span class="more">공지 2건 모두 보기 ▾</span>
+          </div>
+          <div class="dots">⋯</div>
+        </div>
+
+        <div class="messages">
+          <div class="day-sep">2026년 2월 2일 (화)</div>
+          <div class="msg-row right">
+            <div class="stack">
+              <div class="bubble" style="background: #FFFBEB; border: 1px dashed #F0E2A8;">📌 "수업 전 자기소개서 초안 제출" 공지가 등록되었습니다.</div>
+              <div class="meta-line">시스템 · 14:25</div>
+            </div>
+          </div>
+          <div class="msg-row">
+            <div class="av"></div>
+            <div class="stack">
+              <div class="who-name">민수 · 14:26</div>
+              <div class="bubble">분량은 어느 정도면 될까요?</div>
+            </div>
+          </div>
+          <div class="msg-row right">
+            <div class="stack">
+              <div class="bubble">A4 1~2장이면 충분해요! 진로 동기 위주로 적어보세요</div>
+              <div class="meta-line">14:28</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="input">
+          <div class="toolbar"><div class="tb">B</div><div class="tb">I</div><div class="tb">U</div></div>
+          <div class="composer">
+            <div class="plus">+</div>
+            <div class="field">메시지 입력…</div>
+            <div class="send">전송</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rp">
+        <div class="rp-top">학생 정보</div>
+        <div class="rp-tabs">
+          <div class="tab">프로필</div>
+          <div class="tab active">공지</div>
+          <div class="tab">쓰레드</div>
+          <div class="tab">자료</div>
+        </div>
+        <div class="rp-content">
+          <div class="rp-item new">
+            <div class="t">📌 자기소개서 초안 제출</div>
+            <div class="s">자료 · D-2 · 댓글 0</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">📌 첫 수업 — 2/4(수)</div>
+            <div class="s">일정 · D-2 · 댓글 2</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="desc">공지 막대에는 항상 <b>가장 최근에 등록된 공지</b>가 표시. 좌측 점도 그 카테고리(자료=보라). 우측 "공지 2건 모두 보기 ▾"로 펼쳐볼 수 있음을 명시.</div>
+  </div>
+
+  <!-- =========================================================
+       Screen 7 — [C] 공지 펼쳐보기 드롭다운
+  ========================================================== -->
+  <div class="screen">
+    <div class="screen-label">
+      <div class="num">07</div>
+      <div class="step">Step 7</div>
+      <div class="who consultant">컨설턴트</div>
+      <div class="title">공지 펼쳐보기 — 드롭다운 패널로 2건 모두 노출</div>
+    </div>
+    <div class="frame">
+      <aside class="sb">
+        <div class="sb-brand"><div class="logo">L</div>Libera Console</div>
+        <div class="sb-section">담당 학생</div>
+        <div class="sb-list">
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm">민수</div><div class="last">A4 1~2장이면…</div></div></div>
+          <div class="item"><div class="av online"></div><div class="info"><div class="nm">서연</div><div class="last">감사합니다!</div></div></div>
+        </div>
+      </aside>
+
+      <section class="chat">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
+          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        </div>
+
+        <div class="notice-bar">
+          <div class="dot-cat cat-material" style="width:10px; height:10px;"></div>
+          <div class="pin">📌</div>
+          <div class="title">수업 전 자기소개서 초안 제출</div>
+          <div class="meta">
+            <span class="comment-count">💬 0</span>
+            <span style="background:#FFF; border:1px solid #E0CE7D; padding:2px 8px; border-radius:10px; font-weight:700;">D-2</span>
+            <span class="more" style="font-weight:700;">공지 2건 모두 보기 ▴</span>
+          </div>
+          <div class="dots">⋯</div>
+        </div>
+
+        <div class="notice-expanded">
+          <div style="font-size:10px; font-weight:700; color:#8B919A; text-transform:uppercase; letter-spacing:0.5px; padding:4px 4px 0;">
+            전체 공지 2건 · 최신순
+          </div>
+          <div class="notice-card">
+            <div class="cat-line">
+              <div class="dot cat-material"></div>
+              <div class="lbl">자료</div>
+            </div>
+            <div class="body">
+              <div class="t">수업 전 자기소개서 초안 제출</div>
+              <div class="s">Chloe · 2/2 14:25 · 만료 2/4 09:00 · 알림 발송됨 · 조회 1명</div>
+            </div>
+            <div class="right">
+              <div class="dday">D-2</div>
+              <div class="more">⋯</div>
+            </div>
+          </div>
+          <div class="notice-card">
+            <div class="cat-line">
+              <div class="dot cat-schedule"></div>
+              <div class="lbl">일정</div>
+            </div>
+            <div class="body">
+              <div class="t">첫 수업 — 2/4(수) 오전 9시</div>
+              <div class="s">Chloe · 2/1 10:57 · 만료 2/4 12:00 · 알림 발송됨 · 조회 1명 · 💬 2</div>
+            </div>
+            <div class="right">
+              <div class="dday">D-2</div>
+              <div class="more">⋯</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; font-size:11px; color:#7A5B17; padding:4px 4px 0;">
+            <div style="height:1px; background:#F0E2A8; flex:1;"></div>
+            <span>지난 공지 보기 →</span>
+          </div>
+        </div>
+
+        <div class="messages">
+          <div class="msg-row right">
+            <div class="stack">
+              <div class="bubble">A4 1~2장이면 충분해요!</div>
+              <div class="meta-line">14:28</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="input">
+          <div class="toolbar"><div class="tb">B</div><div class="tb">I</div><div class="tb">U</div></div>
+          <div class="composer">
+            <div class="plus">+</div>
+            <div class="field">메시지 입력…</div>
+            <div class="send">전송</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rp">
+        <div class="rp-top">학생 정보</div>
+        <div class="rp-tabs">
+          <div class="tab">프로필</div>
+          <div class="tab active">공지</div>
+          <div class="tab">쓰레드</div>
+          <div class="tab">자료</div>
+        </div>
+        <div class="rp-content">
+          <div class="rp-item new">
+            <div class="t">📌 자기소개서 초안 제출</div>
+            <div class="s">자료 · D-2 · 댓글 0</div>
+          </div>
+          <div class="rp-item">
+            <div class="t">📌 첫 수업 — 2/4(수)</div>
+            <div class="s">일정 · D-2 · 댓글 2</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="desc">막대 아래에 드롭다운으로 슬라이드 인. 각 카드: 카테고리 색상 점 + 라벨 / 제목 / 메타(작성자, 작성일, 만료, 알림, 조회, 댓글 카운트) / D-day + ⋯ 메뉴. 하단에 "지난 공지 보기" 진입점.</div>
+  </div>
+
+  <!-- =========================================================
+       Screen 8 — [C/S] 공지 상세 + 댓글 (사이드 패널)
+  ========================================================== -->
+  <div class="screen">
+    <div class="screen-label">
+      <div class="num">08</div>
+      <div class="step">Step 8</div>
+      <div class="who consultant">컨설턴트</div>
+      <div class="who student">학생</div>
+      <div class="title">공지 상세 + 댓글 — 본문 + 댓글 (쓰레드 상세와 동일 컴포넌트 재사용)</div>
+    </div>
+    <div class="frame">
+      <aside class="sb">
+        <div class="sb-brand"><div class="logo">L</div>Libera Console</div>
+        <div class="sb-section">담당 학생</div>
+        <div class="sb-list">
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm">민수</div><div class="last">9시까지 들어갈게요</div></div></div>
+          <div class="item"><div class="av online"></div><div class="info"><div class="nm">서연</div><div class="last">감사합니다!</div></div></div>
+        </div>
+      </aside>
+
+      <section class="chat">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
+          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        </div>
+
+        <div class="notice-bar">
+          <div class="dot-cat cat-material" style="width:10px; height:10px;"></div>
+          <div class="pin">📌</div>
+          <div class="title">수업 전 자기소개서 초안 제출</div>
+          <div class="meta">
+            <span class="comment-count">💬 0</span>
+            <span style="background:#FFF; border:1px solid #E0CE7D; padding:2px 8px; border-radius:10px; font-weight:700;">D-2</span>
+            <span class="more">공지 2건 모두 보기 ▾</span>
+          </div>
+        </div>
+
+        <div class="messages">
+          <div class="msg-row right">
+            <div class="stack">
+              <div class="bubble">A4 1~2장이면 충분해요!</div>
+              <div class="meta-line">14:28</div>
+            </div>
+          </div>
+          <div class="msg-row">
+            <div class="av"></div>
+            <div class="stack">
+              <div class="who-name">민수 · 14:30</div>
+              <div class="bubble">넵 알겠습니다 🙌</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="input">
+          <div class="toolbar"><div class="tb">B</div><div class="tb">I</div><div class="tb">U</div></div>
+          <div class="composer">
+            <div class="plus">+</div>
+            <div class="field">메시지 입력…</div>
+            <div class="send">전송</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right panel becomes Notice Detail -->
+      <aside class="rp">
+        <div class="detail-panel">
+          <div class="detail-head">
+            <div class="row1">
+              <div class="dot cat-schedule" style="width:8px; height:8px; border-radius:50%;"></div>
+              <span>일정 공지</span>
+            </div>
+            <div style="display:flex; align-items:center;">
+              <h4>첫 수업 — 2/4(수) 오전 9시</h4>
+              <div class="ttl-actions">⋯</div>
+            </div>
+          </div>
+          <div class="detail-meta">
+            <div>작성자: Chloe · 2/1 10:57</div>
+            <div>만료일: 2026-02-04 12:00 (D-2)</div>
+            <div>알림 발송 ✓ · 조회 1명 · 💬 2</div>
+          </div>
+          <div class="detail-body">
+            <div class="quote"><b>Chloe</b> · 10:55<br/>2/4 수요일 오전 9시 어떨까요?</div>
+            <div class="text">잊지 말고 9시까지 입장해주세요! 노트북은 미리 켜두기 👍</div>
+          </div>
+
+          <div class="comments-area">
+            <div class="label">댓글 <span class="cnt">2</span></div>
+
+            <div class="cmt">
+              <div class="av"></div>
+              <div class="stack">
+                <div class="who-name">민수 · 14:31</div>
+                <div class="bbl">넵! 9시까지 들어갈게요 :)</div>
+                
+              </div>
+            </div>
+
+            <div class="cmt right">
+              <div class="stack">
+                <div class="who-name">Chloe · 14:32</div>
+                <div class="bbl">좋아요! 늦지 않게 입장 부탁해요 🙌</div>
+                
+              </div>
+            </div>
+          </div>
+
+          <div class="comment-input">
+            <div class="ic-btn">+</div>
+            <div class="ipt typed">자기소개서도 빨리 마무리할게요</div>
+            <div class="send-sm">댓글</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="desc">우측 패널이 공지 상세 모드로 전환. 상단: 카테고리 점 + 제목 + ⋯ (수정/만료일 연장/해제/삭제). 메타 → 본문(인용+코멘트) → <b>댓글 영역(쓰레드와 동일 컴포넌트)</b> → 하단 댓글 입력창. 학생 측에서도 동일한 패널이 열리며, 다만 상단 ⋯ 메뉴만 숨겨진다.</div>
+  </div>
+
+  <!-- =========================================================
+       Screen 9 — [S] 만료 후 화면
+  ========================================================== -->
+  <div class="screen">
+    <div class="screen-label">
+      <div class="num">09</div>
+      <div class="step">Step 9</div>
+      <div class="who student">학생</div>
+      <div class="title">만료 후 — 일정 공지 자동 해제, 자료 공지만 남음</div>
+    </div>
+    <div class="frame">
+      <aside class="sb">
+        <div class="sb-brand"><div class="logo">L</div>Libera</div>
+        <div class="sb-section">대화</div>
+        <div class="sb-list">
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm">Chloe 컨설턴트</div><div class="last">잘했어요!</div></div></div>
+          <div class="item"><div class="av"></div><div class="info"><div class="nm">Libera 운영팀</div><div class="last">결제 완료</div></div></div>
+        </div>
+        <div class="sb-section">바로가기</div>
+        <nav class="sb-nav">
+          <div class="item"><div class="ic"></div>자료실</div>
+          <div class="item"><div class="ic"></div>캘린더</div>
+          <div class="item active"><div class="ic"></div>지난 공지</div>
+          <div class="item sub">∙ 첫 수업 — 2/4(수) <span style="margin-left:auto; color:#9CA3AF;">만료</span></div>
+        </nav>
+      </aside>
+
+      <section class="chat">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who"><div class="name">Chloe 컨설턴트</div><div class="status">접속 중</div></div>
+          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        </div>
+
+        <div class="notice-bar">
+          <div class="dot-cat cat-material" style="width:10px; height:10px;"></div>
+          <div class="pin">📌</div>
+          <div class="title">수업 전 자기소개서 초안 제출</div>
+          <div class="meta">
+            <span class="comment-count">💬 1</span>
+            <span style="background:#FEE2E2; border:1px solid #FCA5A5; color:#B91C1C; padding:2px 8px; border-radius:10px; font-weight:700;">D-1</span>
+            <span class="more">자세히 보기 ›</span>
+          </div>
+        </div>
+
+        <div class="messages">
+          <div class="day-sep">2026년 2월 5일 (목)</div>
+
+          <div class="msg-row right" style="opacity:0.65;">
+            <div class="stack">
+              <div class="bubble" style="background:#F4F5F7; border:1px dashed #C7CACF; color:#6E7681;">
+                ⏳ 공지 "첫 수업 — 2/4(수) 오전 9시"가 만료되어 자동 해제되었습니다. <a style="color:#2563EB; text-decoration:underline;">지난 공지에서 보기</a>
+              </div>
+              <div class="meta-line" style="color:#9CA3AF;">시스템 · 2/4 12:00</div>
+            </div>
+          </div>
+
+          <div class="msg-row">
+            <div class="av"></div>
+            <div class="stack">
+              <div class="who-name">Chloe · 09:42</div>
+              <div class="bubble">어제 수업 정말 잘했어요! 자기소개서도 좋은 시작이었습니다 💪</div>
+            </div>
+          </div>
+          <div class="msg-row right">
+            <div class="stack">
+              <div class="bubble">감사합니다! 더 다듬어 볼게요</div>
+              <div class="meta-line">09:50</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="input">
+          <div class="toolbar"><div class="tb">B</div><div class="tb">I</div><div class="tb">U</div></div>
+          <div class="composer">
+            <div class="plus">+</div>
+            <div class="field">메시지 입력…</div>
+            <div class="send">전송</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="rp">
+        <div class="rp-top">컨설턴트 정보</div>
+        <div class="rp-tabs">
+          <div class="tab">프로필</div>
+          <div class="tab active">공지</div>
+        </div>
+        <div class="rp-content">
+          <div class="rp-item new">
+            <div class="t">📌 자기소개서 초안 제출</div>
+            <div class="s">자료 · D-1 · 💬 1</div>
+          </div>
+
+          <div style="font-size:10px; font-weight:700; color:#8B919A; text-transform:uppercase; letter-spacing:0.5px; padding-top:6px;">
+            ⏷ 지난 공지 (1)
+          </div>
+          <div class="rp-item expired">
+            <div class="t">📌 첫 수업 — 2/4(수)</div>
+            <div class="s">만료 · 2/4 12:00 · 💬 2</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="desc">만료된 공지는 채팅방 막대에서 사라지고 사이드바/패널의 <b>지난 공지</b>로 이동(회색, 취소선). 채팅 흐름에는 시스템 안내 한 줄로 만료 사실이 남고, 클릭 시 지난 공지 상세로 이동. 댓글 스레드는 보존되어 계속 열람 가능.</div>
+  </div>
+
+</div>
+
+</body>
+</html>
