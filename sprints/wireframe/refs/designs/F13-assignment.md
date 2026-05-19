@@ -1,13 +1,13 @@
 # F13: assignment — Design Doc
 
-> 시나리오: 수행평가 등록 (Action Panel → 생성 모달 → 카드 → @멘션·답장 → 디테일 모달 → 우측 사이드바 탭 목록)
+> 시나리오: 수행평가 등록 (Action Panel → 생성 모달 → Slack BlockKit 카드 → @멘션·답장 → 우측 thread 패널 → 메인 영역 상단 탭 목록)
 > Wireframe slug: **`assignment`**
 
 ---
 
 ## Type
 
-**docs + ideation** — chat-ui-spec.md 의 §3.13 신규 + `wireframes/desktop-tablet/assignment.html` 산출. 수행평가 도메인 객체 (생성 모달 / 카드 / 디테일 모달) 의 시각/UX 결정.
+**docs + ideation** — chat-ui-spec.md 의 §3.13 신규 + `wireframes/desktop-tablet/assignment.html` 산출. 수행평가 도메인 객체 (생성 모달 / BlockKit 카드 / 우측 thread 패널) 의 시각/UX 결정.
 
 ---
 
@@ -15,14 +15,14 @@
 
 1. **수행평가 도메인 객체** — 과목·마감일(1..n차)·메모·안내문·요청사항(학생용) 을 한 카드 안에 담는다. 화상수업 카드(F2) 와 같은 일급 메시지 카드.
 2. **첨부 자료의 흡수** — 자료실(F6) 또는 채팅방에 이미 올려진 파일·이미지를 다중 선택해 수행평가에 붙일 수 있다. (자료의 일관된 source of truth)
-3. **@멘션·답장으로 살아 있는 카드** — 카드는 등록 후에도 채팅의 @멘션·답장(F14) 을 통해 계속 호출되며, 호출된 메시지들이 디테일 모달의 댓글로 누적된다.
-4. **디테일 모달 = 컨텐츠 컨테이너** (F2 패턴 답습) — 정보 + 멘션·답장 메시지를 한 모달에서 본다. 별도 페이지 아님.
-5. **목록은 우측 사이드바 탭에서** — 채팅 흐름에서 누락된 카드는 사이드바 "수행평가" 탭(F15) 에서 일람.
+3. **@멘션·답장으로 살아 있는 카드** — 카드는 등록 후에도 채팅의 @멘션·답장(F14) 을 통해 계속 호출되며, 호출된 메시지들이 우측 thread 패널의 답글로 누적된다.
+4. **우측 thread 패널 = 컨텐츠 컨테이너** — 정보 + 멘션·답장 메시지를 한 패널에서 본다. 별도 페이지 아님.
+5. **목록은 메인 영역 상단 탭에서** — 채팅 흐름에서 누락된 카드는 `수행평가` 탭(F15) 에서 일람.
 
 ## Non-Goals
 
 - @멘션·답장 자체의 UX (자동완성, 멘션 가능대상 리스트, 답장 → 자동 멘션 변환) — **F14 mentions-replies** 로 위임. 본 Feature 는 그 시스템을 "사용" 하는 것만 다룬다.
-- 우측 사이드바 탭 시스템 자체 (탭 구성·전환·반응형) — **F15 right-panel-tabs** 로 위임. "수행평가" 탭이 거기 들어간다는 것만 명시.
+- 메인 영역 상단 탭 시스템 자체 (탭 구성·전환·반응형) — **F15 main-area-tabs** 로 위임. "수행평가" 탭이 거기 들어간다는 것만 명시.
 - 자료실 통합 동작 (다중 선택 UI) — **F6 file-library** 결정 따름.
 - 학생의 제출물 채점/평가 UX — 본 sprint 범위 외 (별도 sprint 또는 후속 Feature).
 - 모바일 레이아웃 — D-03 에 따라 2차 트랙.
@@ -46,9 +46,9 @@
 [채팅 활용] 카드는 @ 으로 멘션 가능 (F14)
             카드의 '답장' 버튼 → composer 에 자동 멘션 (F14)
             멘션한 메시지의 상단에는 카드 작은 요약본(링크 형태) 노출
-              → 누르면 디테일 모달 오픈
+              → hover `💬` 또는 mini 클릭 시 우측 thread 패널 오픈
 
-[디테일]    디테일 모달
+[디테일]    우측 thread 패널
               · 수행평가 정보 (과목 / 마감일 / 안내문 / 메모 / 요청사항 / 첨부 자료)
               · 멘션·답장된 메시지들이 댓글처럼 시간순 누적
 
@@ -92,8 +92,8 @@
 
 - **BK2 Pure BlockKit** — 외곽선 박스 없음. 일반 메시지 흐름에 자연 합류.
 - **블록 구성**: header (`✱ 수행평가 · 과목`) / divider / section (마감일·이후 차수 압축) / section (메모, 등록자만) / section (요청, S 등록 시만, R1 한 줄 압축) / section (첨부 N건) / context (상태 시그널).
-- **이전 카드 액션바 전면 폐기** — Slack 표준 hover toolbar (react/💬 답글/share/⋯ 더보기) 만. 알림 toggle 은 더보기 메뉴 안.
-- **답글 인라인 요약** — Slack 표준 메시지 하단 `💬 답글 N개 · 최근 시각`.
+- **이전 카드 액션바 전면 폐기** — Slack 표준 hover toolbar (`😀+` react / `✓` / `💬` thread / `⋯` 더보기) 만.
+- **답글 인라인 요약 없음** — 메시지 하단 `💬 답글 N개 · 최근 시각` 라인은 표시하지 않는다. 재진입은 hover `💬`.
 - **mini (멘션 인용) F1** — Slack share 표준 (좌측 회색 세로선 + 메타 + 본문). thread 외부 멘션용. thread 내 답글은 자동 컨텍스트로 mini 불필요.
 
 ### D13.4 — 디테일 = 우측 사이드 패널 thread (F4 D4.1~D4.3 답습)
@@ -101,7 +101,7 @@
 > **이전의 "디테일 모달" 결정 전면 폐기.**
 
 - **F4 D4.1**: 우측 사이드 패널, Desktop 380px / Tablet 360~380px, slide-in from right 200ms, 한 번에 1 개, 닫기 × / ESC.
-- **F4 D4.2**: 패널 상단 = 부모 메시지 = BlockKit 카드 채팅 흐름 시각 그대로.
+- **F4 D4.2**: 패널 상단 = 쓰레드 시작 메시지 = BlockKit 카드 채팅 흐름 시각 그대로.
 - **F4 D4.3**: 답글 = 압축형 말풍선 (`notices.html .cmt` 스타일 재사용). 시간순 누적.
 - 패널 하단 = thread 답글 composer.
 - **F2 와의 차이**: F2 는 workspace 모달 유지 (의도된 분기, F4 doc Non-Goal 명시).
@@ -126,13 +126,13 @@
 **Process** (D-01 + D-02 + D-05):
 
 1. **T13.1 design** — D13.1~D13.6 결정을 시각 옵션으로 순차 컨펌.
-   - **F14 mentions-replies** / **F15 right-panel-tabs** 의 핵심 결정(자동완성 / 답장→자동 멘션 / 사이드바 탭 구성) 은 본 Feature 전에 또는 병렬로 확정되어야 함 → 의존성 명시.
+   - **F14 mentions-replies** / **F15 main-area-tabs** 의 핵심 결정(자동완성 / 답장→자동 멘션 / 메인 영역 상단 탭 구성) 은 본 Feature 전에 또는 병렬로 확정되어야 함 → 의존성 명시.
 2. **T13.2 spec** — §3.13 신규 작성.
-3. **T13.3 wireframe** — `assignment.html` 작성. F2 의 카드/디테일 모달 패턴, F4 의 본문/댓글 구조 재사용 검토.
+3. **T13.3 wireframe** — `assignment.html` 작성. F2 의 BlockKit 카드 패턴, F4 의 우측 thread 패널 구조 재사용 검토.
 4. **T13.4 review & refactor** — codex Sub Agent (`#lume`) 정밀 리뷰. spec ↔ wireframe diff 0.
 
 **Agent teams**:
-- D13.2 첨부 picker / D13.4 디테일 모달 같은 큰 갈래는 codex 에게 두 번째 안 받아 비교 (D-05).
+- D13.2 첨부 picker / D13.4 우측 thread 패널 같은 큰 갈래는 codex 에게 두 번째 안 받아 비교 (D-05).
 - F14·F15 와의 의존성 때문에 단일 세션은 적합 — 순차 진행.
 
 ---
@@ -141,8 +141,8 @@
 
 - 기획서: `chat-ui-spec.md` §3.13 (작성 예정)
 - 기존 wireframe: `wireframes/desktop-tablet/onboarding.html` (디자인 시스템 reference)
-- 같은 패턴 Feature: **F2 video-lesson** (카드 + 디테일 모달 = 컨테이너 패턴)
-- 의존 Feature: **F14 mentions-replies** (@멘션·답장 시스템) / **F15 right-panel-tabs** (목록 탭) / **F6 file-library** (첨부 picker)
+- 같은 패턴 Feature: **F2 video-lesson** (BlockKit 카드 + 우측 thread 패널 = 컨테이너 패턴)
+- 의존 Feature: **F14 mentions-replies** (@멘션·답장 시스템) / **F15 main-area-tabs** (목록 탭) / **F6 file-library** (첨부 picker)
 - INSTRUCTION: `sprints/wireframe/INSTRUCTION.md` (D-01~D-05)
 
 ---

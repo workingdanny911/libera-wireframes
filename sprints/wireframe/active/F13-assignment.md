@@ -17,7 +17,7 @@
 |---|---|---|---|
 | T13.1 | review | — | 9 sub-결정 (D13.1~D13.6) 확정 2026-05-19. 패러다임 변경 2건 (사용자 정정 + F4 cascade) 반영. T13.2/T13.3 unblocked. |
 | T13.2 | review | — | §3.13 신규 + cascade (§2/§3.5.4/§3.6.8/§7). 4 default 모두 spec 본문 codify. T13.3/T13.4 unblocked. 상세: Done (T13.2) 섹션. |
-| T13.3 | backlog | — | `assignment.html` 작성. F2 카드/디테일 모달 패턴 재사용 |
+| T13.3 | backlog | — | `assignment.html` 작성. F4 detail-panel + F2 BlockKit 카드 패턴 재사용 |
 | T13.4 | backlog | — | review & refactor F13. codex Sub Agent + #lume 권장 |
 
 ---
@@ -28,13 +28,13 @@
 - **Spec target**: [`chat-ui-spec.md`](../../../chat-ui-spec.md) §3.13 (NEW)
 - **Wireframe target**: [`wireframes/desktop-tablet/assignment.html`](../../../wireframes/desktop-tablet/assignment.html) (작성 예정)
 - **Wireframe index**: [`wireframes/README.md`](../../../wireframes/README.md) — 등록 필요 (T13.3 완료 후)
-- **Reference**: [`wireframes/desktop-tablet/onboarding.html`](../../../wireframes/desktop-tablet/onboarding.html), F2 video-lesson (같은 카드 + 디테일 모달 패턴)
+- **Reference**: [`wireframes/desktop-tablet/onboarding.html`](../../../wireframes/desktop-tablet/onboarding.html), F2 video-lesson (같은 BlockKit 카드 + 우측 thread 패널 패턴)
 
 ---
 
 ## Decisions Made (so far)
 
-- **Feature 분리 옵션 C 채택** (2026-05-19) — 수행평가 시나리오를 3 Feature 로 분리. 수행평가 본체는 F13, @멘션·답장 시스템은 F14, 우측 사이드바 탭은 F15. 본 Feature 는 그 시스템들을 "사용" 만 한다.
+- **Feature 분리 옵션 C 채택** (2026-05-19) — 수행평가 시나리오를 3 Feature 로 분리. 수행평가 본체는 F13, @멘션·답장 시스템은 F14, 메인 영역 상단 탭 일람은 F15. 본 Feature 는 그 시스템들을 "사용" 만 한다.
 - **wireframe slug** — `assignment` (시나리오 단위 페이지, F2 `video-lesson-booking` 패턴 답습).
 - **Task 4 분할** — design / spec / wireframe / R&R. 한 세션당 1 task. T13.1 design 은 6 결정 항목으로 작아짐 (cross-cutting 분리 효과).
 
@@ -52,8 +52,8 @@
 
 ### D13.1b — 메모 가시성 (확정)
 
-- **옵션 M2 채택** (2026-05-19) — "메모" 는 **등록자만 보는 private 필드**. C 가 등록했으면 C 만, S 가 등록했으면 S 만 본다. 카드/디테일 모달에서 상대 시점에는 노출되지 않는다.
-- 시각 시그널 (카드): 🔒 아이콘 + "내 메모" 라벨로 private 임을 명시. 상대 시점에서는 메모 행 자체 미렌더링.
+- **옵션 M2 채택** (2026-05-19) — "메모" 는 **등록자만 보는 private 필드**. C 가 등록했으면 C 만, S 가 등록했으면 S 만 본다. 카드/우측 패널에서 상대 시점에는 노출되지 않는다.
+- 시각 시그널 (카드/패널): 🔒 아이콘 + "내 메모" 라벨로 private 임을 명시. 상대 시점에서는 메모 행 자체 미렌더링.
 - 의미: 고객 관리·휴탐 같은 등록자 개인 노트 공간. 모달의 라벨도 "메모 (나만 봄)" 처럼 명시 필요.
 
 ### D13.1c — 모달 레이아웃 (확정)
@@ -67,7 +67,7 @@
 - **옵션 T1 채택** (2026-05-19) — **다중 마감**. 한 수행평가에 차수별 따로 마감일. 예: 1차 초안 (05-26) / 2차 피드백 반영 (06-02) / 3차 최종 (06-09).
 - **UI 패턴**: 행 단위 (차수 번호 자동 매김 + datetime + 라벨 텍스트 + 삭제 [×]) + [+ 차수 추가] 버튼. F2 D2.1 의 행 패턴과 동일 시그니처 → 시각 일관.
 - **카드 노출 패턴**: "다음·1차 [날짜]" + "이후 N건 · 최종 [날짜]" 의 압축 표시 (preview 채택).
-- 디테일 모달은 모든 차수를 펼쳐 노출 (정보 영역).
+- 우측 thread 패널은 모든 차수를 펼쳐 노출 (정보 영역).
 - 1차만 있는 경우 "다음·1차" 가 아닌 단순 "마감 [날짜]" 로 표기 (단일 마감 케이스의 시각 미니멀화) — D13.3 카드 디자인에서 확정.
 
 ---
@@ -134,7 +134,7 @@ D13.1 의 모든 sub-결정 (a/b/c/d) 완료. 생성 모달 사양 요약:
   5. `section block`: `💭 요청: …` (S 등록 시만, 양쪽 봄, R1 한 줄 압축)
   6. `section block`: `📎 첨부 N건`
   7. `context block`: 상태 시그널 — 등록(미렌더) / ⚠ 임박 / ✖ 마감 / [종료] (+ 메시지 dim)
-- **답글 인라인 요약** (Slack 표준): 메시지 하단에 자동 `💬 답글 N개 · 최근 [시각]` 라인. 클릭 시 우측 thread 패널 오픈.
+- **답글 인라인 요약 없음** (최신 Slack reframe): 메시지 하단 자동 `💬 답글 N개 · 최근 [시각]` 라인은 표시하지 않는다. 재진입은 hover toolbar 의 `💬`.
 - **액션 — Slack hover toolbar 만** (이전의 카드 액션바 [🔔 · 💬 답장 · 열기] **전면 폐기**):
   - 메시지 hover 시 우상단 작은 toolbar — `react · 💬 답글 · share · ⋯ 더보기` (Slack 표준).
   - "열기" 액션 폐기 (Slack 모델에서 답글 = 디테일 = thread 패널 오픈, 의미 중복).
@@ -157,7 +157,7 @@ D13.1 의 모든 sub-결정 (a/b/c/d) 완료. 생성 모달 사양 요약:
   - 한 번에 1 개, 새 디테일 클릭 시 슬롯 교체
   - 닫기: × / ESC
   - 메인 채팅 영역은 그대로 보임 (영향 없음)
-- **F4 D4.2 답습** — 패널 상단 = 부모 메시지 (수행평가 BlockKit 카드) **채팅 흐름의 시각 그대로**. 같은 source of truth.
+- **F4 D4.2 답습** — 패널 상단 = 쓰레드 시작 메시지 (수행평가 BlockKit 카드) **채팅 흐름의 시각 그대로**. 같은 source of truth.
 - **F4 D4.3 답습** — 답글 (멘션·답장 메시지 누적) 은 압축형 말풍선 (`notices.html .cmt` 스타일 재사용).
 - 패널 하단 = thread 답글 composer.
 - **F2 와의 관계**: F2 도 thread 패널 합류 (HANDOFF In Review 노트, 2026-05-19). F2 는 추가로 풀 페이지 canvas (수업 풀스크린) 갖되 디테일 = thread 패널 공유. F13 은 thread 패널만 (canvas 불필요). 즉 F2/F4/F13 모두 thread 패널 공유 — sprint-wide 단일 디테일 컴포넌트.
@@ -167,7 +167,7 @@ D13.1 의 모든 sub-결정 (a/b/c/d) 완료. 생성 모달 사양 요약:
 ## D13.3 / D13.4 종합
 
 - **수행평가 카드** = Slack BlockKit 메시지 (외곽선 없음, header + section + context + divider 블록 구성).
-- **액션** = Slack 표준 hover toolbar + 메시지 하단 답글 인라인 요약. 별도 카드 액션바 없음.
+- **액션** = Slack 표준 hover toolbar. 별도 카드 액션바와 메시지 하단 답글 인라인 요약 없음.
 - **mini** = Slack share embed (좌측 세로선 + 메타 + 본문). thread 외부 멘션 인용용.
 - **디테일** = 우측 사이드 패널 thread (F4 D4.1~D4.3 답습). 모달 없음.
 - F14 cross-cutting 결정 시 → 답글 동작 / 멘션 자동완성 / share embed 시그니처가 본 Feature 의 mini 결정과 동기되어야 함.
@@ -216,7 +216,7 @@ D13.1~D13.6 의 모든 결정 완료. 6 결정 항목 (실제 sub-결정 누적 
 > T13.1 design 진행 시 하나씩 사용자에게 시각적으로 묻고 확정해야 할 가정들. D-02 준수.
 
 - 수행평가 카드는 F2 화상수업 카드와 동등한 일급 메시지 카드
-- 디테일 모달 = 정보 + 댓글(멘션·답장) 컨테이너. F2 D2.11 패턴 답습
+- 우측 thread 패널 = 정보 + 답글(멘션·답장) 컨테이너. F4 detail-panel 패턴 답습
 - 자료실/채팅방 첨부 picker 는 F6 file-library 와 통합 (별도 picker 안 만듦)
 - 수행평가 lifecycle 은 "등록·마감" 까지. 채점/평가는 본 sprint 범위 외
 
@@ -256,10 +256,10 @@ T13.1 / T13.2 완료. 다음 세션은 **T13.3 wireframe** 시작:
 
 - 다른 Feature 와의 의존:
   - **F14 mentions-replies** — 본 Feature 카드의 @멘션·답장 동작이 그 시스템에 의존. F14 결정이 우선 또는 병행
-  - **F15 right-panel-tabs** — "수행평가" 탭이 거기 들어감. 사이드바 탭 구성 결정 우선
+  - **F15 main-area-tabs** — "수행평가" 탭이 거기 들어감. 메인 영역 상단 탭 구성 결정 우선
   - **F6 file-library** — 자료실/채팅방 첨부 picker 의 결정 공유
-  - **F2 video-lesson** — 카드 + 디테일 모달 = 컨테이너 패턴 재사용. F2 의 D2.5/D2.11 결정 참고
-  - **F4 thread-detail** — 디테일 모달의 본문/댓글 구조 공유 검토
+  - **F2 video-lesson** — BlockKit 카드 + 디테일 ① 우측 thread 패널 패턴 재사용. F2 의 D2.5/D2.11 결정 참고
+  - **F4 thread-detail** — 우측 thread 패널의 본문/답글 구조 공유 검토
 - Sprint-wide 결정 변경 발생 시 → `refs/decisions/_sprint.md` 업데이트
 
 ---
@@ -305,7 +305,7 @@ T13.1 / T13.2 완료. 다음 세션은 **T13.3 wireframe** 시작:
 **D-01 self-check**:
 - ✅ spec 내부 일관성 — §3.5.4 / §3.6.8 cascade 로 F13 추가 후에도 다른 섹션 self-referential 무결.
 - ✅ §3.13 의 모든 내부 cross-link (`§3.5.4` / `§3.7` / `§3.13.3~3.13.8`) 의 target anchor 존재 확인.
-- ⚠️ §3.14 / §3.15 cross-link 은 미정 (각 Feature 의 spec 작성 후 채워짐) — §8 TODO 에 "§3.14 멘션·답장 spec 작성" / "§3.15 우측 사이드바 탭 시스템 spec" 항목 기존 보존. F13 추가 TODO 0건.
+- ⚠️ §3.14 / §3.15 cross-link 은 미정 (각 Feature 의 spec 작성 후 채워짐) — §8 TODO 에 "§3.14 멘션·답장 spec 작성" / "§3.15 메인 영역 상단 탭 시스템 spec" 항목 기존 보존. F13 추가 TODO 0건.
 - ⚠️ **wireframe 동기는 T13.3 책임** (의도된 잔존, F4 T4.2 동일 패턴). `assignment.html` 은 아직 생성되지 않음 — T13.3 마감 시점에 spec ↔ wireframe 동기 완성.
 
 **D-02 self-check** — T13.2 진입 직전 4 default 모두 사용자 컨펌. spec 작성 중 신규 추측 0건.
@@ -342,7 +342,7 @@ T13.1 / T13.2 완료. 다음 세션은 **T13.3 wireframe** 시작:
 
 **사용자 추가 지시 (작업 중간)**:
 
-- **카톡식 좌·우 분기 + 노란 말풍선 폐기 → Slack 표준 좌측 정렬**. 모든 메시지 = avatar + 이름·역할 배지·시각 행 + 본문 평문. `.msg-row.right` / `.cmt.right` / `.meta-line` / `.who-name` 전면 폐기. 새 패턴 = `.who-line` + `.who-tag.c/.s` (역할 배지) + `.tm` (시각). `.bubble` 은 transparent + padding 0. 11 화면 + answer + 답글 + 패널 안 부모 메시지 전부 일괄 적용.
+- **카톡식 좌·우 분기 + 노란 말풍선 폐기 → Slack 표준 좌측 정렬**. 모든 메시지 = avatar + 이름·역할 배지·시각 행 + 본문 평문. `.msg-row.right` / `.cmt.right` / `.meta-line` / `.who-name` 전면 폐기. 새 패턴 = `.who-line` + `.who-tag.c/.s` (역할 배지) + `.tm` (시각). `.bubble` 은 transparent + padding 0. 11 화면 + answer + 답글 + 패널 안 시작 메시지 전부 일괄 적용.
 
 **codex Sub Agent 정밀 리뷰 (D-05) — `#lume`**:
 
@@ -350,11 +350,11 @@ T13.1 / T13.2 완료. 다음 세션은 **T13.3 wireframe** 시작:
 - 반영 (major 전체):
   - **#1 picker 발신자 필터** — Screen 04 picker-row 에 `[발신자 ▾]` 추가 (§3.7 일치).
   - **#2 bk-request (💭 요청) 시연 누락** — Screen 09 카드를 S 등록 변형 (학생=민수 작성) 으로 교체. 카드와 패널 모두 요청 블록 노출. S 등록 변형 1개로 §3.13.4 `bk-request` 블록 + §3.13.5 패널 확장 모두 시연.
-  - **#3 detail-head ↗ 단독 노출 → ⋯ 메뉴 안 항목으로** — Screen 08, 09 헤더에서 `↗` 제거. ⋯ 메뉴 dropdown 에 `부모 메시지로 이동` / `알림 받기` / `링크 복사` / `수정` (등록자만) / `삭제` (등록자만) 5 항목 노출.
+  - **#3 detail-head ↗ 단독 노출 제거** — Screen 08, 09 헤더에서 `↗` 제거. 최신 표준은 ⋯ 메뉴에 `링크 복사` + 객체별 `수정` / `삭제` (등록자만) 만 노출.
   - **#4 reply-composer mini-toolbar 누락** — Screen 08, 09 패널 하단 composer 에 `B · I · 🔗 · fx · 📎 · 😊 · @` toolbar 이식 (`thread-detail.html` `.mini-toolbar` 패턴).
-  - **#5 패널 상태 (로딩/권한/부모 삭제) 미시연** — Screen 11 보조 strip 신규 (로딩 skeleton / 🔒 권한 없음 / 부모 삭제됨 placeholder). spec §3.5.4 의 빈/길이/로딩/에러 표 cover.
+  - **#5 패널 상태 (로딩/권한/시작 메시지 삭제) 미시연** — Screen 11 보조 strip 신규 (로딩 skeleton / 🔒 권한 없음 / 시작 메시지 삭제됨 placeholder). spec §3.5.4 의 빈/길이/로딩/에러 표 cover.
 - Minor 4 부분 반영:
-  - minor #1 (메인 카드 box-shadow 강조) — Slack refactor 와 같은 맥락. 패널 열린 부모 메시지는 좌측 보라 marker 로 변경. 카드 자체 box-shadow 강조 폐기.
+  - minor #1 (메인 카드 box-shadow 강조) — Slack refactor 와 같은 맥락. 패널 열린 시작 메시지는 좌측 보라 marker 로 변경. 카드 자체 box-shadow 강조 폐기.
   - minor #2~4 (WCAG 대비 / focus-visible / 작은 폰트 / C·S 모달 라벨 일관성) — 본 task 에서는 부분 반영 (lifecycle 배지 텍스트·아이콘 동반 강화). 추가 polish 는 T13.4 review & refactor 의 codex Sub Agent 패스에서 처리 가능.
 
 **D-01 self-check (spec ↔ wireframe 매핑)**:
@@ -368,13 +368,13 @@ T13.1 / T13.2 완료. 다음 세션은 **T13.3 wireframe** 시작:
 | §3.13.3.2 직접 업로드 자료실 자동 노출 | Screen 02 attach-hint 마이크로카피 ✅ |
 | §3.13.4 BlockKit 블록 표 (7 블록) | Screen 05·06·09 (요청 포함 — S 등록) + Screen 07 (lifecycle context) ✅ |
 | §3.13.4 hover toolbar | Screen 06 ✅ |
-| §3.13.4 답글 인라인 요약 | Screen 06 (답글 1) · 09 (답글 3) ✅ |
-| §3.13.5 우측 패널 (380px / sticky / 부모 = 카드 / 답글 누적 / 확장) | Screen 08 (답글 0) + 09 (답글 3 + 확장) ✅ |
+| §3.13.4 답글 진입 | Screen 06 hover `💬` · 09 패널 답글 누적 ✅ |
+| §3.13.5 우측 패널 (380px / sticky / 시작 메시지 = 카드 / 답글 누적 / 확장) | Screen 08 (답글 0) + 09 (답글 3 + 확장) ✅ |
 | §3.13.5 ⋯ 메뉴 5 항목 | Screen 06 (카드) + Screen 08~09 패널 detail-head ✅ |
 | §3.13.6 mini share embed | Screen 10 ✅ |
 | §3.13.7 lifecycle 4 상태 + 시그널 | Screen 07 (4-up) ✅ |
 | §3.13.8 등록 흐름 (즉시 발행 · 별도 안내 없음) | Screen 02 micro-foot + Screen 05 직후 카드 ✅ |
-| §3.13.8.1 진입점 5종 | Screen 06 (hover) + 09 (답글 footer) + 10 (mini) → 동일 패널 컴포넌트 ✅ |
+| §3.13.8.1 진입점 5종 | Screen 06 (hover `💬`) + 09 (패널 재진입) + 10 (mini) → 동일 패널 컴포넌트 ✅ |
 | §3.5.4 우측 사이드 패널 (sticky head/composer + 빈/로딩/권한/삭제) | Screen 08~09 + 11 보조 strip ✅ |
 
 → **D-01 통과**. spec ↔ wireframe diff 0. F13 동기 완성.
@@ -385,7 +385,7 @@ T13.1 / T13.2 완료. 다음 세션은 **T13.3 wireframe** 시작:
 
 **Sprint-wide 영향 / Follow-up 권장**:
 
-- **카톡식 채팅 흐름 폐기 cascade** — `assignment.html` 만 Slack 식. 기존 `thread-detail.html` / `onboarding.html` / `notices.html` / `composer-rich-input.html` 도 동일하게 `.msg-row.right` + 노란 말풍선 패턴을 쓰고 있어 sprint-wide 일관성 측면에서 cascade 필요. **본 task scope 외 — 별도 follow-up task** 로 추가 권장 (예: "T(new): refactor — 기존 wireframe 4개 채팅 흐름 Slack 표준 cascade").
+- **카톡식 채팅 흐름 폐기 cascade** — 2026-05-19 Codex sync 에서 `thread-detail.html` / `onboarding.html` / `notices.html` / `composer-rich-input.html` / `video-lesson-booking.html` 까지 Slack 표준 좌측 정렬로 동기화됨.
 - T13.4 (review & refactor) 에서 F2/F4 와의 일관성 점검 + minor 잔존 (WCAG 대비 / focus-visible / C·S 모달 라벨 일관성) 처리.
 
 **다음 unblock**:

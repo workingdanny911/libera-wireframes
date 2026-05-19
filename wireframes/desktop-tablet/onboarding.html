@@ -233,13 +233,13 @@
   }
 
   .msg-row { display: flex; align-items: flex-end; gap: 10px; }
-  .msg-row.right { justify-content: flex-end; }
+  .msg-row.right { justify-content: flex-start; }
   .msg-row .av {
     width: 32px; height: 32px; border-radius: 50%;
     background: #D1D5DB; flex-shrink: 0;
   }
   .msg-row .stack { display: flex; flex-direction: column; max-width: 60%; gap: 4px; }
-  .msg-row.right .stack { align-items: flex-end; }
+  .msg-row.right .stack { align-items: flex-start; }
   .msg-row .who-name { font-size: 11px; color: #6E7681; padding-left: 4px; }
 
   .bubble {
@@ -253,10 +253,17 @@
     max-width: 520px;
   }
   .msg-row.right .bubble {
-    background: #FFE89A;
-    border-top-left-radius: 14px;
-    border-top-right-radius: 4px;
+    background: #F1F3F5;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 14px;
   }
+  .msg-row.right::before {
+    content: "";
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #D1D5DB; flex-shrink: 0;
+  }
+  .msg-row.right .who-name,
+  .msg-row.right .meta-line { text-align: left !important; }
   .bubble.long { white-space: pre-line; }
   .bubble .reply-quote {
     border-left: 3px solid #6E7681;
@@ -806,18 +813,17 @@
   <span style="background:#EEF2FF; color:#1E40AF; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600; margin-right:4px;">#empty-state</span>
   <span style="background:#EEF2FF; color:#1E40AF; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600; margin-right:4px;">#thread</span>
   <span style="background:#EEF2FF; color:#1E40AF; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600; margin-right:4px;">#reply</span>
-  <span style="background:#EEF2FF; color:#1E40AF; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600;">#reading-status</span>
-  &nbsp;&nbsp;학생 배정 완료 → 첫 인삿말 → 답장 → 쓰레드 첫 등록 → 풀어보기까지. 9개 화면.
+  <span style="background:#EEF2FF; color:#1E40AF; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:600;">#ack-reaction</span>
+  &nbsp;&nbsp;학생 배정 완료 → 첫 인삿말 → 확인 reaction → hover `💬` → 우측 thread 패널까지. 9개 화면.
 </p>
 
 <div class="legend">
   <div class="row">
-    <div class="item"><div class="swatch" style="background:#F1F3F5;"></div>상대 메시지</div>
-    <div class="item"><div class="swatch" style="background:#FFE89A;"></div>내 메시지</div>
-    <div class="item"><div class="swatch" style="background:#F8F5FF; border-color:#5E27F0;"></div>쓰레드 블럭</div>
+    <div class="item"><div class="swatch" style="background:#F1F3F5;"></div>Slack 메시지 행</div>
+    <div class="item"><div class="swatch" style="background:#F4EDFF; border-color:#5E27F0;"></div>선택된 시작 메시지</div>
     <div class="item"><div class="swatch" style="background:#FEF3C7; border-color:#F0E2A8;"></div>공지</div>
     <div class="item"><div class="swatch" style="background:#FFF; border:1.5px dashed #EF4444;"></div>선택 모드 border</div>
-    <div class="item"><div class="swatch" style="background:#FCFAFF; border:1.5px dashed #5E27F0;"></div>풀어보기 border</div>
+    <div class="item"><div class="swatch" style="background:#FFF; border-color:#E5E7EB;"></div>우측 thread 패널</div>
     <div class="item"><div class="swatch" style="background:#1F2328;"></div>다크 헤더 = 모드 전환</div>
   </div>
   <div style="margin-top:10px; font-size:11px; color:#6E7681; line-height:1.7;">

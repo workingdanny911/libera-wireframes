@@ -286,13 +286,13 @@
     margin: 4px 0;
   }
   .msg-row { display: flex; align-items: flex-end; gap: 10px; position: relative; }
-  .msg-row.right { justify-content: flex-end; }
+  .msg-row.right { justify-content: flex-start; }
   .msg-row .av {
     width: 32px; height: 32px; border-radius: 50%;
     background: #D1D5DB; flex-shrink: 0;
   }
   .msg-row .stack { display: flex; flex-direction: column; max-width: 60%; gap: 4px; }
-  .msg-row.right .stack { align-items: flex-end; }
+  .msg-row.right .stack { align-items: flex-start; }
   .msg-row .who-name { font-size: 11px; color: #6E7681; padding-left: 4px; }
   .bubble {
     background: #F1F3F5;
@@ -305,10 +305,17 @@
     position: relative;
   }
   .msg-row.right .bubble {
-    background: #FFE89A;
-    border-top-left-radius: 14px;
-    border-top-right-radius: 4px;
+    background: #F1F3F5;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 14px;
   }
+  .msg-row.right::before {
+    content: "";
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #D1D5DB; flex-shrink: 0;
+  }
+  .msg-row.right .who-name,
+  .msg-row.right .meta-line { text-align: left !important; }
   .meta-line {
     display: flex; gap: 8px; align-items: center;
     font-size: 10px; color: #8B919A;
@@ -648,10 +655,10 @@
 
   /* Compact comment bubble (in narrow side panel) */
   .cmt { display: flex; gap: 8px; }
-  .cmt.right { justify-content: flex-end; }
+  .cmt.right { justify-content: flex-start; }
   .cmt .av { width: 24px; height: 24px; border-radius: 50%; background: #D1D5DB; flex-shrink: 0; }
   .cmt .stack { display: flex; flex-direction: column; max-width: 75%; gap: 2px; }
-  .cmt.right .stack { align-items: flex-end; }
+  .cmt.right .stack { align-items: flex-start; }
   .cmt .who-name { font-size: 10px; color: #6E7681; padding: 0 4px; }
   .cmt .bbl {
     background: #F1F3F5; padding: 8px 10px;
@@ -659,9 +666,16 @@
     font-size: 12px; color: #1F2328; line-height: 1.4;
   }
   .cmt.right .bbl {
-    background: #FFE89A; border-top-left-radius: 10px;
-    border-top-right-radius: 4px;
+    background: #F1F3F5; border-top-left-radius: 4px;
+    border-top-right-radius: 10px;
   }
+  .cmt.right::before {
+    content: "";
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #D1D5DB; flex-shrink: 0;
+  }
+  .cmt.right .who-name,
+  .cmt.right .meta { text-align: left !important; }
   .cmt .meta { font-size: 9px; color: #9CA3AF; padding: 0 4px; }
   .cmt .meta.read { color: #2563EB; }
 
@@ -735,7 +749,7 @@
     <div class="item"><div class="dot-cat cat-info"></div>안내</div>
     <div class="item"><div class="dot-cat cat-urgent"></div>긴급</div>
     <div class="item"><div class="swatch" style="background:#F1F3F5;"></div>상대 메시지/댓글</div>
-    <div class="item"><div class="swatch" style="background:#FFE89A;"></div>내 메시지/댓글</div>
+    <div class="item"><div class="swatch" style="background:#F1F3F5;"></div>Slack 메시지/댓글</div>
   </div>
   <div style="margin-top:10px; font-size:11px; color:#6E7681; line-height:1.7;">
     • 공지 막대 좌측의 <b>색상 점</b>은 카테고리 ・ 우측에는 <b>D-day</b>(만료 카운트다운) + <b>💬 N</b>(댓글 카운트) ・ 다건일 땐 "공지 N건 모두 보기 ▾".

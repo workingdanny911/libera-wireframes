@@ -2,6 +2,7 @@
 
 > **Status**: ✅ Done · **Completed**: 2026-05-19
 > 본 sprint 의 출발점이 된 작업. spec 초안 + wireframe 시스템 구축 + 3 시나리오 작성까지.
+> **Archive note**: Slack pivot 이전 결정이 포함된 역사 기록이다. 현재 source of truth 는 `chat-ui-spec.md`, `BACKLOG.md`, `active/`, `refs/designs/` 의 최신 문서다.
 
 ---
 

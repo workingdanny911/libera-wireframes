@@ -228,13 +228,13 @@
     margin: 4px 0;
   }
   .msg-row { display: flex; align-items: flex-end; gap: 10px; position: relative; }
-  .msg-row.right { justify-content: flex-end; }
+  .msg-row.right { justify-content: flex-start; }
   .msg-row .av {
     width: 32px; height: 32px; border-radius: 50%;
     background: #D1D5DB; flex-shrink: 0;
   }
   .msg-row .stack { display: flex; flex-direction: column; max-width: 60%; gap: 4px; }
-  .msg-row.right .stack { align-items: flex-end; }
+  .msg-row.right .stack { align-items: flex-start; }
   .msg-row .who-name { font-size: 11px; color: #6E7681; padding-left: 4px; }
   .bubble {
     background: #F1F3F5;
@@ -247,10 +247,17 @@
     position: relative;
   }
   .msg-row.right .bubble {
-    background: #FFE89A;
-    border-top-left-radius: 14px;
-    border-top-right-radius: 4px;
+    background: #F1F3F5;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 14px;
   }
+  .msg-row.right::before {
+    content: "";
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #D1D5DB; flex-shrink: 0;
+  }
+  .msg-row.right .who-name,
+  .msg-row.right .meta-line { text-align: left !important; }
   .reactions {
     display: flex; gap: 6px; padding: 0 4px;
     font-size: 11px;
@@ -503,10 +510,10 @@
 
   /* Compact reply bubble */
   .cmt { display: flex; gap: 8px; }
-  .cmt.right { justify-content: flex-end; }
+  .cmt.right { justify-content: flex-start; }
   .cmt .av { width: 24px; height: 24px; border-radius: 50%; background: #D1D5DB; flex-shrink: 0; }
   .cmt .stack { display: flex; flex-direction: column; max-width: 78%; gap: 2px; }
-  .cmt.right .stack { align-items: flex-end; }
+  .cmt.right .stack { align-items: flex-start; }
   .cmt .who-name { font-size: 10px; color: #6E7681; padding: 0 4px; }
   .cmt .bbl {
     background: #F1F3F5; padding: 8px 10px;
@@ -514,10 +521,17 @@
     font-size: 12px; color: #1F2328; line-height: 1.45;
   }
   .cmt.right .bbl {
-    background: #FFE89A;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 4px;
+    background: #F1F3F5;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 10px;
   }
+  .cmt.right::before {
+    content: "";
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #D1D5DB; flex-shrink: 0;
+  }
+  .cmt.right .who-name,
+  .cmt.right .meta { text-align: left !important; }
   .cmt .meta { font-size: 9px; color: #9CA3AF; padding: 0 4px; }
   .cmt .meta.read { color: #2563EB; }
 
@@ -757,7 +771,7 @@
 <div class="legend">
   <div class="row">
     <div class="item"><div class="swatch" style="background:#F1F3F5;"></div>상대 메시지 / 답글</div>
-    <div class="item"><div class="swatch" style="background:#FFE89A;"></div>내 메시지 / 답글</div>
+    <div class="item"><div class="swatch" style="background:#F1F3F5;"></div>Slack 메시지 / 답글</div>
     <div class="item"><div class="swatch" style="background:#F4EDFF; border-color:#5E27F0;"></div>쓰레드 강조 (hover 액션 · 수식 · math region)</div>
     <div class="item"><div class="swatch" style="background:#FFFBEB; border-color:#B45309;"></div>공지 (Screen 08 detail variant)</div>
   </div>
@@ -773,13 +787,13 @@
 <div class="screens">
 
 <!-- ============================================================
-     Screen 01 — hover → 💬 답글 액션 노출 (컨설턴트)
+     Screen 01 — hover → 💬 쓰레드 액션 노출 (컨설턴트)
 ============================================================ -->
 <div class="screen">
   <div class="screen-label">
     <span class="num">01</span>
     <span class="step">STEP 1</span>
-    <span class="title">메시지 hover → 💬 답글 액션 노출</span>
+    <span class="title">메시지 hover → 💬 쓰레드 액션 노출</span>
     <span class="who consultant">컨설턴트</span>
   </div>
   <div class="frame no-right">
@@ -829,8 +843,8 @@
             <div class="bubble">
               자기소개서 작성할 때 가장 신경 쓸 부분은 <b>"왜 이 학과인가"</b> 의 구체성이에요. 단순히 "공부하고 싶다" 가 아니라, 본인의 경험과 학과 커리큘럼이 어떻게 연결되는지를 풀어주세요.
               <div class="msg-action-bar">
-                <div class="ab">↳</div>
-                <div class="ab">😊</div>
+                <div class="ab">😀+</div>
+                <div class="ab">✓</div>
                 <div class="ab active">💬</div>
                 <div class="ab">⋯</div>
               </div>
@@ -839,7 +853,6 @@
               <div class="rx">❤️ 2</div>
               <div class="rx">👍 1</div>
             </div>
-            <div class="meta-line">전송 · 10:55</div>
           </div>
         </div>
 
@@ -850,7 +863,6 @@
             <div class="bubble">
               학과 선택 이유를 어떻게 풀어야 할지 모르겠어요. 예시 좀 주실 수 있나요?
             </div>
-            <div class="meta-line read">✓✓ 읽음 · 10:58</div>
           </div>
         </div>
       </div>
@@ -865,7 +877,7 @@
       </div>
     </div>
   </div>
-  <p class="desc">메시지 hover 시 액션바 노출 (↳ 답장 · 😊 이모지 · <b>💬 답글</b> · ⋯ 더보기). <b>`💬 답글`</b> 클릭이 곧 쓰레드 시작 — 별도의 등록 모달은 없다 (Slack 표준 · spec §3.5.5). 답글 0건 상태에서 패널이 열림 → Screen 02.</p>
+  <p class="desc">메시지 hover 시 액션바 노출 (`😀+` 리액션 · `✓` 확인 · <b>💬 쓰레드</b> · ⋯ 더보기). <b>`💬`</b> 클릭이 곧 쓰레드 시작 — 별도의 등록 모달은 없다 (Slack 표준 · spec §3.5.5). 답글 0건 상태에서 패널이 열림 → Screen 02.</p>
 </div>
 
 <!-- ============================================================
@@ -909,14 +921,12 @@
               자기소개서 작성할 때 가장 신경 쓸 부분은 <b>"왜 이 학과인가"</b> 의 구체성이에요. 단순히 "공부하고 싶다" 가 아니라, 본인의 경험과 학과 커리큘럼이 어떻게 연결되는지를 풀어주세요.
             </div>
             <div class="reactions"><div class="rx">❤️ 2</div><div class="rx">👍 1</div></div>
-            <div class="meta-line">전송 · 10:55</div>
           </div>
         </div>
         <div class="msg-row right">
           <div class="stack">
             <div class="who-name">민수 · 10:58</div>
             <div class="bubble">학과 선택 이유를 어떻게 풀어야 할지 모르겠어요. 예시 좀 주실 수 있나요?</div>
-            <div class="meta-line read">✓✓ 읽음 · 10:58</div>
           </div>
         </div>
       </div>
@@ -988,13 +998,13 @@
 </div>
 
 <!-- ============================================================
-     Screen 03 — C 답글 1건 · footer 💬1 라벨 등장
+     Screen 03 — C 답글 1건 · 패널 답글 누적
 ============================================================ -->
 <div class="screen">
   <div class="screen-label">
     <span class="num">03</span>
     <span class="step">STEP 3</span>
-    <span class="title">컨설턴트 답글 1건 — 양쪽 동기 (메인 footer ↔ 패널 답글)</span>
+    <span class="title">컨설턴트 답글 1건 — 우측 패널 답글 누적</span>
     <span class="who consultant">컨설턴트</span>
   </div>
   <div class="frame">
@@ -1025,14 +1035,12 @@
               자기소개서 작성할 때 가장 신경 쓸 부분은 <b>"왜 이 학과인가"</b> 의 구체성이에요. 단순히 "공부하고 싶다" 가 아니라, 본인의 경험과 학과 커리큘럼이 어떻게 연결되는지를 풀어주세요.
             </div>
             <div class="reactions"><div class="rx">❤️ 2</div><div class="rx">👍 1</div></div>
-            <div class="meta-line">전송 · 10:55</div>
           </div>
         </div>
         <div class="msg-row right">
           <div class="stack">
             <div class="who-name">민수 · 10:58</div>
             <div class="bubble">학과 선택 이유를 어떻게 풀어야 할지 모르겠어요. 예시 좀 주실 수 있나요?</div>
-            <div class="meta-line read">✓✓ 읽음 · 10:58</div>
           </div>
         </div>
       </div>
@@ -1079,7 +1087,6 @@
             <div class="stack">
               <div class="who-name">Chloe · 11:05</div>
               <div class="bbl">본인의 경험 중 하나를 핀하고 "그래서 나는 X 학과를…" 식으로 풀어보세요. 예를 들어 동아리 활동에서 발견한 흥미가 학과의 어떤 과목으로 이어지는지.</div>
-              <div class="meta">전송 11:05</div>
             </div>
           </div>
         </div>
@@ -1103,13 +1110,13 @@
 </div>
 
 <!-- ============================================================
-     Screen 04 — S 시점, footer 💬1 클릭 → 패널 열림
+     Screen 04 — S 시점, hover 💬 → 패널 열림
 ============================================================ -->
 <div class="screen">
   <div class="screen-label">
     <span class="num">04</span>
     <span class="step">STEP 4</span>
-    <span class="title">학생 시점 — footer 💬1 클릭 → 같은 패널 열림</span>
+    <span class="title">학생 시점 — hover 💬 클릭 → 같은 패널 열림</span>
     <span class="who student">학생</span>
   </div>
   <div class="frame">
@@ -1140,8 +1147,8 @@
             <div class="bubble">
               자기소개서 작성할 때 가장 신경 쓸 부분은 <b>"왜 이 학과인가"</b> 의 구체성이에요. 단순히 "공부하고 싶다" 가 아니라, 본인의 경험과 학과 커리큘럼이 어떻게 연결되는지를 풀어주세요.
               <div class="msg-action-bar">
-                <div class="ab">↳</div>
-                <div class="ab">😊</div>
+                <div class="ab">😀+</div>
+                <div class="ab">✓</div>
                 <div class="ab active">💬</div>
                 <div class="ab">⋯</div>
               </div>
@@ -1153,7 +1160,6 @@
           <div class="stack">
             <div class="who-name">민수 (나) · 10:58</div>
             <div class="bubble">학과 선택 이유를 어떻게 풀어야 할지 모르겠어요. 예시 좀 주실 수 있나요?</div>
-            <div class="meta-line">✓ 전송 · 10:58</div>
           </div>
         </div>
       </div>
@@ -1200,7 +1206,6 @@
             <div class="stack">
               <div class="who-name">Chloe · 11:05</div>
               <div class="bbl">본인의 경험 중 하나를 핀하고 "그래서 나는 X 학과를…" 식으로 풀어보세요.</div>
-              <div class="meta">전송 11:05</div>
             </div>
           </div>
         </div>
@@ -1224,13 +1229,13 @@
 </div>
 
 <!-- ============================================================
-     Screen 05 — S 답글 전송 → 양쪽 카운트 2 갱신
+     Screen 05 — S 답글 전송 → 패널 카운트 2 갱신
 ============================================================ -->
 <div class="screen">
   <div class="screen-label">
     <span class="num">05</span>
     <span class="step">STEP 5</span>
-    <span class="title">학생 답글 전송 → 양쪽 카운트 갱신 (1 → 2)</span>
+    <span class="title">학생 답글 전송 → 패널 카운트 갱신 (1 → 2)</span>
     <span class="who student">학생</span>
   </div>
   <div class="frame">
@@ -1268,7 +1273,6 @@
           <div class="stack">
             <div class="who-name">민수 (나) · 10:58</div>
             <div class="bubble">학과 선택 이유를 어떻게 풀어야 할지 모르겠어요. 예시 좀 주실 수 있나요?</div>
-            <div class="meta-line">✓ 전송 · 10:58</div>
           </div>
         </div>
       </div>
@@ -1313,14 +1317,12 @@
             <div class="stack">
               <div class="who-name">Chloe · 11:05</div>
               <div class="bbl">본인의 경험 중 하나를 핀하고 "그래서 나는 X 학과를…" 식으로 풀어보세요.</div>
-              <div class="meta">전송 11:05</div>
             </div>
           </div>
           <div class="cmt right">
             <div class="stack">
               <div class="who-name">민수 (나) · 11:12</div>
               <div class="bbl">아 동아리 얘기 좀 풀어볼게요. 작년에 토론 동아리에서 한 발표가 정치학 커리큘럼이랑 연결되는 것 같아요.</div>
-              <div class="meta">✓ 전송 11:12</div>
             </div>
           </div>
         </div>
@@ -1340,7 +1342,7 @@
       </div>
     </div>
   </div>
-  <p class="desc">학생이 답글 전송 직후. 우측 패널 답글 리스트에 학생 메시지가 추가 (우측 정렬, 노란색 말풍선). 답글 메시지는 메인 채팅에 복제되지 않음. 만료 없음 — 영구 보존 (spec §3.5.1). 권한 동등 — C/S 둘 다 답글 작성·읽기.</p>
+  <p class="desc">학생이 답글 전송 직후. 우측 패널 답글 리스트에 학생 메시지가 Slack 표준 좌측 정렬로 추가된다. 답글 메시지는 메인 채팅에 복제되지 않음. 만료 없음 — 영구 보존 (spec §3.5.1). 권한 동등 — C/S 둘 다 답글 작성·읽기.</p>
 </div>
 
 <!-- ============================================================
@@ -1385,7 +1387,6 @@
           <div class="stack">
             <div class="who-name">민수 · 10:58</div>
             <div class="bubble">학과 선택 이유를 어떻게 풀어야 할지 모르겠어요. 예시 좀 주실 수 있나요?</div>
-            <div class="meta-line read">✓✓ 읽음 · 10:58</div>
           </div>
         </div>
       </div>
@@ -1435,14 +1436,12 @@
             <div class="stack">
               <div class="who-name">Chloe · 11:05</div>
               <div class="bbl">본인의 경험 중 하나를 핀하고 "그래서 나는 X 학과를…" 식으로 풀어보세요.</div>
-              <div class="meta">전송 11:05</div>
             </div>
           </div>
           <div class="cmt right">
             <div class="stack">
               <div class="who-name">민수 · 11:12</div>
               <div class="bbl">아 동아리 얘기 좀 풀어볼게요. 작년에 토론 동아리에서…</div>
-              <div class="meta read">✓✓ 읽음 11:12</div>
             </div>
           </div>
         </div>
@@ -1560,7 +1559,6 @@
             <div class="stack">
               <div class="who-name">지호 · 09:15</div>
               <div class="bbl">아 <span style="background:#F4EDFF;color:#5E27F0;padding:1px 4px;border-radius:3px;font-style:italic;">dv = e<sup>x</sup> dx</span> 로 두는 이유가 뭐예요?</div>
-              <div class="meta">✓ 전송 09:15</div>
             </div>
           </div>
           <div class="cmt">
@@ -1568,14 +1566,12 @@
             <div class="stack">
               <div class="who-name">Chloe · 09:18</div>
               <div class="bbl">미분해도 같은 형태로 남는 함수를 dv 로 두는 게 정석. e^x 가 그래서 좋아요.</div>
-              <div class="meta">전송 09:18</div>
             </div>
           </div>
           <div class="cmt right">
             <div class="stack">
               <div class="who-name">지호 · 09:21</div>
               <div class="bbl">감사합니다! 첨부 PDF 보고 다시 풀어볼게요 💪</div>
-              <div class="meta">✓ 전송 09:21</div>
             </div>
           </div>
         </div>
@@ -1640,7 +1636,6 @@
           <div class="stack">
             <div class="who-name">Chloe (컨설턴트) · 09:30</div>
             <div class="bubble">9월 둘째 주까지 자기소개서 1차 초안 제출해야 합니다. 위 공지 확인 부탁드려요.</div>
-            <div class="meta-line">전송 · 09:30</div>
           </div>
         </div>
       </div>
@@ -1703,7 +1698,6 @@
             <div class="stack">
               <div class="who-name">민수 · 11:40</div>
               <div class="bbl">선생님 1순위 학과 자료는 어디서 받을 수 있을까요?</div>
-              <div class="meta">✓ 전송 11:40</div>
             </div>
           </div>
           <div class="cmt">
@@ -1711,7 +1705,6 @@
             <div class="stack">
               <div class="who-name">Chloe · 11:45</div>
               <div class="bbl">자료실 → "1순위" 폴더 안에 정리해뒀어요. 안내문도 같이 있어요.</div>
-              <div class="meta">전송 11:45</div>
             </div>
           </div>
         </div>

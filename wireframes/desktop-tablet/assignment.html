@@ -237,25 +237,6 @@
     display: inline-flex; align-items: center; gap: 4px;
   }
 
-  /* ---------- 답글 인라인 요약 (spec §3.13.4) ---------- */
-  .thread-reply-footer {
-    display: inline-flex; align-items: center; gap: 6px;
-    font-size: 11px; color: #6E7681;
-    padding: 4px 8px; border-radius: 10px;
-    background: #F8F9FA; border: 1px solid #E5E7EB;
-    cursor: pointer;
-    margin-top: 2px;
-    align-self: flex-start;
-  }
-  .thread-reply-footer:hover,
-  .thread-reply-footer.hover {
-    color: #5E27F0;
-    border-color: #C7B6FD;
-    background: #F4EDFF;
-  }
-  .thread-reply-footer .cnt { font-weight: 600; color: #1F2328; }
-  .thread-reply-footer.hover .cnt { color: #5E27F0; }
-
   /* ---------- Hover action bar over message (Slack 표준 — 행 전체 미세 강조) ---------- */
   .msg-row.hover {
     background: #F8F4FF;
@@ -840,7 +821,7 @@
     color: #1F2328; font-weight: 700;
   }
 
-  /* parent message area (부모 = BlockKit 카드 그대로) */
+  /* thread start message area (BlockKit 카드 그대로) */
   .parent-msg {
     padding: 14px 16px;
     border-bottom: 1px solid #E5E7EB;
@@ -991,7 +972,7 @@
     font-size: 12px; color: #1F2328; line-height: 1.5;
   }
 
-  /* ---------- 패널 상태 보조 strip (로딩 / 권한 / 부모 삭제됨 — spec §3.5.4 빈/길이/로딩/에러) ---------- */
+  /* ---------- 패널 상태 보조 strip (로딩 / 권한 / 시작 메시지 삭제됨 — spec §3.5.4 빈/길이/로딩/에러) ---------- */
   .state-strip {
     display: grid; grid-template-columns: 1fr 1fr 1fr;
     gap: 12px;
@@ -1110,7 +1091,7 @@
 <p class="subtitle">
   <span class="tag">#feature</span><span class="tag">#assignment</span><span class="tag">#blockkit</span><span class="tag">#lifecycle</span><span class="tag">#right-panel</span><span class="tag">#slack-model</span>
   <br/>
-  Slack 채팅 흐름 (좌측 정렬, 카톡식 좌·우 폐기) · BlockKit 메시지 카드 · 우측 thread 패널 (380px) · 생성 모달 (C/S 한 모달 + 모드 토글) · lifecycle 4 상태 (등록 / ⚠ 임박 / ✖ 마감 / [종료]) · mini share embed · 패널 상태 보조 (로딩 / 권한 / 부모 삭제)
+  Slack 채팅 흐름 (좌측 정렬, 카톡식 좌·우 폐기) · BlockKit 메시지 카드 · 우측 thread 패널 (380px) · 생성 모달 (C/S 한 모달 + 모드 토글) · lifecycle 4 상태 (등록 / ⚠ 임박 / ✖ 마감 / [종료]) · mini share embed · 패널 상태 보조 (로딩 / 권한 / 시작 메시지 삭제)
 </p>
 
 <div class="legend">
@@ -1126,8 +1107,8 @@
   <div style="margin-top:10px; font-size:11px; color:#6E7681; line-height:1.7;">
     • <b>채팅 흐름 = Slack 표준 좌측 정렬</b> — 카톡식 좌·우 분기 (왼=상대 / 오=나) + 노란 말풍선 폐기. 모든 메시지 = avatar + 이름·역할 태그·시각 행 + 본문 평문.
     <br/>• 카드 = <b>Slack BlockKit 메시지</b> — 외곽선 박스 없음, 일반 메시지 흐름에 자연 합류. (spec §3.13.4)
-    <br/>• 액션 = <b>Slack hover toolbar 만</b> (`react · ✓ · 💬 답글 · ↗ share · ⋯ 더보기`). 카드 액션바 없음 — "열기" 액션 폐기.
-    <br/>• 디테일 = <b>우측 사이드 패널 thread</b> (380px, sticky head/composer). `thread-detail.html` 의 `detail-panel` 컴포넌트 공유 — 외피만 `✱ 수행평가`. 헤더 우측 = `⋯ ×` (점프는 ⋯ 메뉴 안 `부모 메시지로 이동` 항목).
+    <br/>• 액션 = <b>Slack hover toolbar 만</b> (`😀+ react · ✓ · 💬 thread · ⋯ 더보기`). 카드 액션바 없음 — "열기" 액션 폐기.
+    <br/>• 디테일 = <b>우측 사이드 패널 thread</b> (380px, sticky head/composer). `thread-detail.html` 의 `detail-panel` 컴포넌트 공유 — 외피만 `✱ 수행평가`. 헤더 우측 = `⋯ ×`, ⋯ 메뉴 = 링크 / 수정 / 삭제.
     <br/>• 메모 = <b>등록자만 보는 private</b>. 카드/디테일 상대 시점에는 미렌더 — 시연 카드는 모두 "내 카드" 가정.
     <br/>• Lifecycle = <b>등록 / ⚠ 임박 / ✖ 마감 / [종료] dim</b> 4 상태. 색상 단독 의존 금지 (텍스트 + 아이콘, WCAG AA).
     <br/>• 마감일 = <b>1차만 `마감 [날짜]`</b>, 다중 `다음·N차 [날짜]` + `이후 M건 · 최종 [날짜]` 두 줄. (spec §3.13.4)
@@ -1603,16 +1584,13 @@
                 <div class="bk-section bk-attach">📎 첨부 2건</div>
               </div>
             </div>
-            <div class="thread-reply-footer hover"><span class="cnt">💬 1</span> · 최근 5분 전</div>
             <div class="msg-action-bar" style="top:0; right:0;">
-              <div class="ab">😊</div>
+              <div class="ab">😀+</div>
               <div class="ab">✓</div>
               <div class="ab active">💬</div>
-              <div class="ab">↗</div>
               <div class="ab active">⋯</div>
             </div>
             <div class="menu-pop" style="top:34px; right:-4px;">
-              <div class="it"><span>🔔</span> 알림 받기<span class="k">A</span></div>
               <div class="it"><span>🔗</span> 링크 복사<span class="k">L</span></div>
               <div class="divider"></div>
               <div class="it"><span>✏️</span> 수정 <span style="font-size:9px; color:#9CA3AF; margin-left:auto;">등록자만</span></div>
@@ -1630,7 +1608,7 @@
       </div>
     </div>
   </div>
-  <p class="desc">Slack 표준 hover toolbar — <code>😊 react · ✓ · 💬 답글 · ↗ share · ⋯ 더보기</code>. <b>"열기" 액션 없음</b> (Slack 모델에서 답글 = 디테일 = thread 패널 오픈, 의미 중복). <code>⋯ 더보기</code> 메뉴 = 알림 / 링크 / 수정 / 삭제 (수정·삭제는 등록자만).</p>
+  <p class="desc">Slack 표준 hover toolbar — <code>😀+ react · ✓ · 💬 thread · ⋯ 더보기</code>. <b>"열기" 액션 없음</b> (Slack 모델에서 thread = 우측 패널 오픈, 의미 중복). <code>⋯ 더보기</code> 메뉴 = 링크 / 수정 / 삭제 (수정·삭제는 등록자만).</p>
 </div>
 
 <!-- ============================================================
@@ -1748,7 +1726,7 @@
       </div>
       <div class="messages">
         <div class="day-sep">5/19 (월)</div>
-        <!-- 메인 채팅의 카드 — 패널이 열린 부모 메시지 (Slack 식 행, 좌측 marker 로 선택 강조) -->
+        <!-- 메인 채팅의 카드 — 패널이 열린 시작 메시지 (Slack 식 행, 좌측 marker 로 선택 강조) -->
         <div class="msg-row" style="border-left: 3px solid #5E27F0; padding-left: 8px; margin-left: -11px;">
           <div class="av"></div>
           <div class="stack" style="max-width: 540px;">
@@ -1782,7 +1760,7 @@
           <div class="row1">
             <span class="ic-assignment">✱</span><span>수행평가</span>
             <div class="head-actions">
-              <div class="ba active" title="더보기 메뉴 — 부모 점프 / 알림 / 링크 / 수정 / 삭제">⋯</div>
+              <div class="ba active" title="더보기 메뉴 — 링크 / 수정 / 삭제">⋯</div>
               <div class="ba" title="닫기 (ESC)">×</div>
             </div>
           </div>
@@ -1791,8 +1769,6 @@
           </div>
           <!-- ⋯ 메뉴 dropdown — spec §3.13.5 ⋯ 메뉴 표 5 항목 -->
           <div class="menu-pop" style="top: 50px; right: 14px;">
-            <div class="it"><span>↗</span> 부모 메시지로 이동</div>
-            <div class="it"><span>🔔</span> 알림 받기<span class="k">A</span></div>
             <div class="it"><span>🔗</span> 링크 복사<span class="k">L</span></div>
             <div class="divider"></div>
             <div class="it"><span>✏️</span> 수정 <span style="font-size:9px; color:#9CA3AF; margin-left:auto;">등록자만</span></div>
@@ -1845,7 +1821,7 @@
       </div>
     </div>
   </div>
-  <p class="desc">패널 너비 <b>380px</b>, slide-in from right. 헤더 = <code>✱ 수행평가</code> 보라 외피, 우측 <code>⋯ ×</code> (spec §3.5.4 — `↗` 헤더에서 제거하고 ⋯ 메뉴 안 `부모 메시지로 이동` 항목으로). 메인 채팅의 카드는 <b>좌측 보라 marker</b> 로 "이 메시지가 패널의 부모" 표시 — 카드 자체에 box-shadow 입히는 카톡식 강조 폐기. reply-composer 에 <code>B · I · 🔗 · fx · 📎 · 😊 · @</code> mini-toolbar.</p>
+  <p class="desc">패널 너비 <b>380px</b>, slide-in from right. 헤더 = <code>✱ 수행평가</code> 보라 외피, 우측 <code>⋯ ×</code>. 메인 채팅의 카드는 <b>좌측 보라 marker</b> 로 "이 메시지가 패널의 시작 메시지" 임을 표시 — 카드 자체에 box-shadow 입히는 카톡식 강조 폐기. reply-composer 에 <code>B · I · 🔗 · fx · 📎 · 😊 · @</code> mini-toolbar.</p>
 </div>
 
 <!-- ============================================================
@@ -1892,7 +1868,6 @@
                 <div class="bk-section bk-attach">📎 첨부 3건</div>
               </div>
             </div>
-            <div class="thread-reply-footer"><span class="cnt">💬 3</span> · 최근 14분 전</div>
           </div>
         </div>
       </div>
@@ -2050,7 +2025,7 @@
       </div>
     </div>
   </div>
-  <p class="desc">디테일 패널의 <b>본문 영역 확장</b>: 모든 차수 펼침 + 첨부 펼친 목록 (`↓` 다운로드) + 메모 (등록자만). 답글 3건은 시간순 누적, 학생 좌측·컨설턴트 우측 (노란). 패널 하단 reply-composer sticky. 메인 카드는 <code>💬 3 · 최근 14분 전</code> 답글 인라인 요약 노출.</p>
+  <p class="desc">디테일 패널의 <b>본문 영역 확장</b>: 모든 차수 펼침 + 첨부 펼친 목록 (`↓` 다운로드) + 메모 (등록자만). 답글 3건은 시간순 누적되며 모두 Slack 표준 좌측 정렬. 패널 하단 reply-composer sticky. 메인 카드에는 답글 인라인 요약을 표시하지 않고 hover toolbar 의 <code>💬</code> 로 재진입한다.</p>
 </div>
 
 <!-- ============================================================
@@ -2096,7 +2071,6 @@
                 <div class="bk-section bk-attach">📎 첨부 2건</div>
               </div>
             </div>
-            <div class="thread-reply-footer"><span class="cnt">💬 3</span> · 최근 어제</div>
           </div>
         </div>
 
@@ -2122,7 +2096,7 @@
                   <div class="mini-line">📎 첨부 2건</div>
                 </div>
               </div>
-              <div class="mini-hint">↗ 클릭 시 우측 thread 패널 열림</div>
+              <div class="mini-hint">💬 클릭 시 우측 thread 패널 열림</div>
               <div style="margin-top:10px;"><b>@Chloe</b> 위 수행평가 첨부 평가표 확인 부탁드려요 — 1차 초안에 어떤 항목 우선 적용하면 좋을까요?</div>
             </div>
           </div>
@@ -2147,7 +2121,7 @@
   <div class="screen-label">
     <span class="num">11</span>
     <span class="step">상태 보조</span>
-    <span class="title">우측 thread 패널 — 로딩 / 권한 없음 / 부모 메시지 삭제됨 (spec §3.5.4)</span>
+    <span class="title">우측 thread 패널 — 로딩 / 권한 없음 / 시작 메시지 삭제됨 (spec §3.5.4)</span>
   </div>
   <div class="frame solo" style="height: auto;">
     <div class="state-strip">
@@ -2177,18 +2151,18 @@
         </div>
       </div>
 
-      <!-- 부모 메시지 삭제됨 -->
+      <!-- 시작 메시지 삭제됨 -->
       <div class="cell">
-        <div class="cap">부모 메시지 삭제됨</div>
+        <div class="cap">시작 메시지 삭제됨</div>
         <div class="deleted-parent">
           <span style="display:inline-block; padding:2px 8px; background:#F4F5F7; border-radius:6px; margin-bottom:6px; font-size:9px; font-weight:700; color:#9CA3AF; text-transform:uppercase;">✱ 수행평가</span><br/>
           삭제된 메시지 (placeholder)
         </div>
-        <div style="font-size:10px; color:#8B919A;">답글은 그대로 보존 — 사용자는 답글 컨텍스트만 보고 부모는 회색 placeholder (spec §3.5.4).</div>
+        <div style="font-size:10px; color:#8B919A;">답글은 그대로 보존 — 사용자는 답글 컨텍스트만 보고 시작 메시지는 회색 placeholder (spec §3.5.4).</div>
       </div>
     </div>
   </div>
-  <p class="desc">spec §3.5.4 의 "빈 / 길이 / 로딩 / 에러 상태" 표 중 본 wireframe 에서 명시 시연되지 않은 3 상태 (로딩 skeleton / 권한 없음 / 부모 삭제됨) 의 보조 strip. 빈 (답글 0건) 상태는 Screen 08 에서 시연 완료.</p>
+  <p class="desc">spec §3.5.4 의 "빈 / 길이 / 로딩 / 에러 상태" 표 중 본 wireframe 에서 명시 시연되지 않은 3 상태 (로딩 skeleton / 권한 없음 / 시작 메시지 삭제됨) 의 보조 strip. 빈 (답글 0건) 상태는 Screen 08 에서 시연 완료.</p>
 </div>
 
 </div>

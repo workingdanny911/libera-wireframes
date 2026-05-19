@@ -261,13 +261,13 @@
     margin: 4px 0;
   }
   .msg-row { display: flex; align-items: flex-end; gap: 10px; position: relative; }
-  .msg-row.right { justify-content: flex-end; }
+  .msg-row.right { justify-content: flex-start; }
   .msg-row .av {
     width: 32px; height: 32px; border-radius: 50%;
     background: #D1D5DB; flex-shrink: 0;
   }
   .msg-row .stack { display: flex; flex-direction: column; max-width: 60%; gap: 4px; }
-  .msg-row.right .stack { align-items: flex-end; }
+  .msg-row.right .stack { align-items: flex-start; }
   .msg-row .who-name { font-size: 11px; color: #6E7681; padding-left: 4px; }
   .bubble {
     background: #F1F3F5;
@@ -280,22 +280,20 @@
     position: relative;
   }
   .msg-row.right .bubble {
-    background: #FFE89A;
-    border-top-left-radius: 14px;
-    border-top-right-radius: 4px;
+    background: #F1F3F5;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 14px;
+  }
+  .msg-row.right::before {
+    content: "";
+    width: 32px; height: 32px; border-radius: 50%;
+    background: #D1D5DB; flex-shrink: 0;
   }
   .meta-line {
     display: flex; gap: 8px; align-items: center;
     font-size: 10px; color: #8B919A;
     padding: 0 4px;
   }
-  .replies-link {
-    font-size: 11px; color: #2563EB;
-    padding: 0 4px;
-    display: inline-flex; align-items: center; gap: 4px;
-    cursor: pointer;
-  }
-
   /* ---------- BlockKit card — common (설문 + 화상수업) ---------- */
   /* spec §2 용어집: BlockKit 메시지 = 외곽선 박스 없음, 좌측 thin bar + 본문 블럭 */
   .bk-card {
@@ -416,7 +414,7 @@
     margin: 4px 0;
   }
 
-  /* BlockKit footer */
+  /* BlockKit action row */
   .bk-footer {
     display: flex; align-items: center; gap: 12px;
     font-size: 11px; color: #6E7681;
@@ -783,10 +781,10 @@
     background: #FFF;
   }
   .cmt { display: flex; gap: 8px; }
-  .cmt.right { justify-content: flex-end; }
+  .cmt.right { justify-content: flex-start; }
   .cmt .av { width: 24px; height: 24px; border-radius: 50%; background: #D1D5DB; flex-shrink: 0; }
   .cmt .stack { display: flex; flex-direction: column; max-width: 78%; gap: 2px; }
-  .cmt.right .stack { align-items: flex-end; }
+  .cmt.right .stack { align-items: flex-start; }
   .cmt .who-name { font-size: 10px; color: #6E7681; padding: 0 4px; }
   .cmt .bbl {
     background: #F1F3F5; padding: 8px 10px;
@@ -794,9 +792,14 @@
     font-size: 12px; color: #1F2328; line-height: 1.45;
   }
   .cmt.right .bbl {
-    background: #FFE89A;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 4px;
+    background: #F1F3F5;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 10px;
+  }
+  .cmt.right::before {
+    content: "";
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #D1D5DB; flex-shrink: 0;
   }
   .cmt .meta { font-size: 9px; color: #9CA3AF; padding: 0 4px; }
 
@@ -1110,8 +1113,7 @@
     <div class="item"><b>역할</b></div>
     <div class="item"><div class="swatch" style="background:#2563EB; border-color:#1E40AF;"></div>컨설턴트 (C)</div>
     <div class="item"><div class="swatch" style="background:#16A34A; border-color:#15803D;"></div>학생 (S)</div>
-    <div class="item"><div class="swatch" style="background:#FFE89A;"></div>내 메시지</div>
-    <div class="item"><div class="swatch" style="background:#F1F3F5;"></div>상대 메시지</div>
+    <div class="item"><div class="swatch" style="background:#F1F3F5;"></div>Slack 메시지</div>
   </div>
   <div class="row" style="margin-bottom:8px;">
     <div class="item"><b>BlockKit thin bar</b> (좌측 4px)</div>
@@ -1322,7 +1324,6 @@
                   <div class="bk-slot"><div class="radio"></div><div class="label">11/26 (수) 21:00 · 1h</div></div>
                   <div class="bk-divider"></div>
                   <div class="bk-footer">
-                    <span class="cnt">💬 0</span>
                     <span class="cta">답변하기 →</span>
                   </div>
                 </div>
@@ -1340,7 +1341,7 @@
         </div>
       </div>
     </div>
-    <p class="desc">spec §3.16.3 BlockKit 카드 — header `🗳 타임슬롯 설문` + 대기 배지 + body 안내 텍스트 + 라디오 3개 (옵션 ≤3 = 모두 카드 위 노출) + divider + footer `💬 0 · [답변하기 →]`. 좌측 4px thin bar = 파랑 (대기, 응답 0건). 외곽선 박스 없음 — Slack BlockKit attachments 패턴 1:1.</p>
+    <p class="desc">spec §3.16.3 BlockKit 카드 — header `🗳 타임슬롯 설문` + 대기 배지 + body 안내 텍스트 + 라디오 3개 (옵션 ≤3 = 모두 카드 위 노출) + divider + action `[답변하기 →]`. 쓰레드 진입은 hover `💬`. 좌측 4px thin bar = 파랑 (대기, 응답 0건). 외곽선 박스 없음 — Slack BlockKit attachments 패턴 1:1.</p>
   </div>
 
   <!-- ============================================================
@@ -1398,7 +1399,6 @@
                   <div class="bk-slot"><div class="radio"></div><div class="label">11/26 (수) 21:00 · 1h</div></div>
                   <div class="bk-divider"></div>
                   <div class="bk-footer">
-                    <span class="cnt">💬 0</span>
                     <span class="cta">답변하기 →</span>
                   </div>
                 </div>
@@ -1419,11 +1419,11 @@
         <div class="callout arrow" style="top:218px; right:120px; background:#DCFCE7; border-color:#16A34A; color:#166534;">탭 = 즉시 응답 (저장)</div>
       </div>
     </div>
-    <p class="desc">spec §3.16.4 — 학생이 `● 11/25 (화) 20:00` 라디오를 카드 위에서 직접 클릭 = 즉시 응답 (Slack BlockKit 패턴, '확인' 버튼 X). 다른 옵션 다시 누르면 변경 (라디오 single). 응답 발생 즉시 좌측 thin bar 파랑 → 초록 자동 전환 (§3.16.3). '기타' 필드 / '확인' 버튼 없음 — 추가 의견은 푸터 `[답변하기 →]` 의 쓰레드.</p>
+    <p class="desc">spec §3.16.4 — 학생이 `● 11/25 (화) 20:00` 라디오를 카드 위에서 직접 클릭 = 즉시 응답 (Slack BlockKit 패턴, '확인' 버튼 X). 다른 옵션 다시 누르면 변경 (라디오 single). 응답 발생 즉시 좌측 thin bar 파랑 → 초록 자동 전환 (§3.16.3). '기타' 필드 / '확인' 버튼 없음 — 추가 의견은 action `[답변하기 →]` 또는 hover `💬` 로 여는 쓰레드에 남긴다.</p>
   </div>
 
   <!-- ============================================================
-       Screen 04 — [S] 카드 푸터 [답변하기 →] → 디테일 패널 (외피 🗳)
+       Screen 04 — [S] 카드 action [답변하기 →] → 디테일 패널 (외피 🗳)
        spec §3.16.5 · Step 6.16 후반
   ============================================================ -->
   <div class="screen">
@@ -1468,7 +1468,6 @@
                   <div class="bk-slot"><div class="radio"></div><div class="label">11/26 (수) 21:00 · 1h</div></div>
                   <div class="bk-divider"></div>
                   <div class="bk-footer">
-                    <span class="cnt">💬 1</span>
                     <span class="cta">답변하기 →</span>
                   </div>
                 </div>
@@ -1499,7 +1498,7 @@
           <div class="context">Chloe (컨설턴트) · <span>답글 1</span></div>
         </div>
 
-        <!-- parent = 설문 카드 풀 노출 (라디오 살아있음) -->
+        <!-- 시작 메시지 = 설문 카드 풀 노출 (라디오 살아있음) -->
         <div class="parent-card">
           <div class="who-line"><span class="nm">Chloe</span><span>컨설턴트</span><span>·</span><span>17:25</span></div>
           <div class="bk-card">
@@ -1548,7 +1547,7 @@
         </div>
       </div>
     </div>
-    <p class="desc">spec §3.16.5 디테일 패널 — `.detail-panel` 컨테이너 (380px, sticky head + composer) 그대로 공유, 외피만 `🗳 타임슬롯 설문` 으로 교체 (`.detail-head.poll-head` 옅은 파랑 톤). parent = 카드 풀 리스트 (라디오 살아있음, 클릭 가능 — 카드 위 응답과 동일 1슬롯 갱신). replies: 학생 자유 응답 "이 시간 좋아요!". 본 패널의 ⋯ 메뉴 = 알림 / 링크 / 부모 메시지로 이동 / (C) 설문 종료·수정·삭제 (§3.16.5).</p>
+    <p class="desc">spec §3.16.5 디테일 패널 — `.detail-panel` 컨테이너 (380px, sticky head + composer) 그대로 공유, 외피만 `🗳 타임슬롯 설문` 으로 교체 (`.detail-head.poll-head` 옅은 파랑 톤). 시작 메시지 = 카드 풀 리스트 (라디오 살아있음, 클릭 가능 — 카드 위 응답과 동일 1슬롯 갱신). replies: 학생 자유 응답 "이 시간 좋아요!". 본 패널의 ⋯ 메뉴 = 링크 / (C) 설문 종료·수정·삭제 (§3.16.5).</p>
   </div>
 
   <!-- ============================================================
@@ -1599,7 +1598,6 @@
                   <div class="bk-slot"><div class="radio"></div><div class="label">11/26 (수) 21:00 · 1h</div></div>
                   <div class="bk-divider"></div>
                   <div class="bk-footer">
-                    <span class="cnt">💬 1</span>
                     <span class="cta">답변하기 →</span>
                   </div>
                 </div>
@@ -1834,7 +1832,6 @@
                   </div>
                   <div class="bk-divider"></div>
                   <div class="bk-footer">
-                    <span class="cnt">💬 0</span>
                     <span class="cta outline">자세히 →</span>
                   </div>
                 </div>
@@ -1880,7 +1877,6 @@
                   </div>
                   <div class="bk-divider"></div>
                   <div class="bk-footer">
-                    <span class="cnt">💬 0</span>
                     <span class="cta outline">자세히 →</span>
                   </div>
                 </div>
@@ -1899,7 +1895,7 @@
 
       <div class="same-as-cap">▲ 동일 카드 · 양측 동시 가시</div>
     </div>
-    <p class="desc">spec §3.8.3 카드 예약 상태 — 헤더 `🎥 화상수업 · 예약` (회색 thin bar), body 주제 + 일시·소요, footer `💬 0 · [자세히 →]`. §3.8.5b 1차 정책 = 예약 상태 sticky 미노출 (임박부터 활성). C/S 양측 채팅방에 동시에 동일 카드 노출 — 메인 영역만 분할로 두 vantage point 시연. 좌측 sidebar 는 C 의 것 한 개만 표시 (공간 절약, 학생측 sidebar 도 동일 구조라는 가정).</p>
+    <p class="desc">spec §3.8.3 카드 예약 상태 — 헤더 `🎥 화상수업 · 예약` (회색 thin bar), body 주제 + 일시·소요, action `[자세히 →]`. 쓰레드 답글 진입은 hover `💬`. §3.8.5b 1차 정책 = 예약 상태 sticky 미노출 (임박부터 활성). C/S 양측 채팅방에 동시에 동일 카드 노출 — 메인 영역만 분할로 두 vantage point 시연. 좌측 sidebar 는 C 의 것 한 개만 표시 (공간 절약, 학생측 sidebar 도 동일 구조라는 가정).</p>
   </div>
 
   <!-- ============================================================
@@ -2069,7 +2065,6 @@
                   </div>
                   <div class="bk-divider"></div>
                   <div class="bk-footer">
-                    <span class="cnt">💬 0</span>
                     <span class="cta outline">자세히 →</span>
                   </div>
                 </div>
@@ -2115,7 +2110,6 @@
                   </div>
                   <div class="bk-divider"></div>
                   <div class="bk-footer">
-                    <span class="cnt">💬 0</span>
                     <span class="cta outline">자세히 →</span>
                   </div>
                 </div>
@@ -2195,7 +2189,6 @@
                   </div>
                   <div class="bk-divider"></div>
                   <div class="bk-footer">
-                    <span class="cnt">💬 0</span>
                     <span class="cta outline">자세히 →</span>
                   </div>
                 </div>
@@ -2213,7 +2206,7 @@
         </div>
       </div>
     </div>
-    <p class="desc">spec §3.8.4 T-15m **예열** — 카드 thin bar warning-soft + 헤더 `15분 후` 배지 + body 카운트다운 표기. 펄스 없음 — 점진 강조 (cry-wolf 회피, D2.6). 푸터 CTA 여전히 `[자세히 →]`. 채팅방 sticky bar 활성 (warning-soft, 카운트다운 + 자세히 보기). C/S 양측 동일 시각 처리 — 본 화면은 C 시점이지만 학생 채팅방도 픽셀 동일.</p>
+    <p class="desc">spec §3.8.4 T-15m **예열** — 카드 thin bar warning-soft + 헤더 `15분 후` 배지 + body 카운트다운 표기. 펄스 없음 — 점진 강조 (cry-wolf 회피, D2.6). 카드 CTA 여전히 `[자세히 →]`. 채팅방 sticky bar 활성 (warning-soft, 카운트다운 + 자세히 보기). C/S 양측 동일 시각 처리 — 본 화면은 C 시점이지만 학생 채팅방도 픽셀 동일.</p>
   </div>
 
   <!-- ============================================================
@@ -2275,7 +2268,6 @@
                   </div>
                   <div class="bk-divider"></div>
                   <div class="bk-footer">
-                    <span class="cnt">💬 0</span>
                     <span class="cta">입장하기 →</span>
                   </div>
                 </div>
@@ -2296,7 +2288,7 @@
         <div class="callout" style="top:218px; right:32px; background:#FEE2E2; border-color:#EF4444; color:#991B1B;">CTA: 자세히 → 입장하기 ↗</div>
       </div>
     </div>
-    <p class="desc">spec §3.8.4 T-5m **긴박** — sticky bar 활성 (warning-strong + 펄스) + 카드 thin bar warning-strong + 헤더 `🔴 5분 후` + 펄스 1회. 푸터 CTA 가 `[자세히 →]` → `[입장하기 →]` 로 교체 (검정 채워진 버튼, 강조). `[입장하기]` 클릭 = 외부 Zoom 새 탭 (§3.8.5d). C/S 양측 동일 시각 처리.</p>
+    <p class="desc">spec §3.8.4 T-5m **긴박** — sticky bar 활성 (warning-strong + 펄스) + 카드 thin bar warning-strong + 헤더 `🔴 5분 후` + 펄스 1회. 카드 CTA 가 `[자세히 →]` → `[입장하기 →]` 로 교체 (검정 채워진 버튼, 강조). `[입장하기]` 클릭 = 외부 Zoom 새 탭 (§3.8.5d). C/S 양측 동일 시각 처리.</p>
   </div>
 
   <!-- ============================================================
@@ -2433,7 +2425,6 @@
                   </div>
                   <div class="bk-divider"></div>
                   <div class="bk-footer">
-                    <span class="cnt">💬 1 · 방금</span>
                     <span class="cta outline">자세히 →</span>
                   </div>
                 </div>
@@ -2520,7 +2511,7 @@
         </div>
       </div>
     </div>
-    <p class="desc">spec §3.8.6 디테일 ① — `.detail-panel` 컨테이너 그대로 공유, 외피만 `🎥 화상수업 · [주제]` 로 교체 (`.detail-head.lesson-head` 옅은 보라 톤). parent = 화상수업 카드, replies = 가벼운 대화 (시간 조정 합의). **본 패널 ⋯ 메뉴 = 알림 / 링크 / 메시지 점프** — **수업 본 수정 액션 X** (시간 변경은 디테일 ② 메타바 ✏, §3.8.7 의 명시적 분리). Chloe 답글 "메타바에서 시간 옮길게요" 가 이 분리 패턴을 자연스럽게 시연.</p>
+    <p class="desc">spec §3.8.6 디테일 ① — `.detail-panel` 컨테이너 그대로 공유, 외피만 `🎥 화상수업 · [주제]` 로 교체 (`.detail-head.lesson-head` 옅은 보라 톤). 시작 메시지 = 화상수업 카드, replies = 가벼운 대화 (시간 조정 합의). **본 패널 ⋯ 메뉴 = 링크 복사** — **수업 본 수정 액션 X** (시간 변경은 디테일 ② 메타바 ✏, §3.8.7 의 명시적 분리). Chloe 답글 "메타바에서 시간 옮길게요" 가 이 분리 패턴을 자연스럽게 시연.</p>
   </div>
 
   <!-- ============================================================
@@ -2644,20 +2635,19 @@
                   </div>
                   <div class="bk-divider"></div>
                   <div class="bk-footer">
-                    <span class="cnt">💬 0</span>
                     <span class="cta outline">자세히 →</span>
                   </div>
                 </div>
               </div>
               <div style="font-size:10px; color:#6E7681; padding-top:4px;">
-                §3.8.3 종료 카드 — 회색 thin bar · 진행 시간 1h 2m · 출석 한 줄 · footer `💬 N · [자세히 →]` (디테일 ② 진입 유지). 채팅방 sticky 미노출 (§3.8.5b).
+                §3.8.3 종료 카드 — 회색 thin bar · 진행 시간 1h 2m · 출석 한 줄 · action `[자세히 →]` (디테일 ② 진입 유지). 채팅방 sticky 미노출 (§3.8.5b).
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <p class="desc">spec §3.8.7 풀 페이지 **진행 중** — 메타바: `🔴 진행 중` pill + 진행 시간 `1h 2m` count up + `[⏹ 종료]` 강조 (danger 색). **`수업 자료`** body rich-text "자기소개서 구조 합의" + `자기소개서_초안_v1.pdf` 인라인 첨부 (§3.2.4). **`출석`** 활성 (§3.8.8) — 3 상태 ▾ (`출석/지각/결석`) 기본값 `출석` · 입장 시각 자동 `19:58` · 진행 시간 count up · 1줄 노트 (F12 리포트 inline 인용 자원). **하단 callout** = `[종료]` 클릭 후 채팅 카드 미리보기 — 회색 thin bar + `· 종료` 배지 + body 일시·진행 시간·`✅ 출석` 한 줄 (§3.8.3 미니멀) + footer `💬 0 · [자세히 →]` (디테일 ② 진입 유지). 학생 시점: 본 풀 페이지의 `수업 자료` / `출석` 모두 read-only (§3.8.9).</p>
+    <p class="desc">spec §3.8.7 풀 페이지 **진행 중** — 메타바: `🔴 진행 중` pill + 진행 시간 `1h 2m` count up + `[⏹ 종료]` 강조 (danger 색). **`수업 자료`** body rich-text "자기소개서 구조 합의" + `자기소개서_초안_v1.pdf` 인라인 첨부 (§3.2.4). **`출석`** 활성 (§3.8.8) — 3 상태 ▾ (`출석/지각/결석`) 기본값 `출석` · 입장 시각 자동 `19:58` · 진행 시간 count up · 1줄 노트 (F12 리포트 inline 인용 자원). **하단 callout** = `[종료]` 클릭 후 채팅 카드 미리보기 — 회색 thin bar + `· 종료` 배지 + body 일시·진행 시간·`✅ 출석` 한 줄 (§3.8.3 미니멀) + action `[자세히 →]` (디테일 ② 진입 유지). 학생 시점: 본 풀 페이지의 `수업 자료` / `출석` 모두 read-only (§3.8.9).</p>
   </div>
 
 </div>
