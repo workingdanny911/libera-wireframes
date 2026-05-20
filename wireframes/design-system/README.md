@@ -79,6 +79,18 @@ design-system/
 | Tool / kbd | `.tool`(`.icon`) `kbd` | 헤더 액션 |
 | Composer | `.composer-wrap` `.composer-bar` `.composer`(`.focused`) `.plus` `.field` `.send` | |
 | Thread panel | `.panel` `.panel-top` `.panel-body` `.panel-root` `.reply-count` `.replies` `.panel-composer` | 우측 380 |
+| Main tab bar | `.maintab-bar` `.maintab`(`.active`) | 메인 영역 상단 탭 7개 |
+| Thread summary | `.thread-summary` `.meta` | 메시지 아래 댓글 요약 row |
+| Message action bar | `.msg-action-bar` `.ab`(`.active`/`.bookmark`) `.msg.hover` | hover 시 메시지 위 액션 |
+| Notice bar | `.notice-bar` `.pin` `.notice-title` `.notice-meta` `.comment-count` `.pulse` | 공지 배너, 토큰화된 warning 색 |
+| Rich content | `.math-inline` `.math-block` `.code-block` `.attach-chip` `.img-chip` | 버블 내 수식·코드·첨부 |
+| Dropdown menu | `.menu-pop` `.menu-item`(`.hover`/`.danger`) `.menu-divider` | popover 류 |
+| Onboarding | `.onboard-shell` `.onboard-logo` `.onboard-heading` `.onboard-sub` `.onboard-step` | 웰컴/온보딩 화면 |
+| Form elements | `.form-group` `.form-label` `.form-input`(`.focused`) `.form-textarea` `.form-hint` `.form-error` | 입력 폼 |
+| Selection mode | `.select-bar` `.sel-count` `.sel-actions` `.row.selecting` `.check`(`.checked`) | 체크박스 행 + 컨트롤바 |
+| Time slot | `.timeslot-grid` `.timeslot`(`.available`/`.selected`/`.taken`) | 화상수업 예약 |
+| Modal | `.modal-overlay` `.modal` `.modal-head` `.modal-body` `.modal-actions` | 오버레이 모달 |
+| Empty state | `.empty-state` `.empty-icon` `.empty-title` `.empty-desc` | 빈 상태 플레이스홀더 |
 
 ---
 

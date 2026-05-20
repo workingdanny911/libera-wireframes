@@ -194,6 +194,100 @@
           <div class="composer focused"><span class="plus">＋</span><span class="field">메시지 입력…</span><button class="send">전송</button></div>
         </div>
 
+        <div class="comp-cell" style="grid-column:1 / -1">
+          <div class="label">Main-area tab bar (.maintab-bar)</div>
+          <div class="maintab-bar" style="border-radius:var(--r-md)">
+            <div class="maintab active"><span class="ic">#</span>메시지</div>
+            <div class="maintab"><span class="ic">🎥</span>화상수업</div>
+            <div class="maintab"><span class="ic">📎</span>자료실</div>
+            <div class="maintab"><span class="ic">✱</span>수행평가</div>
+            <div class="maintab"><span class="ic">🔖</span>메시지 북마크</div>
+            <div class="maintab"><span class="ic">💳</span>크레딧</div>
+            <div class="maintab"><span class="ic">📝</span>서면수업</div>
+          </div>
+        </div>
+
+        <div class="comp-cell">
+          <div class="label">Thread summary (.thread-summary)</div>
+          <div class="demo-row">
+            <span class="thread-summary">💬 3개 댓글 <span class="meta">Chloe · 11:05</span></span>
+          </div>
+        </div>
+
+        <div class="comp-cell">
+          <div class="label">Message action bar (.msg-action-bar)</div>
+          <div style="position:relative; padding-top:28px; display:inline-block">
+            <div class="msg-action-bar" style="position:relative;top:auto;right:auto">
+              <div class="ab">😀+</div><div class="ab">✓</div><div class="ab active">💬</div><div class="ab bookmark">🔖</div><div class="ab">⋯</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="comp-cell" style="grid-column:1 / -1">
+          <div class="label">Notice bar (.notice-bar)</div>
+          <div class="notice-bar" style="border-radius:var(--r-md)">
+            <div class="pin">📌</div>
+            <div class="notice-title">6월 수능 모의고사 일정 공지 <span class="comment-count">💬 4</span></div>
+            <div class="notice-meta">Chloe · 2시간 전</div>
+          </div>
+        </div>
+
+        <div class="comp-cell" style="grid-column:1 / -1">
+          <div class="label">Rich content (.math-inline / .math-block / .code-block / .attach-chip / .img-chip)</div>
+          <div class="demo-block">
+            <div class="bubble">이 식을 풀어봐요: <span class="math-inline">∫₀¹ f(x) dx</span></div>
+            <div class="math-block">f(x) = ax² + bx + c, a ≠ 0</div>
+            <div class="code-block"><span class="kw">def</span> solve(a, b, c):<br>    <span class="str">return</span> (-b + (b**2 - 4*a*c)**0.5) / (2*a)</div>
+            <div class="attach-chip"><span class="ic">📄</span><span class="nm">자기소개서_초안.pdf</span><span class="sz">84 KB</span></div>
+            <div class="img-chip">🖼 첨부 이미지</div>
+          </div>
+        </div>
+
+        <div class="comp-cell">
+          <div class="label">Dropdown menu (.menu-pop)</div>
+          <div class="menu-pop" style="position:relative;width:200px">
+            <div class="menu-item hover">🔗 링크 복사 <span class="k">⌘L</span></div>
+            <div class="menu-item">🔖 북마크</div>
+            <div class="menu-divider"></div>
+            <div class="menu-item danger">🗑 삭제</div>
+          </div>
+        </div>
+
+        <div class="comp-cell">
+          <div class="label">Time slot picker (.timeslot-grid)</div>
+          <div class="timeslot-grid" style="max-width:280px">
+            <div class="timeslot taken">09:00</div>
+            <div class="timeslot available">10:00</div>
+            <div class="timeslot selected">11:00</div>
+            <div class="timeslot available">13:00</div>
+            <div class="timeslot available">14:00</div>
+            <div class="timeslot taken">15:00</div>
+          </div>
+        </div>
+
+        <div class="comp-cell">
+          <div class="label">Form elements</div>
+          <div class="demo-block" style="max-width:300px">
+            <div class="form-group">
+              <div class="form-label">이름</div>
+              <div class="form-input placeholder">홍길동</div>
+            </div>
+            <div class="form-group">
+              <div class="form-label">메모</div>
+              <div class="form-textarea focused" style="height:60px;display:flex;align-items:flex-start;padding-top:var(--sp-3)">내용 입력…</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="comp-cell">
+          <div class="label">Empty state</div>
+          <div class="empty-state" style="padding:var(--sp-7)">
+            <div class="empty-icon">💬</div>
+            <div class="empty-title">아직 답글이 없어요</div>
+            <div class="empty-desc">첫 답글을 남겨보세요</div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
