@@ -73,9 +73,9 @@
   .sticky-bar .cd { font-weight: var(--fw-semibold); }
   .sticky-bar .enter-cta { margin-left: auto; padding: 4px var(--sp-3); border-radius: var(--r-pill); font-size: var(--fs-11); font-weight: var(--fw-bold); background: var(--ink); color: #FFF; }
   .sticky-bar .pulse-ring { position: absolute; inset: 0; pointer-events: none; border-bottom: 3px solid currentColor; opacity: 0.5; animation: pulse-strip 1.3s ease-out infinite; }
-  .sticky-bar.warn-soft { background: var(--warning-soft); border-bottom-color: #F0E2A8; color: #7A5B17; }
-  .sticky-bar.warn-strong { background: #FDE68A; border-bottom-color: #F59E0B; color: #92400E; }
-  .sticky-bar.live { background: var(--danger-soft); border-bottom-color: var(--danger); color: #991B1B; }
+  .sticky-bar.warn-soft { background: var(--warning-soft); border-bottom-color: var(--warning-border); color: var(--warning-text); }
+  .sticky-bar.warn-strong { background: var(--warning-border); border-bottom-color: var(--warning-accent); color: var(--warning-text); }
+  .sticky-bar.live { background: var(--danger-soft); border-bottom-color: var(--danger); color: var(--danger-text); }
   @keyframes pulse-strip { 0% { opacity: 0.6; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(1.02); } }
 
   /* ---------- Messages ---------- */
@@ -101,8 +101,8 @@
   .bar.wait        { background: var(--kind-video); }
   .bar.replied     { background: var(--success); }
   .bar.closed      { background: var(--ink-4); }
-  .bar.warn-soft   { background: #FBBF24; }
-  .bar.warn-strong { background: #F59E0B; }
+  .bar.warn-soft   { background: var(--warning-accent); }
+  .bar.warn-strong { background: var(--warning-accent); }
   .bar.live        { background: var(--danger); }
   .bar.live.pulse  { animation: pulse-bar 1.2s ease-in-out infinite; }
   @keyframes pulse-bar { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
@@ -110,21 +110,21 @@
   .bk-card .bk-header { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-13); font-weight: var(--fw-bold); color: var(--ink); }
   .bk-card .bk-header .ic { font-size: var(--fs-15); }
   .bk-card .bk-header .badge { margin-left: auto; font-size: var(--fs-10); font-weight: var(--fw-bold); padding: 2px var(--sp-2); border-radius: var(--r-md); }
-  .bk-card .bk-header .badge.wait      { background: #DBEAFE; color: #1E40AF; }
-  .bk-card .bk-header .badge.replied   { background: #DCFCE7; color: #166534; }
+  .bk-card .bk-header .badge.wait      { background: var(--info-bg); color: var(--info-text); }
+  .bk-card .bk-header .badge.replied   { background: var(--success-bg); color: var(--success-text); }
   .bk-card .bk-header .badge.scheduled { background: var(--side); color: var(--ink-2); }
-  .bk-card .bk-header .badge.soon      { background: var(--warning-soft); color: #92400E; }
-  .bk-card .bk-header .badge.urgent    { background: var(--danger-soft); color: #991B1B; }
-  .bk-card .bk-header .badge.live      { background: var(--danger-soft); color: #991B1B; }
+  .bk-card .bk-header .badge.soon      { background: var(--warning-soft); color: var(--warning-text); }
+  .bk-card .bk-header .badge.urgent    { background: var(--danger-soft); color: var(--danger-text); }
+  .bk-card .bk-header .badge.live      { background: var(--danger-soft); color: var(--danger-text); }
   .bk-card .bk-header .badge.closed    { background: var(--side); color: var(--ink-3); }
   .bk-card .bk-header .badge.live::before { content: "🔴"; margin-right: 3px; }
   .bk-card .bk-body { font-size: var(--fs-13); line-height: 1.5; color: var(--ink); }
   .bk-card .bk-meta { font-size: var(--fs-12); color: var(--ink-2); display: flex; gap: var(--sp-3); flex-wrap: wrap; align-items: center; }
-  .bk-card .bk-meta .countdown { font-weight: var(--fw-bold); color: #92400E; }
-  .bk-card .bk-meta .countdown.urgent { color: #991B1B; }
+  .bk-card .bk-meta .countdown { font-weight: var(--fw-bold); color: var(--warning-text); }
+  .bk-card .bk-meta .countdown.urgent { color: var(--danger-text); }
   .bk-card .bk-meta .countdown.live { color: var(--danger); }
   .bk-card .bk-meta .att { display: inline-flex; align-items: center; gap: var(--sp-1); }
-  .bk-card .bk-meta .att.ok { color: #166534; }
+  .bk-card .bk-meta .att.ok { color: var(--success-text); }
   .bk-divider { height: 1px; background: var(--line); margin: var(--sp-1) 0; }
   .bk-footer { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-11); color: var(--ink-3); }
   .bk-footer .cnt { display: inline-flex; align-items: center; gap: var(--sp-1); }
@@ -257,7 +257,7 @@
   .lesson-meta-bar .btn-start { padding: var(--sp-2) var(--sp-4); border-radius: var(--r-pill); background: var(--panel); color: var(--ink); border: 1px solid var(--ink); font-size: var(--fs-12); font-weight: var(--fw-bold); }
   .lesson-meta-bar .btn-end { padding: var(--sp-2) var(--sp-4); border-radius: var(--r-pill); background: var(--danger); color: #FFF; font-size: var(--fs-12); font-weight: var(--fw-bold); }
   .lesson-meta-bar .btn-edit, .lesson-meta-bar .btn-more { width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; background: var(--panel); color: var(--ink-2); display: inline-flex; align-items: center; justify-content: center; font-size: var(--fs-13); }
-  .lesson-meta-bar .live-pill { display: inline-flex; align-items: center; gap: var(--sp-1); padding: var(--sp-1) var(--sp-3); border-radius: var(--r-pill); background: var(--danger-soft); color: #991B1B; font-size: var(--fs-11); font-weight: var(--fw-bold); }
+  .lesson-meta-bar .live-pill { display: inline-flex; align-items: center; gap: var(--sp-1); padding: var(--sp-1) var(--sp-3); border-radius: var(--r-pill); background: var(--danger-soft); color: var(--danger-text); font-size: var(--fs-11); font-weight: var(--fw-bold); }
   .lesson-meta-bar .live-pill::before { content: "🔴"; }
   .lesson-meta-bar .elapsed { font-size: var(--fs-12); color: var(--danger); font-weight: var(--fw-bold); }
   .fullpage-body { flex: 1; overflow-y: auto; padding: var(--sp-5) var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-5); }
@@ -276,9 +276,9 @@
   .attend-grid .lbl { font-size: var(--fs-11); font-weight: var(--fw-bold); color: var(--ink-2); }
   .attend-grid .val { font-size: var(--fs-13); color: var(--ink); }
   .attend-grid .select-dd { display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-1) var(--sp-3); border: 1px solid var(--line-2); border-radius: var(--r-pill); background: var(--panel); font-size: var(--fs-12); color: var(--ink); }
-  .attend-grid .select-dd.attend  { background: var(--success-soft); color: #166534; border-color: #BBF7D0; }
-  .attend-grid .select-dd.late    { background: var(--warning-soft); color: #92400E; border-color: #FDE68A; }
-  .attend-grid .select-dd.absent  { background: var(--danger-soft); color: #991B1B; border-color: #FECACA; }
+  .attend-grid .select-dd.attend  { background: var(--success-soft); color: var(--success-text); border-color: var(--success-border); }
+  .attend-grid .select-dd.late    { background: var(--warning-soft); color: var(--warning-text); border-color: var(--warning-border); }
+  .attend-grid .select-dd.absent  { background: var(--danger-soft); color: var(--danger-text); border-color: var(--danger-border); }
   .attend-grid .note-line { border: 1px solid var(--line-2); border-radius: var(--r-md); padding: var(--sp-2) var(--sp-3); font-size: var(--fs-12); color: var(--ink); background: var(--panel); }
   .zoom-newtab-cap { display: inline-flex; align-items: center; gap: var(--sp-1); margin-left: var(--sp-2); padding: 2px var(--sp-2); border: 1px dashed var(--line-2); border-radius: var(--r-pill); font-size: var(--fs-10); color: var(--ink-4); font-weight: var(--fw-semibold); }
 
@@ -322,8 +322,8 @@
     <div class="legend-item"><div class="bar-chip" style="background:var(--kind-video);"></div>조율중</div>
     <div class="legend-item"><div class="bar-chip" style="background:var(--success);"></div>답글 있음</div>
     <div class="legend-item"><div class="bar-chip" style="background:var(--ink-4);"></div>화상수업 예약·종료</div>
-    <div class="legend-item"><div class="bar-chip" style="background:#FBBF24;"></div>임박 T-15m</div>
-    <div class="legend-item"><div class="bar-chip" style="background:#F59E0B;"></div>임박 T-5m</div>
+    <div class="legend-item"><div class="bar-chip" style="background:var(--warning-accent);"></div>임박 T-15m</div>
+    <div class="legend-item"><div class="bar-chip" style="background:var(--warning-accent);"></div>임박 T-5m</div>
     <div class="legend-item"><div class="bar-chip" style="background:var(--danger);"></div>진행 중 (펄스)</div>
   </div>
   <div class="legend-row">
@@ -731,7 +731,7 @@
           <span class="title">자기소개서 첫 미팅</span>
           <span>·</span>
           <span class="cd">15분 후 시작</span>
-          <span class="enter-cta" style="background:var(--panel); color:#7A5B17; border:1px solid #F0E2A8;">자세히 →</span>
+          <span class="enter-cta" style="background:var(--panel); color:var(--warning-text); border:1px solid var(--warning-border);">자세히 →</span>
         </div>
 
         <div class="maintab-bar">
@@ -846,8 +846,8 @@
         </div>
         <div class="input"><div class="composer"><div class="plus">+</div><div class="field">메시지 입력…</div><div class="send">전송</div></div></div>
 
-        <div class="callout" style="top:130px; right:32px; background:var(--danger-soft); border-color:var(--danger); color:#991B1B;">⚡ 펄스 + warning-strong</div>
-        <div class="callout" style="top:218px; right:32px; background:var(--danger-soft); border-color:var(--danger); color:#991B1B;">CTA: 자세히 → 입장하기 ↗</div>
+        <div class="callout" style="top:130px; right:32px; background:var(--danger-soft); border-color:var(--danger); color:var(--danger-text);">⚡ 펄스 + warning-strong</div>
+        <div class="callout" style="top:218px; right:32px; background:var(--danger-soft); border-color:var(--danger); color:var(--danger-text);">CTA: 자세히 → 입장하기 ↗</div>
       </div>
     </div>
     <p class="desc">spec §3.8.4 T-5m **긴박** — sticky bar 활성 (warning-strong + 펄스) + 카드 thin bar warning-strong + 헤더 `🔴 5분 후` + 펄스 1회. 카드 CTA 가 `[자세히 →]` → `[입장하기 →]` 로 교체 (검정 채워진 버튼, 강조). `[입장하기]` 클릭 = 외부 Zoom 새 탭 (§3.8.5d). C/S 양측 동일 시각 처리.</p>

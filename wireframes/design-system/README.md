@@ -48,7 +48,8 @@ design-system/
 | Ink | `--ink` `--ink-2` `--ink-3` `--ink-4` | 본문 · 보조 · 메타 · placeholder |
 | | `--on-dark` `--on-dark-2` | rail/navy 위 텍스트 |
 | Line | `--line` `--line-2` | 디바이더 · 보더 |
-| Status | `--success` `--warning` `--danger` (+ `*-soft`) | 상태색 |
+| Status | `--success` `--warning` `--danger` (+ `*-soft`) | 상태색 base · 약한 tint |
+| Status ramp | `--warning-bg/-border/-text` (+ `--warning-accent`) · `--danger-bg/-border/-text` · `--success-bg/-border/-text` · `--info` `--info-bg/-border/-text` | 배너·배지·카드용 3단 (면/보더/텍스트). `info` 신설 |
 | Kind | `--kind-thread` `--kind-assignment` `--kind-video` `--kind-material` (+ `*-soft`) | 도메인 객체 시그니처 |
 | Type | `--font` · `--fs-10`…`--fs-25` · `--fw-*` · `--lh-*` | Pretendard · 사이즈/굵기/행간 |
 | Space | `--sp-1`…`--sp-10` | 4px grid |

@@ -42,6 +42,20 @@
   --warning:      #9a6510;  --warning-soft: #fbf1dc;
   --danger:       #d4334a;  --danger-soft:  #fde7ea;
 
+  /* ---------- Status ramp (의미색 3단: bg / border / text) ----------
+     배너·배지·카드처럼 "약한 면(bg) + 보더 + 대비 텍스트" 3종이
+     필요한 상태 표면에 쓴다. base/-soft 와 정합되며, 강조용 accent
+     변형(임박·펄스 등 더 진한 톤)도 함께 둔다. info 는 신설. */
+  --warning-bg:     #fffbeb;  --warning-border: #f0e2a8;  --warning-text: #7a5b17;
+  --warning-accent: #f59e0b;  /* 강조 보더/막대 (임박 강) */
+
+  --danger-bg:      #fee2e2;  --danger-border:  #fca5a5;  --danger-text:  #991b1b;
+
+  --success-bg:     #dcfce7;  --success-border: #bbf7d0;  --success-text: #166534;
+
+  --info:           #2563eb;
+  --info-bg:        #dbeafe;  --info-border:    #bfdbfe;  --info-text:    #1e40af;
+
   /* ---------- Activity kinds (도메인 객체 시그니처 색) ---------- */
   --kind-thread:      #2b4ed8;  --kind-thread-soft:     #eaeefb;  /* 쓰레드 */
   --kind-assignment:  #9a6510;  --kind-assignment-soft: #fbf1dc;  /* 수행평가 */
