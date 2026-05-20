@@ -85,7 +85,7 @@ wireframes/
    - 좋은 예: `video-lesson`, `material-request`, `calendar-view`, `search`
    - 피할 것: `feature-1`, `scenario-2`, `new-stuff`
 2. **파일 생성** — `desktop-tablet/{slug}.html` 로 작성
-3. **디자인 시스템 재사용** — 기존 wireframe의 CSS (legend / frame / sb / chat / slack-composer 등) 를 복사해 일관성 유지
+3. **디자인 시스템 재사용** — `<head>` 에 `<link rel="stylesheet" href="../design-system/index.css" />` 한 줄 추가 + `<body class="ds-root">`. 파일-고유 컴포넌트만 인라인 `<style>` 에 추가하되 반드시 `var(--*)` 토큰만 사용 (#hex/px 하드코딩 금지)
 4. **페이지 헤더 메타** — 파일 상단에 다음을 명시:
    - 페이지 제목: `채팅 UI 와이어프레임 — {주제}`
    - 메타 배지: `DESKTOP + TABLET · {태그 1~2개}`
