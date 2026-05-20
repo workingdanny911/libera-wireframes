@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Libera Chat UI Wireframes — Index</title>
+<style>
+  :root {
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --surface-soft: #FBFCFD;
+    --text: #1F2328;
+    --muted: #6E7681;
+    --faint: #8B919A;
+    --border: #DDE2E8;
+    --border-strong: #B9C0CA;
+    --blue: #2563EB;
+    --green: #168A4A;
+    --amber: #B45309;
+    --violet: #5E27F0;
+    --ink: #111827;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  .page {
+    width: min(1280px, calc(100vw - 48px));
+    margin: 0 auto;
+    padding: 36px 0 64px;
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 12px 0 6px;
+    font-size: 34px;
+    line-height: 1.05;
+    letter-spacing: 0;
+  }
+  .lead {
+    margin: 0;
+    max-width: 760px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .doc-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .doc-link {
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .doc-link.primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1px;
+    margin: 18px 0 22px;
+    border: 1px solid var(--border);
+    background: var(--border);
+  }
+  .metric {
+    background: var(--surface);
+    padding: 14px 16px;
+    min-height: 78px;
+  }
+  .metric .k {
+    color: var(--faint);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .metric .v {
+    margin-top: 7px;
+    font-size: 22px;
+    font-weight: 800;
+  }
+  .metric .s {
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .toolbar {
+    display: grid;
+    grid-template-columns: minmax(260px, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .finder {
+    height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+  .finder span {
+    color: var(--faint);
+    font-size: 14px;
+  }
+  .finder input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+  }
+  .finder input::placeholder { color: var(--faint); }
+  .tagbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tag-filter {
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--muted);
+    padding: 0 10px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .tag-filter.active {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .side {
+    position: sticky;
+    top: 18px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .side-section {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .side-section:last-child { border-bottom: 0; }
+  .side-title {
+    margin-bottom: 9px;
+    color: var(--faint);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .quick {
+    display: grid;
+    gap: 6px;
+  }
+  .quick a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 30px;
+    padding: 0 9px;
+    border-radius: 6px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .quick a:hover {
+    background: var(--surface-soft);
+    color: var(--text);
+  }
+  .quick code {
+    color: var(--faint);
+    font-size: 10px;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .list {
+    display: grid;
+    gap: 10px;
+  }
+  .wf {
+    display: grid;
+    grid-template-columns: 1fr 92px 160px 82px;
+    gap: 14px;
+    align-items: center;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+  .wf:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 10px 26px rgba(31, 35, 40, 0.06);
+  }
+  .wf-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 5px;
+    font-size: 16px;
+    font-weight: 800;
+  }
+  .wf-title .mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+  }
+  .wf-desc {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.55;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 9px;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 5px;
+    background: #F0F3F7;
+    color: #4B5563;
+    font-size: 10px;
+    font-weight: 800;
+  }
+  .tag.blue { background: #EAF1FF; color: var(--blue); }
+  .tag.green { background: #E9F8EF; color: var(--green); }
+  .tag.amber { background: #FFF2E1; color: var(--amber); }
+  .tag.violet { background: #F0EAFF; color: var(--violet); }
+  .cell-k {
+    color: var(--faint);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .cell-v {
+    margin-top: 6px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.35;
+  }
+  .open {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    height: 36px;
+    border-radius: 6px;
+    background: var(--ink);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .empty {
+    display: none;
+    padding: 28px;
+    border: 1px dashed var(--border-strong);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+  }
+  .empty.show { display: block; }
+
+  @media (max-width: 980px) {
+    .page { width: min(100vw - 28px, 860px); padding-top: 24px; }
+    .top { grid-template-columns: 1fr; align-items: start; }
+    .doc-links { justify-content: flex-start; }
+    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .toolbar { grid-template-columns: 1fr; }
+    .tagbar { justify-content: flex-start; }
+    .content { grid-template-columns: 1fr; }
+    .side { position: static; }
+    .wf { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 560px) {
+    .page { width: calc(100vw - 20px); }
+    h1 { font-size: 28px; }
+    .metrics { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Desktop + Tablet · Spec Current</div>
+      <h1>Wireframes Index</h1>
+      <p class="lead">`chat-ui-spec.md` 기준으로 최신화된 정적 wireframe 진입점. 각 항목은 독립 HTML이며, 화면 내부 순서만 의미를 가진다.</p>
+    </div>
+    <nav class="doc-links" aria-label="문서 링크">
+      <a class="doc-link primary" href="./README.md">README</a>
+      <a class="doc-link" href="../chat-ui-spec.md">chat-ui-spec</a>
+    </nav>
+  </header>
+
+  <section class="metrics" aria-label="요약">
+    <div class="metric">
+      <div class="k">Wireframes</div>
+      <div class="v">7</div>
+      <div class="s">desktop-tablet 산출물</div>
+    </div>
+    <div class="metric">
+      <div class="k">Screens</div>
+      <div class="v">62</div>
+      <div class="s">전체 화면 합계</div>
+    </div>
+    <div class="metric">
+      <div class="k">Model</div>
+      <div class="v">Slack</div>
+      <div class="s">thread · BlockKit · right panel</div>
+    </div>
+    <div class="metric">
+      <div class="k">Entry</div>
+      <div class="v">1 page</div>
+      <div class="s">이 HTML이 단일 브라우저 인덱스</div>
+    </div>
+  </section>
+
+  <section class="toolbar" aria-label="필터">
+    <label class="finder">
+      <span>⌕</span>
+      <input id="finder" type="search" placeholder="ID, 태그, spec으로 찾기" autocomplete="off" />
+    </label>
+    <div class="tagbar" aria-label="빠른 태그">
+      <button class="tag-filter active" type="button" data-tag="all">전체</button>
+      <button class="tag-filter" type="button" data-tag="thread">#thread</button>
+      <button class="tag-filter" type="button" data-tag="right-panel">#right-panel</button>
+      <button class="tag-filter" type="button" data-tag="main-area-tab">#main-area-tab</button>
+      <button class="tag-filter" type="button" data-tag="blockkit">#blockkit</button>
+    </div>
+  </section>
+
+  <section class="content">
+    <aside class="side">
+      <div class="side-section">
+        <div class="side-title">Quick Open</div>
+        <nav class="quick" aria-label="빠른 열기">
+          <a href="./desktop-tablet/onboarding.html">onboarding <code>9</code></a>
+          <a href="./desktop-tablet/composer-rich-input.html">composer-rich-input <code>9</code></a>
+          <a href="./desktop-tablet/notices.html">notices <code>9</code></a>
+          <a href="./desktop-tablet/thread-detail.html">thread-detail <code>9</code></a>
+          <a href="./desktop-tablet/assignment.html">assignment <code>10</code></a>
+          <a href="./desktop-tablet/video-lesson-booking.html">video-lesson-booking <code>9</code></a>
+          <a href="./desktop-tablet/message-bookmark.html">message-bookmark <code>8</code></a>
+        </nav>
+      </div>
+      <div class="side-section">
+        <div class="side-title">Tag Legend</div>
+        <div class="legend">
+          <span class="tag blue">#flow</span>
+          <span class="tag green">#feature</span>
+          <span class="tag violet">#right-panel</span>
+          <span class="tag amber">#main-area-tab</span>
+          <span class="tag">#slack-model</span>
+        </div>
+      </div>
+    </aside>
+
+    <div>
+      <div class="list" id="list">
+        <article class="wf" id="onboarding" data-tags="flow empty-state thread reply ack-reaction slack-model" data-search="onboarding 학생 배정 첫 인삿말 확인 reaction thread reply slack-model spec 3.5 6">
+          <div>
+            <div class="wf-title"><span class="mark">✓</span><span>onboarding</span></div>
+            <p class="wf-desc">학생 배정, 첫 인삿말, 확인 reaction, hover `💬`, 우측 thread 패널까지의 첫 사용 흐름.</p>
+            <div class="tags"><span class="tag blue">#flow</span><span class="tag">#thread</span><span class="tag">#reply</span><span class="tag">#slack-model</span></div>
+          </div>
+          <div><div class="cell-k">Screens</div><div class="cell-v">9</div></div>
+          <div><div class="cell-k">Spec</div><div class="cell-v">§3.5 · §6</div></div>
+          <a class="open" href="./desktop-tablet/onboarding.html">열기</a>
+        </article>
+
+        <article class="wf" id="composer-rich-input" data-tags="feature composer math attachment drag-drop slack-model" data-search="composer-rich-input 수식 입력 사진 파일 첨부 composer math attachment drag-drop slack-model spec 3.2">
+          <div>
+            <div class="wf-title"><span class="mark">∑</span><span>composer-rich-input</span></div>
+            <p class="wf-desc">수식 입력, rich-text 작성, 사진·파일 첨부가 한 composer 안에서 동작하는 입력 경험.</p>
+            <div class="tags"><span class="tag green">#feature</span><span class="tag">#composer</span><span class="tag violet">#math</span><span class="tag">#attachment</span></div>
+          </div>
+          <div><div class="cell-k">Screens</div><div class="cell-v">9</div></div>
+          <div><div class="cell-k">Spec</div><div class="cell-v">§3.2</div></div>
+          <a class="open" href="./desktop-tablet/composer-rich-input.html">열기</a>
+        </article>
+
+        <article class="wf" id="notices" data-tags="feature notices flow student-side right-panel" data-search="notices 공지 메시지 공지화 다건 관리 댓글 만료 feature notices flow student-side right-panel spec 3.6">
+          <div>
+            <div class="wf-title"><span class="mark">📌</span><span>notices</span></div>
+            <p class="wf-desc">기존 메시지 공지화, 다건 관리, 댓글, 만료 후 지난 공지 확인 흐름.</p>
+            <div class="tags"><span class="tag green">#feature</span><span class="tag amber">#notices</span><span class="tag blue">#flow</span><span class="tag violet">#right-panel</span></div>
+          </div>
+          <div><div class="cell-k">Screens</div><div class="cell-v">9</div></div>
+          <div><div class="cell-k">Spec</div><div class="cell-v">§3.6</div></div>
+          <a class="open" href="./desktop-tablet/notices.html">열기</a>
+        </article>
+
+        <article class="wf" id="thread-detail" data-tags="feature thread right-panel slack-model notices" data-search="thread-detail 쓰레드 디테일 메시지 답글 우측 사이드 패널 공지 댓글 slack-model spec 3.5 3.6.7">
+          <div>
+            <div class="wf-title"><span class="mark">💬</span><span>thread-detail</span></div>
+            <p class="wf-desc">메시지 하나가 쓰레드 시작점이 되는 Slack 모델과 공지 댓글 패널 변형.</p>
+            <div class="tags"><span class="tag green">#feature</span><span class="tag">#thread</span><span class="tag violet">#right-panel</span><span class="tag">#slack-model</span></div>
+          </div>
+          <div><div class="cell-k">Screens</div><div class="cell-v">9</div></div>
+          <div><div class="cell-k">Spec</div><div class="cell-v">§3.5 · §3.6.7</div></div>
+          <a class="open" href="./desktop-tablet/thread-detail.html">열기</a>
+        </article>
+
+        <article class="wf" id="assignment" data-tags="feature assignment blockkit lifecycle right-panel main-area-tab slack-model" data-search="assignment 수행평가 메타 모달 composer strip 본문 첨부 다중 마감 blockkit lifecycle right-panel main-area-tab slack-model spec 3.13 3.5.2">
+          <div>
+            <div class="wf-title"><span class="mark">✱</span><span>assignment</span></div>
+            <p class="wf-desc">메타 모달, composer 상단 strip, 본문/첨부 전송, BlockKit 카드, lifecycle와 우측 패널.</p>
+            <div class="tags"><span class="tag green">#feature</span><span class="tag amber">#assignment</span><span class="tag">#blockkit</span><span class="tag violet">#right-panel</span><span class="tag amber">#main-area-tab</span></div>
+          </div>
+          <div><div class="cell-k">Screens</div><div class="cell-v">10</div></div>
+          <div><div class="cell-k">Spec</div><div class="cell-v">§3.13 · §3.5.2</div></div>
+          <a class="open" href="./desktop-tablet/assignment.html">열기</a>
+        </article>
+
+        <article class="wf" id="video-lesson-booking" data-tags="feature lesson blockkit lifecycle right-panel main-area-tab slack-model" data-search="video-lesson-booking 화상수업 메타 모달 composer strip 시간 미정 조율중 쓰레드 일정 합의 예약 임박 진행 종료 blockkit lifecycle right-panel main-area-tab slack-model spec 3.8 6 7">
+          <div>
+            <div class="wf-title"><span class="mark">🎥</span><span>video-lesson-booking</span></div>
+            <p class="wf-desc">메타 모달, composer 본문 전송, 조율중/예약 카드, 쓰레드 일정 합의, 임박·진행·종료와 풀 페이지 디테일.</p>
+            <div class="tags"><span class="tag green">#feature</span><span class="tag amber">#lesson</span><span class="tag violet">#right-panel</span><span class="tag amber">#main-area-tab</span></div>
+          </div>
+          <div><div class="cell-k">Screens</div><div class="cell-v">9</div></div>
+          <div><div class="cell-k">Spec</div><div class="cell-v">§3.8 · §6 · §7</div></div>
+          <a class="open" href="./desktop-tablet/video-lesson-booking.html">열기</a>
+        </article>
+
+        <article class="wf" id="message-bookmark" data-tags="feature bookmark selection-mode right-panel main-area-tab slack-model" data-search="message-bookmark 메시지 북마크 선택 모드 제목 prompt 일람 우측 디테일 패널 selection-mode right-panel main-area-tab slack-model spec 3.4 3.5.2">
+          <div>
+            <div class="wf-title"><span class="mark">🔖</span><span>message-bookmark</span></div>
+            <p class="wf-desc">hover `🔖`, 다중 메시지 선택, 제목 입력, 상단 탭 일람, 묶인 메시지의 쓰레드 드릴다운.</p>
+            <div class="tags"><span class="tag green">#feature</span><span class="tag amber">#bookmark</span><span class="tag">#selection-mode</span><span class="tag violet">#right-panel</span></div>
+          </div>
+          <div><div class="cell-k">Screens</div><div class="cell-v">8</div></div>
+          <div><div class="cell-k">Spec</div><div class="cell-v">§3.4 · §3.5.2</div></div>
+          <a class="open" href="./desktop-tablet/message-bookmark.html">열기</a>
+        </article>
+      </div>
+      <div class="empty" id="empty">맞는 항목이 없습니다.</div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const finder = document.querySelector("#finder");
+  const cards = Array.from(document.querySelectorAll(".wf"));
+  const buttons = Array.from(document.querySelectorAll(".tag-filter"));
+  const empty = document.querySelector("#empty");
+  let activeTag = "all";
+
+  function normalize(value) {
+    return value.trim().toLowerCase();
+  }
+
+  function applyFilter() {
+    const query = normalize(finder.value);
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const tagMatch = activeTag === "all" || card.dataset.tags.split(" ").includes(activeTag);
+      const textMatch = !query || card.dataset.search.toLowerCase().includes(query) || card.id.includes(query);
+      const show = tagMatch && textMatch;
+      card.style.display = show ? "" : "none";
+      if (show) visible += 1;
+    });
+
+    empty.classList.toggle("show", visible === 0);
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      activeTag = button.dataset.tag;
+      buttons.forEach((item) => item.classList.toggle("active", item === button));
+      applyFilter();
+    });
+  });
+
+  finder.addEventListener("input", applyFilter);
+</script>
+</body>
+</html>

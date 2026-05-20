@@ -5,16 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>채팅 UI 와이어프레임 — assignment (Desktop+Tablet)</title>
 <style>
+  :root {
+    --color-bg-page: #F4F5F7;
+    --color-surface: #FFFFFF;
+    --color-surface-subtle: #FBFBFC;
+    --color-text: #1F2328;
+    --color-text-muted: #6E7681;
+    --color-text-faint: #8B919A;
+    --color-border: #E5E7EB;
+    --color-border-strong: #D1D5DB;
+    --color-primary: #2563EB;
+    --color-accent: #5E27F0;
+    --color-accent-soft: #EEE7FF;
+    --color-accent-wash: #F4EDFF;
+    --color-success: #16A34A;
+    --color-success-soft: #ECFDF5;
+    --color-warning: #B45309;
+    --color-warning-soft: #FEF3C7;
+    --color-danger: #EF4444;
+    --color-danger-soft: #FEE2E2;
+    --space-page-x: 32px;
+    --space-page-top: 48px;
+    --space-screen-gap: 56px;
+    --frame-width: 1280px;
+    --frame-height: 760px;
+    --sidebar-width: 260px;
+    --right-panel-width: 380px;
+    --radius-frame: 14px;
+    --radius-card: 8px;
+    --radius-composer: 10px;
+    --shadow-frame: 0 6px 18px rgba(0,0,0,0.05);
+    --shadow-popover: 0 6px 18px rgba(0,0,0,0.10);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     padding: 48px 32px 96px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    background: #F4F5F7;
-    color: #1F2328;
+    font-family: var(--font-sans);
+    background: var(--color-bg-page);
+    color: var(--color-text);
   }
   h1 { font-size: 24px; margin: 0 0 6px; font-weight: 700; }
-  .subtitle { font-size: 13px; color: #6E7681; margin: 0 0 24px; }
+  .subtitle { font-size: 13px; color: var(--color-text-muted); margin: 0 0 24px; }
   .subtitle .tag {
     display: inline-block;
     background: #EEF2FF; color: #1E40AF;
@@ -36,11 +69,11 @@
     padding: 16px 20px;
     border: 1px dashed #6E7681;
     border-radius: 12px;
-    background: #FFF;
+    background: var(--color-surface);
     font-size: 12px; color: #444; line-height: 1.7;
     max-width: 1280px;
   }
-  .legend b { color: #1F2328; }
+  .legend b { color: var(--color-text); }
   .legend .row { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
   .legend .item { display: flex; align-items: center; gap: 6px; }
   .legend .swatch { width: 18px; height: 12px; border-radius: 3px; border: 1px solid #1F2328; }
@@ -64,7 +97,7 @@
     color: #B45309; font-size: 11px; font-weight: 700;
     background: #FEF3C7; padding: 4px 10px; border-radius: 12px;
   }
-  .screen-label .title { font-size: 15px; font-weight: 600; color: #1F2328; }
+  .screen-label .title { font-size: 15px; font-weight: 600; color: var(--color-text); }
   .screen-label .who {
     font-size: 11px; color: #FFF;
     padding: 4px 8px; border-radius: 10px; font-weight: 600;
@@ -72,7 +105,7 @@
   .who.consultant { background: #2563EB; }
   .who.student { background: #16A34A; }
   .desc {
-    font-size: 12px; color: #6E7681;
+    font-size: 12px; color: var(--color-text-muted);
     margin: 10px 0 0; line-height: 1.6;
     max-width: 1280px;
   }
@@ -81,8 +114,8 @@
     width: 100%;
     max-width: 1280px;
     height: 760px;
-    background: #FFFFFF;
-    border: 1.5px solid #1F2328;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-text);
     border-radius: 14px;
     overflow: hidden;
     display: grid;
@@ -95,15 +128,15 @@
 
   /* ---------- Left sidebar ---------- */
   .sb {
-    border-right: 1px solid #E5E7EB;
-    background: #FBFBFC;
+    border-right: 1px solid var(--color-border);
+    background: var(--color-surface-subtle);
     display: flex; flex-direction: column;
     overflow: hidden;
   }
   .sb-brand {
     height: 56px; padding: 0 16px;
     display: flex; align-items: center; gap: 8px;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid var(--color-border);
     font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
   }
   .sb-brand .logo {
@@ -115,7 +148,7 @@
   .sb-section {
     padding: 14px 16px 6px;
     font-size: 10px; font-weight: 700;
-    color: #8B919A; letter-spacing: 0.8px;
+    color: var(--color-text-faint); letter-spacing: 0.8px;
     text-transform: uppercase;
   }
   .sb-list { padding: 4px 8px 16px; flex: 1; }
@@ -134,8 +167,8 @@
     background: #16A34A; border: 2px solid #FBFBFC;
   }
   .sb-list .item .info { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
-  .sb-list .item .nm { font-size: 12px; font-weight: 600; color: #1F2328; }
-  .sb-list .item .last { font-size: 10px; color: #8B919A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sb-list .item .nm { font-size: 12px; font-weight: 600; color: var(--color-text); }
+  .sb-list .item .last { font-size: 10px; color: var(--color-text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sb-list .item.active { background: #1F2328; }
   .sb-list .item.active .nm { color: #FFF; }
   .sb-list .item.active .last { color: #C0C4CB; }
@@ -149,9 +182,9 @@
   .chat { display: flex; flex-direction: column; min-width: 0; }
   .chat-top {
     height: 56px; padding: 0 18px;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid var(--color-border);
     display: flex; align-items: center; gap: 12px;
-    background: #FFF;
+    background: var(--color-surface);
   }
   .chat-top .av {
     width: 32px; height: 32px; border-radius: 50%;
@@ -164,14 +197,39 @@
   }
   .chat-top .who { display: flex; flex-direction: column; }
   .chat-top .who .name { font-size: 14px; font-weight: 600; }
-  .chat-top .who .status { font-size: 11px; color: #6E7681; }
+  .chat-top .who .status { font-size: 11px; color: var(--color-text-muted); }
   .chat-top .tools { margin-left: auto; display: flex; gap: 8px; }
   .chat-top .tools .t {
     height: 32px; padding: 0 10px;
     border: 1px solid #D1D5DB; border-radius: 8px;
     display: flex; align-items: center; gap: 6px;
-    font-size: 11px; color: #4B5563; background: #FFF;
+    font-size: 11px; color: #4B5563; background: var(--color-surface);
   }
+
+  .maintab-bar {
+    display: flex; align-items: stretch;
+    height: 38px;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface-subtle);
+    padding: 0 18px;
+    flex-shrink: 0;
+    overflow-x: auto;
+  }
+  .maintab-bar .tab {
+    display: flex; align-items: center; gap: 6px;
+    padding: 0 14px;
+    font-size: 12px; color: var(--color-text-muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  .maintab-bar .tab.active {
+    color: var(--color-text); font-weight: 700;
+    border-bottom-color: var(--color-text);
+    background: var(--color-surface);
+  }
+  .maintab-bar .tab .ic { font-size: 13px; }
 
   /* ---------- Messages ---------- */
   .messages {
@@ -179,13 +237,13 @@
     padding: 18px 24px;
     display: flex; flex-direction: column;
     gap: 14px;
-    background: #FFF;
+    background: var(--color-surface);
     position: relative;
   }
   .day-sep {
     align-self: center;
-    font-size: 10px; color: #8B919A;
-    padding: 2px 12px; background: #F4F5F7; border-radius: 10px;
+    font-size: 10px; color: var(--color-text-faint);
+    padding: 2px 12px; background: var(--color-bg-page); border-radius: 10px;
     margin: 4px 0;
   }
   /* ---------- Slack 식 채팅 흐름 (좌측 정렬 통일, 말풍선 없음) ---------- */
@@ -210,9 +268,9 @@
     font-size: 11px;
   }
   .msg-row .who-line .nm {
-    font-size: 13px; font-weight: 700; color: #1F2328;
+    font-size: 13px; font-weight: 700; color: var(--color-text);
   }
-  .msg-row .who-line .tm { font-size: 10px; color: #8B919A; }
+  .msg-row .who-line .tm { font-size: 10px; color: var(--color-text-faint); }
   .msg-row .who-line .who-tag {
     font-size: 9px; font-weight: 700;
     color: #FFF; padding: 1px 6px; border-radius: 8px;
@@ -223,7 +281,7 @@
     background: transparent;
     padding: 0;
     font-size: 13px; line-height: 1.55;
-    color: #1F2328;
+    color: var(--color-text);
     position: relative;
   }
   .reactions {
@@ -231,11 +289,24 @@
     font-size: 11px;
   }
   .reactions .rx {
-    background: #F4F5F7; border: 1px solid #E5E7EB;
+    background: var(--color-bg-page); border: 1px solid var(--color-border);
     padding: 2px 8px; border-radius: 12px;
     color: #4B5563;
     display: inline-flex; align-items: center; gap: 4px;
   }
+  .thread-summary {
+    display: inline-flex; align-items: center; gap: 6px;
+    width: fit-content;
+    margin-top: 2px;
+    padding: 3px 8px;
+    border: 1px solid #D8DEE8;
+    border-radius: 12px;
+    background: #F8FAFC;
+    color: #2563EB;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .thread-summary .meta { color: var(--color-text-faint); font-weight: 600; }
 
   /* ---------- Hover action bar over message (Slack 표준 — 행 전체 미세 강조) ---------- */
   .msg-row.hover {
@@ -246,7 +317,7 @@
   .msg-action-bar {
     position: absolute;
     top: -18px; right: 8px;
-    background: #FFF;
+    background: var(--color-surface);
     border: 1px solid #D1D5DB;
     border-radius: 8px;
     padding: 2px;
@@ -259,16 +330,17 @@
     display: flex; align-items: center; justify-content: center;
     border-radius: 6px;
     font-size: 13px; color: #4B5563;
-    background: #FFF;
+    background: var(--color-surface);
   }
-  .msg-action-bar .ab.active { background: #F4F5F7; color: #1F2328; }
+  .msg-action-bar .ab.active { background: var(--color-bg-page); color: var(--color-text); }
+  .msg-action-bar .ab.bookmark { color: var(--color-accent); }
 
   /* ---------- ⋯ 메뉴 dropdown ---------- */
   .menu-pop {
     position: absolute;
     top: 36px; right: 6px;
     width: 220px;
-    background: #FFF;
+    background: var(--color-surface);
     border: 1px solid #1F2328;
     border-radius: 10px;
     padding: 6px;
@@ -280,10 +352,10 @@
     padding: 8px 10px;
     border-radius: 6px;
     display: flex; align-items: center; gap: 8px;
-    color: #1F2328;
+    color: var(--color-text);
   }
   .menu-pop .it .k { color: #9CA3AF; margin-left: auto; font-size: 10px; }
-  .menu-pop .it.hover { background: #F4EDFF; color: #5E27F0; }
+  .menu-pop .it.hover { background: var(--color-accent-wash); color: #5E27F0; }
   .menu-pop .it.danger { color: #DC2626; }
   .menu-pop .divider { height: 1px; background: #E5E7EB; margin: 4px 0; }
 
@@ -291,7 +363,7 @@
   .input {
     padding: 12px 18px 16px;
     border-top: 1px solid #E5E7EB;
-    background: #FFF;
+    background: var(--color-surface);
     display: flex; flex-direction: column; gap: 8px;
     flex-shrink: 0;
     position: relative;
@@ -301,15 +373,15 @@
     width: 36px; height: 36px;
     border: 1px solid #C7CACF; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    background: #FFF; color: #4B5563; font-size: 18px; flex-shrink: 0;
+    background: var(--color-surface); color: #4B5563; font-size: 18px; flex-shrink: 0;
   }
   .input .plus.active {
-    background: #1F2328; color: #FFF; border-color: #1F2328;
+    background: #1F2328; color: #FFF; border-color: var(--color-text);
   }
   .input .field {
     flex: 1; height: 40px;
     border: 1px solid #C7CACF; border-radius: 20px;
-    background: #FFF; display: flex; align-items: center;
+    background: var(--color-surface); display: flex; align-items: center;
     padding: 0 16px; font-size: 13px; color: #9CA3AF;
   }
   .input .send {
@@ -319,21 +391,89 @@
     font-size: 13px; font-weight: 600;
     display: flex; align-items: center; flex-shrink: 0;
   }
+  .input .send.ready { background: #1F2328; color: #FFF; }
+  .composer-meta {
+    border: 1px solid #D8DEE8;
+    border-left: 4px solid #5E27F0;
+    border-radius: 8px;
+    background: #F8FAFC;
+    padding: 8px 10px;
+    display: flex; align-items: center; gap: 10px;
+    min-width: 0;
+  }
+  .composer-meta .ic {
+    width: 26px; height: 26px; border-radius: 7px;
+    background: #5E27F0; color: #FFF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; flex-shrink: 0;
+  }
+  .composer-meta .meta-main {
+    flex: 1; min-width: 0;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .composer-meta .title {
+    font-size: 12px; font-weight: 700; color: var(--color-text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .composer-meta .sub {
+    font-size: 10px; color: var(--color-text-muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .composer-meta .meta-action {
+    font-size: 11px; font-weight: 700;
+    color: #5E27F0;
+    padding: 4px 6px;
+    border-radius: 6px;
+    background: #F4EDFF;
+    flex-shrink: 0;
+  }
+  .composer-meta .clear {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 1px solid #C7CACF;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+  }
+  .composer-attach-preview {
+    display: flex; gap: 8px; flex-wrap: wrap;
+    padding: 8px 10px;
+    border: 1px dashed #C7CACF;
+    border-radius: 8px;
+    background: var(--color-surface-subtle);
+  }
+  .composer-attach-preview .file {
+    display: flex; align-items: center; gap: 8px;
+    min-width: 190px;
+    padding: 7px 9px;
+    border: 1px solid #D8DEE8;
+    border-radius: 7px;
+    background: var(--color-surface);
+    font-size: 11px;
+  }
+  .composer-attach-preview .file .badge {
+    width: 30px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 5px;
+    background: #2563EB; color: #FFF;
+    font-size: 10px; font-weight: 800;
+  }
+  .composer-attach-preview .file .name { font-weight: 700; color: var(--color-text); }
+  .composer-attach-preview .file .size { color: var(--color-text-faint); font-size: 10px; }
 
   /* ---------- Action panel popup ---------- */
   .action-pop {
     position: absolute;
     left: 14px; bottom: 70px;
     width: 320px;
-    background: #FFF;
-    border: 1.5px solid #1F2328;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-text);
     border-radius: 12px;
     padding: 12px;
     box-shadow: 0 12px 28px rgba(0,0,0,0.16);
     z-index: 25;
   }
   .action-pop .title-row {
-    font-size: 10px; font-weight: 700; color: #6E7681;
+    font-size: 10px; font-weight: 700; color: var(--color-text-muted);
     text-transform: uppercase; letter-spacing: 0.6px;
     margin-bottom: 8px;
   }
@@ -344,8 +484,8 @@
   .action-grid .a {
     display: flex; align-items: center; gap: 10px;
     padding: 10px 12px;
-    border: 1px solid #E5E7EB; border-radius: 10px;
-    font-size: 12px; color: #4B5563; background: #FFF;
+    border: 1px solid var(--color-border); border-radius: 10px;
+    font-size: 12px; color: #4B5563; background: var(--color-surface);
   }
   .action-grid .a .ic {
     width: 32px; height: 32px;
@@ -354,12 +494,12 @@
     font-size: 16px;
   }
   .action-grid .a.hover {
-    border-color: #5E27F0; background: #F4EDFF;
-    color: #1F2328; font-weight: 700;
+    border-color: #5E27F0; background: var(--color-accent-wash);
+    color: var(--color-text); font-weight: 700;
   }
   .action-grid .a.hover .ic { background: #5E27F0; color: #FFF; }
 
-  /* ---------- Modal (생성 모달 baseline) ---------- */
+  /* ---------- Modal (메타 모달 baseline) ---------- */
   .dim {
     position: absolute; inset: 0;
     background: rgba(15, 23, 42, 0.32);
@@ -371,8 +511,8 @@
   }
   .modal {
     width: 520px;
-    background: #FFF;
-    border: 1.5px solid #1F2328;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-text);
     border-radius: 14px;
     padding: 22px 26px 20px;
     display: flex; flex-direction: column; gap: 14px;
@@ -407,13 +547,6 @@
     text-transform: uppercase; letter-spacing: 0.5px;
     display: flex; align-items: center; gap: 6px;
   }
-  .modal .form-row label .priv {
-    font-size: 9px; font-weight: 600;
-    color: #6E7681; background: #F4F5F7;
-    border: 1px solid #E5E7EB;
-    padding: 1px 6px; border-radius: 8px;
-    text-transform: none; letter-spacing: 0;
-  }
   .modal .form-row label .s-only {
     font-size: 9px; font-weight: 700;
     color: #16A34A; background: #DCFCE7;
@@ -423,26 +556,21 @@
   .modal .ipt {
     border: 1px solid #C7CACF; border-radius: 8px;
     height: 38px; padding: 0 12px; font-size: 13px;
-    color: #1F2328; display: flex; align-items: center;
-    background: #FFF;
+    color: var(--color-text); display: flex; align-items: center;
+    background: var(--color-surface);
   }
   .modal .ipt.dropdown::after {
-    content: "▾"; margin-left: auto; color: #6E7681;
+    content: "▾"; margin-left: auto; color: var(--color-text-muted);
   }
-  .modal .ipt.typed { color: #1F2328; }
+  .modal .ipt.typed { color: var(--color-text); }
   .modal textarea.ipt-multi {
     border: 1px solid #C7CACF; border-radius: 8px;
     padding: 8px 12px; font-size: 13px;
     font-family: inherit;
-    color: #1F2328; background: #FFF;
+    color: var(--color-text); background: var(--color-surface);
     min-height: 56px; resize: vertical;
     line-height: 1.5;
   }
-  .modal textarea.ipt-multi.private-bg {
-    background: #FFFBEB;
-    border-color: #F0E2A8;
-  }
-
   /* ---------- Deadline row (모달 안 차수 1..n) ---------- */
   .deadline-list {
     display: flex; flex-direction: column; gap: 6px;
@@ -450,8 +578,8 @@
   .deadline-row {
     display: flex; gap: 6px; align-items: center;
     padding: 6px 8px;
-    border: 1px solid #E5E7EB; border-radius: 8px;
-    background: #FBFBFC;
+    border: 1px solid var(--color-border); border-radius: 8px;
+    background: var(--color-surface-subtle);
     font-size: 12px;
   }
   .deadline-row .step-num {
@@ -463,30 +591,30 @@
   .deadline-row .dt {
     flex: 1;
     border: 1px solid #C7CACF; border-radius: 6px;
-    background: #FFF;
+    background: var(--color-surface);
     padding: 4px 8px;
-    font-size: 12px; color: #1F2328;
+    font-size: 12px; color: var(--color-text);
     display: flex; align-items: center; gap: 6px;
   }
   .deadline-row .lbl {
     width: 110px;
     border: 1px solid #C7CACF; border-radius: 6px;
-    background: #FFF;
+    background: var(--color-surface);
     padding: 4px 8px;
-    font-size: 12px; color: #1F2328;
+    font-size: 12px; color: var(--color-text);
   }
   .deadline-row .x {
     width: 22px; height: 22px;
     border-radius: 50%;
-    background: #FFF; border: 1px solid #C7CACF;
-    color: #6E7681; font-size: 12px;
+    background: var(--color-surface); border: 1px solid #C7CACF;
+    color: var(--color-text-muted); font-size: 12px;
     display: flex; align-items: center; justify-content: center;
   }
   .add-row {
     align-self: flex-start;
     border: 1px dashed #5E27F0;
     color: #5E27F0;
-    background: #F4EDFF;
+    background: var(--color-accent-wash);
     padding: 5px 12px; border-radius: 8px;
     font-size: 11px; font-weight: 700;
     margin-top: 2px;
@@ -496,104 +624,29 @@
   .attach-box {
     border: 1px dashed #C7CACF; border-radius: 8px;
     padding: 10px 12px;
-    background: #FBFBFC;
+    background: var(--color-surface-subtle);
     display: flex; flex-direction: column; gap: 8px;
   }
   .attach-buttons { display: flex; gap: 6px; }
   .attach-buttons .ab {
     flex: 1;
     border: 1px solid #C7CACF; border-radius: 8px;
-    background: #FFF;
+    background: var(--color-surface);
     padding: 8px 10px;
     font-size: 11px; font-weight: 600;
     color: #4B5563;
     display: flex; align-items: center; justify-content: center; gap: 6px;
   }
   .attach-buttons .ab.active {
-    background: #1F2328; color: #FFF; border-color: #1F2328;
+    background: #1F2328; color: #FFF; border-color: var(--color-text);
   }
   .attach-hint {
-    font-size: 10px; color: #8B919A;
+    font-size: 10px; color: var(--color-text-faint);
     line-height: 1.4;
   }
 
-  /* ---------- Picker inline 펼침 ---------- */
-  .picker-inline {
-    margin-top: 4px;
-    padding: 10px;
-    background: #FFF;
-    border: 1px solid #E5E7EB; border-radius: 8px;
-    display: flex; flex-direction: column; gap: 8px;
-  }
-  .picker-row { display: flex; gap: 6px; align-items: center; }
-  .picker-search {
-    flex: 1; height: 30px;
-    border: 1px solid #C7CACF; border-radius: 6px;
-    padding: 0 10px;
-    font-size: 12px; color: #9CA3AF;
-    background: #FFF;
-    display: flex; align-items: center; gap: 6px;
-  }
-  .picker-filter {
-    height: 30px; padding: 0 10px;
-    border: 1px solid #C7CACF; border-radius: 6px;
-    background: #FFF;
-    font-size: 11px; color: #4B5563;
-    display: flex; align-items: center; gap: 4px;
-  }
-  .picker-list {
-    border: 1px solid #E5E7EB; border-radius: 6px;
-    max-height: 180px; overflow: hidden;
-    display: flex; flex-direction: column;
-  }
-  .picker-result-row {
-    display: flex; align-items: center; gap: 8px;
-    padding: 7px 10px;
-    font-size: 12px; color: #1F2328;
-    border-bottom: 1px solid #F1F3F5;
-  }
-  .picker-result-row:last-child { border-bottom: none; }
-  .picker-result-row.checked { background: #F4EDFF; }
-  .picker-result-row .chk {
-    width: 14px; height: 14px;
-    border: 1.5px solid #9CA3AF; border-radius: 3px;
-    flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    color: #FFF; font-size: 10px;
-  }
-  .picker-result-row.checked .chk {
-    background: #5E27F0; border-color: #5E27F0;
-  }
-  .picker-result-row .file-ic {
-    width: 22px; height: 22px; border-radius: 4px;
-    background: #5E27F0; color: #FFF;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 10px; font-weight: 700;
-    flex-shrink: 0;
-  }
-  .picker-result-row .file-ic.img { background: #16A34A; }
-  .picker-result-row .file-ic.doc { background: #2563EB; }
-  .picker-result-row .info-stack { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-  .picker-result-row .nm { font-size: 12px; color: #1F2328; font-weight: 600; }
-  .picker-result-row .meta { font-size: 10px; color: #8B919A; }
-  .picker-result-row .sz { font-size: 10px; color: #6E7681; flex-shrink: 0; }
-
-  .picker-footer {
-    display: flex; align-items: center; gap: 8px;
-    padding-top: 4px;
-  }
-  .picker-selected-count {
-    font-size: 11px; color: #5E27F0; font-weight: 700;
-  }
-  .picker-confirm {
-    margin-left: auto;
-    background: #5E27F0; color: #FFF;
-    padding: 5px 14px; border-radius: 10px;
-    font-size: 11px; font-weight: 700;
-  }
-
   .modal .micro-foot {
-    font-size: 10px; color: #8B919A; line-height: 1.5;
+    font-size: 10px; color: var(--color-text-faint); line-height: 1.5;
     border-top: 1px dashed #E5E7EB;
     padding-top: 8px;
   }
@@ -601,7 +654,7 @@
     display: flex; gap: 10px; justify-content: flex-end;
   }
   .modal .btn-cancel {
-    background: #FFF; color: #4B5563; border: 1px solid #C7CACF;
+    background: var(--color-surface); color: #4B5563; border: 1px solid #C7CACF;
     padding: 8px 18px; border-radius: 18px; font-size: 12px; font-weight: 600;
   }
   .modal .btn-ok {
@@ -623,7 +676,7 @@
   }
   .bk-header {
     font-size: 15px; font-weight: 700;
-    color: #1F2328;
+    color: var(--color-text);
     display: flex; align-items: center; gap: 6px;
   }
   .bk-header .star {
@@ -634,33 +687,18 @@
     margin: 2px 0;
   }
   .bk-section {
-    font-size: 13px; color: #1F2328; line-height: 1.55;
+    font-size: 13px; color: var(--color-text); line-height: 1.55;
   }
   .bk-deadline .bk-label {
-    color: #6E7681; font-size: 11px;
+    color: var(--color-text-muted); font-size: 11px;
     margin-right: 6px;
   }
   .bk-deadline .main {
     font-weight: 700;
   }
   .bk-deadline .bk-sub {
-    font-size: 11px; color: #8B919A;
+    font-size: 11px; color: var(--color-text-faint);
     margin-top: 2px;
-  }
-  .bk-memo {
-    background: #F4F5F7;
-    padding: 6px 10px; border-radius: 6px;
-    border-left: 3px solid #9CA3AF;
-    font-size: 12px; color: #4B5563;
-    line-height: 1.5;
-  }
-  .bk-memo .priv-tag {
-    display: inline-block;
-    font-size: 9px; font-weight: 700;
-    color: #6E7681; background: #FFF;
-    border: 1px solid #E5E7EB;
-    padding: 1px 6px; border-radius: 6px;
-    margin-right: 4px;
   }
   .bk-request {
     background: #F0FDF4;
@@ -674,7 +712,7 @@
     display: inline-flex; align-items: center; gap: 6px;
     background: #F8F9FA;
     padding: 4px 10px; border-radius: 8px;
-    border: 1px solid #E5E7EB;
+    border: 1px solid var(--color-border);
     align-self: flex-start;
   }
   .bk-context {
@@ -689,8 +727,8 @@
     border: 1px solid #F0E2A8;
   }
   .bk-context-deadline {
-    background: #F4F5F7; color: #6E7681;
-    border: 1px solid #E5E7EB;
+    background: var(--color-bg-page); color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
   }
   .bk-context-archived {
     background: #1F2328; color: #FFF;
@@ -705,15 +743,15 @@
   }
   .lifecycle-cell {
     display: flex; flex-direction: column; gap: 10px;
-    background: #FFF;
+    background: var(--color-surface);
     padding: 20px 22px;
     border-radius: 10px;
-    border: 1px solid #E5E7EB;
+    border: 1px solid var(--color-border);
   }
   .lifecycle-cell .state-label {
     font-size: 10px; font-weight: 800;
     color: #4B5563; text-transform: uppercase; letter-spacing: 0.6px;
-    background: #F4F5F7;
+    background: var(--color-bg-page);
     padding: 3px 9px; border-radius: 10px;
     align-self: flex-start;
   }
@@ -721,52 +759,19 @@
     color: #B45309; background: #FEF3C7;
   }
   .lifecycle-cell.deadline .state-label {
-    color: #6E7681; background: #F4F5F7;
+    color: var(--color-text-muted); background: var(--color-bg-page);
   }
   .lifecycle-cell.archived .state-label {
     color: #FFF; background: #1F2328;
   }
   .lifecycle-cell .who-name {
-    font-size: 11px; color: #6E7681; padding-left: 0;
-  }
-
-  /* ---------- mini share embed (spec §3.13.6) ---------- */
-  .mini-embed {
-    border-left: 3px solid #C7CACF;
-    padding: 2px 12px;
-    margin: 6px 0 4px;
-    background: transparent;
-    max-width: 360px;
-  }
-  .mini-embed .mini-meta {
-    font-size: 11px; color: #6E7681;
-    display: flex; align-items: center; gap: 6px;
-    margin-bottom: 4px;
-  }
-  .mini-embed .mini-meta .av-mini {
-    width: 18px; height: 18px; border-radius: 50%;
-    background: #D1D5DB; flex-shrink: 0;
-  }
-  .mini-embed .mini-meta .nm {
-    color: #1F2328; font-weight: 600;
-  }
-  .mini-embed .mini-body { font-size: 12px; color: #1F2328; line-height: 1.6; }
-  .mini-embed .mini-header {
-    font-weight: 700; font-size: 13px;
-    display: flex; align-items: center; gap: 4px;
-  }
-  .mini-embed .mini-header .star { color: #5E27F0; font-size: 15px; }
-  .mini-embed .mini-line { color: #4B5563; font-size: 11px; }
-  .mini-hint {
-    font-size: 10px; color: #8B919A;
-    margin-top: 2px;
-    padding-left: 15px;
+    font-size: 11px; color: var(--color-text-muted); padding-left: 0;
   }
 
   /* ---------- Right panel ---------- */
   .rp {
-    border-left: 1px solid #E5E7EB;
-    background: #FBFBFC;
+    border-left: 1px solid var(--color-border);
+    background: var(--color-surface-subtle);
     display: flex; flex-direction: column;
     overflow: hidden;
     position: relative;
@@ -786,12 +791,12 @@
   .detail-panel > .replies-area { flex-shrink: 0; }
   .detail-head {
     padding: 14px 16px;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid var(--color-border);
     background: #F8F9FA;
     position: relative;
   }
   .detail-panel.assignment .detail-head {
-    background: #F4EDFF;
+    background: var(--color-accent-wash);
   }
   .detail-head .row1 {
     display: flex; align-items: center; gap: 8px;
@@ -807,25 +812,25 @@
   }
   .detail-head .head-actions .ba {
     width: 26px; height: 26px; border-radius: 50%;
-    border: 1px solid #E5E7EB; background: #FFF;
-    color: #6E7681; font-size: 13px;
+    border: 1px solid var(--color-border); background: var(--color-surface);
+    color: var(--color-text-muted); font-size: 13px;
     display: flex; align-items: center; justify-content: center;
   }
   .detail-head .context {
     margin-top: 6px;
-    font-size: 11px; color: #6E7681;
+    font-size: 11px; color: var(--color-text-muted);
     display: flex; align-items: center; gap: 6px;
     flex-wrap: wrap;
   }
   .detail-head .context .stu {
-    color: #1F2328; font-weight: 700;
+    color: var(--color-text); font-weight: 700;
   }
 
   /* thread start message area (BlockKit 카드 그대로) */
   .parent-msg {
     padding: 14px 16px;
-    border-bottom: 1px solid #E5E7EB;
-    background: #FFF;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
   }
   .parent-msg .row {
     display: flex; gap: 8px; align-items: flex-start;
@@ -839,12 +844,12 @@
     flex: 1; min-width: 0;
   }
   .parent-msg .who-line {
-    font-size: 11px; color: #6E7681;
+    font-size: 11px; color: var(--color-text-muted);
     display: flex; align-items: center; gap: 6px;
   }
-  .parent-msg .who-line .nm { color: #1F2328; font-weight: 600; }
+  .parent-msg .who-line .nm { color: var(--color-text); font-weight: 600; }
 
-  /* 확장 영역 (디테일 패널 only — 첨부/차수/메모 펼침) */
+  /* 확장 영역 (디테일 패널 only — 첨부/차수 펼침) */
   .info-expanded {
     padding: 14px 16px;
     background: #FFFAF0;
@@ -853,7 +858,7 @@
   }
   .info-expanded .blk-title {
     font-size: 10px; font-weight: 800;
-    color: #6E7681; text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.6px;
     display: flex; align-items: center; gap: 6px;
   }
   .info-expanded .deadlines-list {
@@ -863,7 +868,7 @@
   .info-expanded .deadlines-list .row {
     display: flex; align-items: center; gap: 8px;
     padding: 6px 8px;
-    background: #FFF;
+    background: var(--color-surface);
     border: 1px solid #F0E2A8;
     border-radius: 6px;
   }
@@ -876,7 +881,7 @@
   .info-expanded .deadlines-list .row .lab {
     color: #4B5563; font-size: 11px; margin-left: auto;
   }
-  .info-expanded .deadlines-list .row.done { background: #F4F5F7; opacity: 0.7; }
+  .info-expanded .deadlines-list .row.done { background: var(--color-bg-page); opacity: 0.7; }
   .info-expanded .deadlines-list .row.done .num { background: #9CA3AF; }
   .info-expanded .attach-list {
     display: flex; flex-direction: column; gap: 4px;
@@ -884,7 +889,7 @@
   .info-expanded .attach-list .row {
     display: flex; align-items: center; gap: 8px;
     padding: 6px 8px;
-    background: #FFF;
+    background: var(--color-surface);
     border: 1px solid #F0E2A8;
     border-radius: 6px;
     font-size: 12px;
@@ -901,42 +906,25 @@
   .info-expanded .attach-list .row .info-stack {
     flex: 1; min-width: 0; display: flex; flex-direction: column;
   }
-  .info-expanded .attach-list .row .nm { font-size: 12px; font-weight: 600; color: #1F2328; }
-  .info-expanded .attach-list .row .meta { font-size: 10px; color: #8B919A; }
+  .info-expanded .attach-list .row .nm { font-size: 12px; font-weight: 600; color: var(--color-text); }
+  .info-expanded .attach-list .row .meta { font-size: 10px; color: var(--color-text-faint); }
   .info-expanded .attach-list .row .dl {
     width: 26px; height: 26px; border-radius: 6px;
-    border: 1px solid #C7CACF; background: #FFF;
+    border: 1px solid #C7CACF; background: var(--color-surface);
     color: #4B5563; font-size: 13px;
     display: flex; align-items: center; justify-content: center;
   }
-  .info-expanded .memo-row {
-    background: #FFF;
-    border: 1px solid #F0E2A8;
-    border-left: 3px solid #B45309;
-    padding: 8px 10px;
-    font-size: 12px; color: #4B5563;
-    border-radius: 6px;
-    line-height: 1.55;
-  }
-  .info-expanded .memo-row .priv {
-    display: inline-block;
-    font-size: 9px; font-weight: 700;
-    color: #B45309; background: #FEF3C7;
-    padding: 1px 6px; border-radius: 6px;
-    margin-right: 4px;
-  }
-
   /* replies area */
   .replies-area {
     flex: 1; overflow: hidden;
     padding: 12px 16px 0;
-    background: #FBFBFC;
+    background: var(--color-surface-subtle);
     display: flex; flex-direction: column; gap: 10px;
     min-height: 0;
   }
   .replies-area .label {
     font-size: 10px; font-weight: 700;
-    color: #8B919A; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--color-text-faint); text-transform: uppercase; letter-spacing: 0.5px;
     display: flex; align-items: center; gap: 6px;
   }
   .replies-area .label .cnt {
@@ -949,7 +937,7 @@
     padding: 28px 12px;
     border: 1px dashed #E5E7EB;
     border-radius: 8px;
-    background: #FFF;
+    background: var(--color-surface);
   }
 
   /* ---------- 답글 (Slack 식 — 모든 답글 좌측 정렬, 말풍선 없음) ---------- */
@@ -964,25 +952,25 @@
     display: flex; align-items: baseline; gap: 6px;
     font-size: 10px;
   }
-  .cmt .who-line .nm { font-size: 12px; font-weight: 700; color: #1F2328; }
+  .cmt .who-line .nm { font-size: 12px; font-weight: 700; color: var(--color-text); }
   .cmt .who-line .tm { font-size: 9px; color: #9CA3AF; }
   .cmt .bbl {
     background: transparent;
     padding: 0;
-    font-size: 12px; color: #1F2328; line-height: 1.5;
+    font-size: 12px; color: var(--color-text); line-height: 1.5;
   }
 
-  /* ---------- 패널 상태 보조 strip (로딩 / 권한 / 시작 메시지 삭제됨 — spec §3.5.4 빈/길이/로딩/에러) ---------- */
+  /* ---------- 패널 상태 보조 strip (로딩 / 권한 / 시작 메시지 삭제됨 — spec §3.5.2 빈/길이/로딩/에러) ---------- */
   .state-strip {
     display: grid; grid-template-columns: 1fr 1fr 1fr;
     gap: 12px;
     padding: 12px;
-    background: #F4F5F7;
+    background: var(--color-bg-page);
     border-top: 1px solid #E5E7EB;
   }
   .state-strip .cell {
-    background: #FFF;
-    border: 1px solid #E5E7EB;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 8px;
     padding: 10px 12px;
     display: flex; flex-direction: column; gap: 6px;
@@ -990,7 +978,7 @@
   }
   .state-strip .cell .cap {
     font-size: 9px; font-weight: 800;
-    color: #6E7681; text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.6px;
   }
   .state-strip .skeleton-line {
     height: 8px; border-radius: 4px;
@@ -1009,13 +997,13 @@
   .state-strip .perm-text {
     font-size: 11px; color: #4B5563; line-height: 1.5;
   }
-  .state-strip .perm-text b { color: #1F2328; }
+  .state-strip .perm-text b { color: var(--color-text); }
   .state-strip .deleted-parent {
-    background: #F4F5F7;
+    background: var(--color-bg-page);
     border: 1px dashed #C7CACF;
     border-radius: 6px;
     padding: 10px 12px;
-    font-size: 11px; color: #6E7681;
+    font-size: 11px; color: var(--color-text-muted);
     text-align: center;
     line-height: 1.5;
   }
@@ -1023,7 +1011,7 @@
   /* Reply composer (Slack 식 — toolbar 포함) */
   .reply-composer {
     margin-top: auto;
-    background: #FFF;
+    background: var(--color-surface);
     border-top: 1px solid #E5E7EB;
     padding: 8px 14px 10px;
     display: flex; flex-direction: column; gap: 6px;
@@ -1038,10 +1026,10 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 11px; color: #4B5563;
   }
-  .reply-composer .mini-toolbar .tb.b { font-weight: 800; color: #1F2328; }
-  .reply-composer .mini-toolbar .tb.i { font-style: italic; color: #1F2328; }
+  .reply-composer .mini-toolbar .tb.b { font-weight: 800; color: var(--color-text); }
+  .reply-composer .mini-toolbar .tb.i { font-style: italic; color: var(--color-text); }
   .reply-composer .mini-toolbar .tb.fx {
-    color: #5E27F0; font-weight: 700; background: #F4EDFF;
+    color: #5E27F0; font-weight: 700; background: var(--color-accent-wash);
   }
   .reply-composer .mini-toolbar .sep {
     width: 1px; height: 14px; background: #E5E7EB;
@@ -1061,7 +1049,7 @@
     border: 1px solid #C7CACF; border-radius: 16px;
     padding: 0 12px;
     display: flex; align-items: center;
-    font-size: 12px; color: #9CA3AF; background: #FFF;
+    font-size: 12px; color: #9CA3AF; background: var(--color-surface);
   }
   .reply-composer .send-sm {
     height: 32px; padding: 0 14px;
@@ -1077,10 +1065,10 @@
   /* tablet hint */
   .tablet-hint {
     display: inline-flex; gap: 6px; align-items: center;
-    font-size: 11px; color: #6E7681;
+    font-size: 11px; color: var(--color-text-muted);
     padding: 2px 8px;
     border: 1px dashed #C7CACF; border-radius: 10px;
-    background: #FFF;
+    background: var(--color-surface);
   }
 </style>
 </head>
@@ -1091,7 +1079,7 @@
 <p class="subtitle">
   <span class="tag">#feature</span><span class="tag">#assignment</span><span class="tag">#blockkit</span><span class="tag">#lifecycle</span><span class="tag">#right-panel</span><span class="tag">#slack-model</span>
   <br/>
-  Slack 채팅 흐름 (좌측 정렬, 카톡식 좌·우 폐기) · BlockKit 메시지 카드 · 우측 thread 패널 (380px) · 생성 모달 (C/S 한 모달 + 모드 토글) · lifecycle 4 상태 (등록 / ⚠ 임박 / ✖ 마감 / [종료]) · mini share embed · 패널 상태 보조 (로딩 / 권한 / 시작 메시지 삭제)
+  Slack 채팅 흐름 (좌측 정렬, 카톡식 좌·우 폐기) · BlockKit 메시지 카드 · 우측 thread 패널 (380px) · 메타 모달 → composer 본문/첨부 · lifecycle 4 상태 (등록 / ⚠ 임박 / ✖ 마감 / [종료]) · 패널 상태 보조 (로딩 / 권한 / 시작 메시지 삭제)
 </p>
 
 <div class="legend">
@@ -1109,7 +1097,7 @@
     <br/>• 카드 = <b>Slack BlockKit 메시지</b> — 외곽선 박스 없음, 일반 메시지 흐름에 자연 합류. (spec §3.13.4)
     <br/>• 액션 = <b>Slack hover toolbar 만</b> (`😀+ react · ✓ · 💬 thread · ⋯ 더보기`). 카드 액션바 없음 — "열기" 액션 폐기.
     <br/>• 디테일 = <b>우측 사이드 패널 thread</b> (380px, sticky head/composer). `thread-detail.html` 의 `detail-panel` 컴포넌트 공유 — 외피만 `✱ 수행평가`. 헤더 우측 = `⋯ ×`, ⋯ 메뉴 = 링크 / 수정 / 삭제.
-    <br/>• 메모 = <b>등록자만 보는 private</b>. 카드/디테일 상대 시점에는 미렌더 — 시연 카드는 모두 "내 카드" 가정.
+    <br/>• Assignment 객체 = <b>과목 · 다중 마감일 · 파생 상태</b>. 모달은 이 메타만 입력하고, 안내문/요청사항과 첨부는 composer 에서 작성·첨부한 Chat 메시지 본문/첨부로 렌더.
     <br/>• Lifecycle = <b>등록 / ⚠ 임박 / ✖ 마감 / [종료] dim</b> 4 상태. 색상 단독 의존 금지 (텍스트 + 아이콘, WCAG AA).
     <br/>• 마감일 = <b>1차만 `마감 [날짜]`</b>, 다중 `다음·N차 [날짜]` + `이후 M건 · 최종 [날짜]` 두 줄. (spec §3.13.4)
   </div>
@@ -1142,7 +1130,16 @@
       <div class="chat-top">
         <div class="av online"></div>
         <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-        <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        <div class="tools"><div class="t">≡ 메뉴</div></div>
+      </div>
+      <div class="maintab-bar">
+        <div class="tab active"><span class="ic">#</span>메시지</div>
+        <div class="tab"><span class="ic">🎥</span>화상수업</div>
+        <div class="tab"><span class="ic">📎</span>자료실</div>
+        <div class="tab"><span class="ic">✱</span>수행평가</div>
+        <div class="tab"><span class="ic">🔖</span>메시지 북마크</div>
+        <div class="tab"><span class="ic">💳</span>크레딧 사용내역</div>
+        <div class="tab"><span class="ic">📝</span>서면수업</div>
       </div>
       <div class="messages">
         <div class="day-sep">5/19 (월)</div>
@@ -1172,24 +1169,24 @@
           <div class="action-grid">
             <div class="a hover"><div class="ic">✱</div>수행평가</div>
             <div class="a"><div class="ic">🎥</div>화상수업</div>
-            <div class="a"><div class="ic">📢</div>공지 등록</div>
-            <div class="a"><div class="ic">📂</div>자료 요청</div>
+            <div class="a"><div class="ic">💳</div>크레딧 청구</div>
+            <div class="a"><div class="ic">📝</div>서면수업</div>
           </div>
         </div>
       </div>
     </div>
   </div>
-  <p class="desc">[+] 가 active → 액션 패널 펼침. <b>수행평가</b> 항목 hover (보라 강조). 클릭 시 Screen 02 의 생성 모달이 열린다. 채팅 흐름 = <b>Slack 식 좌측 정렬</b> (avatar + 이름·역할 태그·시각 + 본문 평문). 카톡식 좌·우 정렬·노란 말풍선 폐기.</p>
+  <p class="desc">[+] 가 active → 액션 패널 펼침. <b>수행평가</b> 항목 hover (보라 강조). 클릭 시 Screen 02 의 메타 모달이 열린다. 채팅 흐름 = <b>Slack 식 좌측 정렬</b> (avatar + 이름·역할 태그·시각 + 본문 평문). 카톡식 좌·우 정렬·노란 말풍선 폐기.</p>
 </div>
 
 <!-- ============================================================
-     Screen 02 — 생성 모달 (C 모드, 다중 마감 + 메모)
+     Screen 02 — 메타 모달 (C 모드, 과목 + 다중 마감)
 ============================================================ -->
 <div class="screen">
   <div class="screen-label">
     <span class="num">02</span>
     <span class="step">STEP 2</span>
-    <span class="title">생성 모달 — 컨설턴트 모드 (다중 마감 + 메모, spec §3.13.3)</span>
+    <span class="title">메타 모달 — 컨설턴트 모드 (과목 + 다중 마감, spec §3.13.3)</span>
     <span class="who consultant">컨설턴트</span>
   </div>
   <div class="frame no-right">
@@ -1203,6 +1200,7 @@
     </div>
     <div class="chat" style="opacity:0.4;">
       <div class="chat-top"><div class="av online"></div><div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div></div>
+      <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
       <div class="messages"></div>
     </div>
     <div class="dim">
@@ -1236,42 +1234,26 @@
           </div>
         </div>
 
-        <div class="form-row">
-          <label>메모 <span class="priv">🔒 나만 봄</span></label>
-          <textarea class="ipt-multi private-bg">작년 자기소개서 참고용으로 — 1차 초안에서 단어 선택 디테일 보기.</textarea>
-        </div>
-
-        <div class="form-row">
-          <label>첨부</label>
-          <div class="attach-box">
-            <div class="attach-buttons">
-              <div class="ab">📎 자료실에서</div>
-              <div class="ab">⤴ 직접 업로드</div>
-            </div>
-            <div class="attach-hint">자료실 = 채팅방에 올려진 모든 첨부의 view (§3.7). 직접 업로드 파일은 자료실에 자동 노출.</div>
-          </div>
-        </div>
-
-        <div class="micro-foot">등록 즉시 채팅에 BlockKit 카드로 발행됩니다. 등록 후 수정/삭제 가능.</div>
+        <div class="micro-foot">모달은 과목·마감일 메타만 입력합니다. 확인 후 채팅 input 상단에 수행평가 메타가 붙고, input 에 작성하는 내용이 본문입니다.</div>
 
         <div class="actions">
           <div class="btn-cancel">취소</div>
-          <div class="btn-ok">등록</div>
+          <div class="btn-ok">작성 계속</div>
         </div>
       </div>
     </div>
   </div>
-  <p class="desc">컨설턴트 모드 → "요청사항" 필드 <b>미렌더</b>. 메모 라벨에 <code>🔒 나만 봄</code> private 시그널. 마감일은 2차까지 (행 단위, F2 D2.1 행 패턴 답습).</p>
+  <p class="desc">컨설턴트 모드도 모달에서는 <b>메타만</b> 입력한다. 안내문과 첨부는 다음 화면의 composer 에서 작성·첨부하며, 전송 시 Assignment reference 와 Chat 메시지가 함께 생성된다.</p>
 </div>
 
 <!-- ============================================================
-     Screen 03 — 생성 모달 (S 모드, 요청사항 노출)
+     Screen 03 — 메타 모달 (S 모드, 과목 + 마감)
 ============================================================ -->
 <div class="screen">
   <div class="screen-label">
     <span class="num">03</span>
     <span class="step">STEP 2'</span>
-    <span class="title">생성 모달 — 학생 모드 (요청사항 노출, spec §3.13.3)</span>
+    <span class="title">메타 모달 — 학생 모드 (과목 + 마감, spec §3.13.3)</span>
     <span class="who student">학생</span>
   </div>
   <div class="frame no-right">
@@ -1284,6 +1266,7 @@
     </div>
     <div class="chat" style="opacity:0.4;">
       <div class="chat-top"><div class="av online"></div><div class="who"><div class="name">Chloe (컨설턴트)</div><div class="status">접속 중</div></div></div>
+      <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
       <div class="messages"></div>
     </div>
     <div class="dim">
@@ -1311,165 +1294,94 @@
           </div>
         </div>
 
-        <div class="form-row">
-          <label>메모 <span class="priv">🔒 나만 봄</span></label>
-          <textarea class="ipt-multi private-bg">시간 부족할 수 있으니 핵심 3문제만 골라서 받기.</textarea>
-        </div>
-
-        <div class="form-row">
-          <label>요청사항 <span class="s-only">학생만</span></label>
-          <textarea class="ipt-multi">미적분 풀이 단계별로 봐주세요. 특히 적분 변수 치환 부분이 어색했어요.</textarea>
-        </div>
-
-        <div class="form-row">
-          <label>첨부</label>
-          <div class="attach-box">
-            <div class="attach-buttons">
-              <div class="ab">📎 자료실에서</div>
-              <div class="ab">⤴ 직접 업로드</div>
-            </div>
-            <div class="attach-hint">선생님께 보낼 풀이 사진을 직접 업로드하거나 자료실에서 가져올 수 있어요.</div>
-          </div>
-        </div>
-
-        <div class="micro-foot">등록 즉시 채팅에 BlockKit 카드로 발행됩니다. 등록 후 수정/삭제 가능.</div>
+        <div class="micro-foot">학생 모드도 모달은 메타만 입력합니다. 요청사항과 풀이 사진은 채팅 input 에서 작성·첨부합니다.</div>
 
         <div class="actions">
           <div class="btn-cancel">취소</div>
-          <div class="btn-ok">등록</div>
+          <div class="btn-ok">작성 계속</div>
         </div>
       </div>
     </div>
   </div>
-  <p class="desc">학생 모드 → <code>요청사항</code> 필드가 노출 (메모 다음, 첨부 앞). Screen 02 와 차이는 <b>모드 배지</b> + <b>요청사항 필드</b> 두 곳뿐 — spec §3.13.3 표 그대로.</p>
+  <p class="desc">학생 모드에서도 <code>요청사항</code> 필드는 모달에 없다. 학생이 composer 에 작성하는 문장이 요청사항 성격의 메시지 본문이 되고, 첨부도 일반 composer 첨부 규칙을 따른다.</p>
 </div>
 
 <!-- ============================================================
-     Screen 04 — 생성 모달 picker inline 펼침
+     Screen 04 — composer 메타 strip + 본문/첨부 작성
 ============================================================ -->
 <div class="screen">
   <div class="screen-label">
     <span class="num">04</span>
-    <span class="step">STEP 2''</span>
-    <span class="title">생성 모달 — 자료실 picker inline 펼침 (spec §3.13.3.1)</span>
+    <span class="step">STEP 3</span>
+    <span class="title">composer 상단 메타 strip — 본문/첨부는 채팅 input 에 작성 (spec §3.13.3.1)</span>
     <span class="who consultant">컨설턴트</span>
   </div>
   <div class="frame no-right">
-    <div class="sb" style="opacity:0.5;">
+    <div class="sb">
       <div class="sb-brand"><div class="logo">L</div>Libera</div>
       <div class="sb-section">담당 학생</div>
       <div class="sb-list">
-        <div class="item active"><div class="av online"></div><div class="info"><div class="nm" style="color:#FFF;">민수</div><div class="last">자기소개서 작성할 때…</div></div></div>
+        <div class="item active"><div class="av online"></div><div class="info"><div class="nm" style="color:#FFF;">민수</div><div class="last">✱ 수행평가 작성 중</div></div></div>
       </div>
     </div>
-    <div class="chat" style="opacity:0.4;">
-      <div class="chat-top"><div class="av online"></div><div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div></div>
-      <div class="messages"></div>
-    </div>
-    <div class="dim">
-      <div class="modal" style="max-height: 92vh; overflow-y: auto;">
-        <div class="modal-head">
-          <h3><span class="ic">✱</span> 수행평가 등록</h3>
-          <span class="mode-badge c">컨설턴트 모드</span>
-        </div>
-
-        <div class="form-row">
-          <label>과목</label>
-          <div class="ipt dropdown typed">영어</div>
-        </div>
-
-        <div class="form-row">
-          <label>마감일</label>
-          <div class="deadline-list">
-            <div class="deadline-row">
-              <span class="step-num">1차</span>
-              <div class="dt">📅 2026-05-26 (월) · ⏰ 18:00</div>
-              <div class="lbl">초안</div>
-              <div class="x">×</div>
-            </div>
-            <div class="add-row">+ 차수 추가</div>
+    <div class="chat">
+      <div class="chat-top">
+        <div class="av online"></div>
+        <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
+        <div class="tools"><div class="t">≡ 메뉴</div></div>
+      </div>
+      <div class="maintab-bar">
+        <div class="tab active"><span class="ic">#</span>메시지</div>
+        <div class="tab"><span class="ic">🎥</span>화상수업</div>
+        <div class="tab"><span class="ic">📎</span>자료실</div>
+        <div class="tab"><span class="ic">✱</span>수행평가</div>
+        <div class="tab"><span class="ic">🔖</span>메시지 북마크</div>
+        <div class="tab"><span class="ic">💳</span>크레딧 사용내역</div>
+        <div class="tab"><span class="ic">📝</span>서면수업</div>
+      </div>
+      <div class="messages">
+        <div class="day-sep">5/19 (월)</div>
+        <div class="msg-row">
+          <div class="av"></div>
+          <div class="stack">
+            <div class="who-line"><span class="nm">민수</span><span class="who-tag s">학생</span><span class="tm">14:31</span></div>
+            <div class="bubble">네 알겠습니다 :)</div>
           </div>
         </div>
-
-        <div class="form-row">
-          <label>첨부</label>
-          <div class="attach-box">
-            <div class="attach-buttons">
-              <div class="ab active">📎 자료실에서</div>
-              <div class="ab">⤴ 직접 업로드</div>
-            </div>
-            <div class="picker-inline">
-              <div class="picker-row">
-                <div class="picker-search">🔍 자기소개서</div>
-                <div class="picker-filter">타입 ▾</div>
-                <div class="picker-filter">발신자 ▾</div>
-                <div class="picker-filter">일자 ▾</div>
-              </div>
-              <div class="picker-list">
-                <div class="picker-result-row checked">
-                  <div class="chk">✓</div>
-                  <div class="file-ic doc">PDF</div>
-                  <div class="info-stack">
-                    <div class="nm">2024_자기소개서_샘플.pdf</div>
-                    <div class="meta">Chloe · 2026-04-12</div>
-                  </div>
-                  <div class="sz">1.2 MB</div>
-                </div>
-                <div class="picker-result-row checked">
-                  <div class="chk">✓</div>
-                  <div class="file-ic doc">DOC</div>
-                  <div class="info-stack">
-                    <div class="nm">자기소개서_평가표.docx</div>
-                    <div class="meta">Chloe · 2026-04-15</div>
-                  </div>
-                  <div class="sz">240 KB</div>
-                </div>
-                <div class="picker-result-row">
-                  <div class="chk"></div>
-                  <div class="file-ic img">IMG</div>
-                  <div class="info-stack">
-                    <div class="nm">자기소개서_초안_민수.jpg</div>
-                    <div class="meta">민수 · 2026-05-15</div>
-                  </div>
-                  <div class="sz">820 KB</div>
-                </div>
-                <div class="picker-result-row">
-                  <div class="chk"></div>
-                  <div class="file-ic doc">PDF</div>
-                  <div class="info-stack">
-                    <div class="nm">자기소개서_체크리스트.pdf</div>
-                    <div class="meta">Chloe · 2026-03-20</div>
-                  </div>
-                  <div class="sz">540 KB</div>
-                </div>
-              </div>
-              <div class="picker-footer">
-                <div class="picker-selected-count">선택 2건</div>
-                <div class="picker-confirm">확정</div>
-              </div>
-            </div>
-            <div class="attach-hint">자료실에서 가져온 파일은 <b>참조</b> 모델 (원본 메시지 삭제 시 "(삭제된 파일)" placeholder).</div>
+      </div>
+      <div class="input">
+        <div class="composer-meta">
+          <div class="ic">✱</div>
+          <div class="meta-main">
+            <div class="title">수행평가 · 영어</div>
+            <div class="sub">1차 2026-05-26 18:00 · 이후 1건 · 최종 2026-06-02 18:00</div>
           </div>
+          <div class="meta-action">수정</div>
+          <div class="clear">×</div>
         </div>
-
-        <div class="actions">
-          <div class="btn-cancel">취소</div>
-          <div class="btn-ok">등록</div>
+        <div class="composer-attach-preview">
+          <div class="file"><div class="badge">PDF</div><div><div class="name">2024_자기소개서_샘플.pdf</div><div class="size">1.2 MB · 이 메시지 첨부</div></div></div>
+          <div class="file"><div class="badge">DOC</div><div><div class="name">자기소개서_평가표.docx</div><div class="size">240 KB · 이 메시지 첨부</div></div></div>
+        </div>
+        <div class="composer">
+          <div class="plus">+</div>
+          <div class="field" style="color:var(--color-text); height:48px; align-items:flex-start; padding-top:11px;">자기소개서 초안에서 단어 선택과 학과 연결 근거를 중점적으로 보겠습니다.</div>
+          <div class="send ready">전송</div>
         </div>
       </div>
     </div>
   </div>
-  <p class="desc">[📎 자료실에서] 버튼이 active → 그 자리에 picker inline 펼침. <b>모달 깊이 1 유지</b> (modal 안 modal 없음). 검색 + 필터 + 체크리스트 + 선택 N건 + [확정].</p>
+  <p class="desc">모달에서 입력한 과목·마감일은 composer 상단 strip 으로 내려온다. 사용자가 chat input 에 쓰는 텍스트가 카드 메시지의 본문이며, 첨부도 일반 composer 첨부로 함께 전송된다.</p>
 </div>
 
 <!-- ============================================================
-     Screen 05 — BlockKit 카드 (등록 직후, 다중 마감, 정상 상태)
+     Screen 05 — BlockKit 카드 (전송 직후, 다중 마감, 정상 상태)
 ============================================================ -->
 <div class="screen">
   <div class="screen-label">
     <span class="num">05</span>
-    <span class="step">STEP 3</span>
-    <span class="title">BlockKit 카드 등록 직후 — 다중 마감 (spec §3.13.4)</span>
+    <span class="step">STEP 4</span>
+    <span class="title">BlockKit 카드 전송 직후 — 메타 + composer 본문/첨부 (spec §3.13.4)</span>
     <span class="who consultant">컨설턴트</span>
   </div>
   <div class="frame no-right">
@@ -1487,7 +1399,16 @@
       <div class="chat-top">
         <div class="av online"></div>
         <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-        <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        <div class="tools"><div class="t">≡ 메뉴</div></div>
+      </div>
+      <div class="maintab-bar">
+        <div class="tab active"><span class="ic">#</span>메시지</div>
+        <div class="tab"><span class="ic">🎥</span>화상수업</div>
+        <div class="tab"><span class="ic">📎</span>자료실</div>
+        <div class="tab"><span class="ic">✱</span>수행평가</div>
+        <div class="tab"><span class="ic">🔖</span>메시지 북마크</div>
+        <div class="tab"><span class="ic">💳</span>크레딧 사용내역</div>
+        <div class="tab"><span class="ic">📝</span>서면수업</div>
       </div>
       <div class="messages">
         <div class="day-sep">5/19 (월)</div>
@@ -1519,9 +1440,7 @@
                   <span class="bk-label">다음 · 1차</span><span class="main">5/26 (월) 18:00 — 초안</span>
                   <div class="bk-sub">이후 1건 · 최종 6/02 (월) 18:00 — 피드백 반영</div>
                 </div>
-                <div class="bk-section bk-memo">
-                  <span class="priv-tag">🔒 내 메모</span>작년 자기소개서 참고용으로 — 1차 초안에서 단어 선택 디테일 보기.
-                </div>
+                <div class="bk-section">자기소개서 초안에서 단어 선택과 학과 연결 근거를 중점적으로 보겠습니다.</div>
                 <div class="bk-section bk-attach">📎 첨부 2건</div>
               </div>
             </div>
@@ -1537,7 +1456,7 @@
       </div>
     </div>
   </div>
-  <p class="desc">카드 = <b>외곽선 박스 없는 BlockKit 메시지</b>. 일반 메시지 흐름에 자연 합류. header / divider / 마감일 (다중) / 메모 (등록자만) / 첨부. <b>등록 상태는 context 배지 없음</b>. 답글 인라인 요약도 없음 (답글 0건).</p>
+  <p class="desc">카드 = <b>외곽선 박스 없는 BlockKit 메시지</b>. 일반 메시지 흐름에 자연 합류. reference render(header / divider / 마감일 / 상태) + composer message blocks(안내문/요청사항) + composer attachments 로 구성한다. <b>등록 상태는 context 배지 없음</b>. 답글 0건이라 댓글 요약 row 도 없다.</p>
 </div>
 
 <!-- ============================================================
@@ -1563,8 +1482,9 @@
       <div class="chat-top">
         <div class="av online"></div>
         <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-        <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+        <div class="tools"><div class="t">≡ 메뉴</div></div>
       </div>
+      <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
       <div class="messages">
         <div class="day-sep">5/19 (월)</div>
 
@@ -1588,13 +1508,14 @@
               <div class="ab">😀+</div>
               <div class="ab">✓</div>
               <div class="ab active">💬</div>
+              <div class="ab bookmark">🔖</div>
               <div class="ab active">⋯</div>
             </div>
             <div class="menu-pop" style="top:34px; right:-4px;">
               <div class="it"><span>🔗</span> 링크 복사<span class="k">L</span></div>
               <div class="divider"></div>
-              <div class="it"><span>✏️</span> 수정 <span style="font-size:9px; color:#9CA3AF; margin-left:auto;">등록자만</span></div>
-              <div class="it danger"><span>🗑</span> 삭제 <span style="font-size:9px; color:#FCA5A5; margin-left:auto;">등록자만</span></div>
+              <div class="it"><span>✏️</span> 수정 <span style="font-size:9px; color:#9CA3AF; margin-left:auto;">등록자 또는 C</span></div>
+              <div class="it danger"><span>🗑</span> 삭제 <span style="font-size:9px; color:#FCA5A5; margin-left:auto;">등록자 또는 C</span></div>
             </div>
           </div>
         </div>
@@ -1608,7 +1529,7 @@
       </div>
     </div>
   </div>
-  <p class="desc">Slack 표준 hover toolbar — <code>😀+ react · ✓ · 💬 thread · ⋯ 더보기</code>. <b>"열기" 액션 없음</b> (Slack 모델에서 thread = 우측 패널 오픈, 의미 중복). <code>⋯ 더보기</code> 메뉴 = 링크 / 수정 / 삭제 (수정·삭제는 등록자만).</p>
+  <p class="desc">Slack 표준 hover toolbar — <code>😀+ react · ✓ · 💬 thread · ⋯ 더보기</code>. <b>"열기" 액션 없음</b> (Slack 모델에서 thread = 우측 패널 오픈이라 의미 중복). <code>⋯ 더보기</code> 메뉴 = 링크 / 수정 / 삭제 (수정·삭제는 등록자 또는 C).</p>
 </div>
 
 <!-- ============================================================
@@ -1618,7 +1539,7 @@
   <div class="screen-label">
     <span class="num">07</span>
     <span class="step">STEP 5</span>
-    <span class="title">Lifecycle 4 상태 비교 — 등록 · 임박 · 마감 · 종료 (spec §3.13.7)</span>
+    <span class="title">Lifecycle 4 상태 비교 — 등록 · 임박 · 마감 · 종료 (spec §3.13.6)</span>
   </div>
   <div class="frame solo">
     <div class="lifecycle-grid">
@@ -1655,7 +1576,7 @@
             <div class="bk-context bk-context-warn">⚠ 임박 · 1차 마감 17시간 남음</div>
           </div>
         </div>
-        <div style="font-size:10px; color:#8B919A; margin-top:4px;">다음 미완 차수 마감 24h 전 자동 전이 (spec §3.13.7).</div>
+        <div style="font-size:10px; color:#8B919A; margin-top:4px;">다음 미완 차수 마감 24h 전 자동 전이 (spec §3.13.6).</div>
       </div>
 
       <!-- ③ ✖ 마감 -->
@@ -1674,7 +1595,7 @@
             <div class="bk-context bk-context-deadline">✖ 1차 마감 (5/26 18:00)</div>
           </div>
         </div>
-        <div style="font-size:10px; color:#8B919A; margin-top:4px;">1차 마감 시각 도래. 2차 미완이라 카드 상태 = 2차 기준 (spec §3.13.7 다중 마감 결합 규칙).</div>
+        <div style="font-size:10px; color:#8B919A; margin-top:4px;">1차 마감 시각 도래. 2차 미완이라 카드 상태 = 2차 기준 (spec §3.13.6 다중 마감 결합 규칙).</div>
       </div>
 
       <!-- ④ [종료] (dim) -->
@@ -1706,7 +1627,7 @@
   <div class="screen-label">
     <span class="num">08</span>
     <span class="step">STEP 6</span>
-    <span class="title">우측 thread 패널 — 답글 0건 (spec §3.13.5 + §3.5.4)</span>
+    <span class="title">우측 thread 패널 — 답글 0건 (spec §3.13.5 + §3.5.2)</span>
     <span class="who consultant">컨설턴트</span>
   </div>
   <div class="frame">
@@ -1722,8 +1643,9 @@
       <div class="chat-top">
         <div class="av online"></div>
         <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-        <div class="tools"><div class="t">🔍 검색</div></div>
+        <div class="tools"><div class="t">≡ 메뉴</div></div>
       </div>
+      <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
       <div class="messages">
         <div class="day-sep">5/19 (월)</div>
         <!-- 메인 채팅의 카드 — 패널이 열린 시작 메시지 (Slack 식 행, 좌측 marker 로 선택 강조) -->
@@ -1771,8 +1693,8 @@
           <div class="menu-pop" style="top: 50px; right: 14px;">
             <div class="it"><span>🔗</span> 링크 복사<span class="k">L</span></div>
             <div class="divider"></div>
-            <div class="it"><span>✏️</span> 수정 <span style="font-size:9px; color:#9CA3AF; margin-left:auto;">등록자만</span></div>
-            <div class="it danger"><span>🗑</span> 삭제 <span style="font-size:9px; color:#FCA5A5; margin-left:auto;">등록자만</span></div>
+            <div class="it"><span>✏️</span> 수정 <span style="font-size:9px; color:#9CA3AF; margin-left:auto;">등록자 또는 C</span></div>
+            <div class="it danger"><span>🗑</span> 삭제 <span style="font-size:9px; color:#FCA5A5; margin-left:auto;">등록자 또는 C</span></div>
           </div>
         </div>
         <div class="parent-msg">
@@ -1788,9 +1710,6 @@
                     <span class="bk-label">다음 · 1차</span><span class="main">5/26 (월) 18:00 — 초안</span>
                     <div class="bk-sub">이후 1건 · 최종 6/02 (월) 18:00 — 피드백 반영</div>
                   </div>
-                  <div class="bk-section bk-memo">
-                    <span class="priv-tag">🔒 내 메모</span>작년 자기소개서 참고용으로…
-                  </div>
                   <div class="bk-section bk-attach">📎 첨부 2건</div>
                 </div>
               </div>
@@ -1799,7 +1718,7 @@
         </div>
         <div class="replies-area">
           <div class="label">💬 <span class="cnt">0</span> 개의 답글</div>
-          <div class="detail-empty">이 수행평가에 첫 답글을 남겨보세요.<br/>멘션·답장된 메시지가 여기에 누적됩니다.</div>
+          <div class="detail-empty">이 수행평가에 첫 답글을 남겨보세요.<br/>답글은 이 카드의 쓰레드에 누적됩니다.</div>
         </div>
         <div class="reply-composer">
           <div class="mini-toolbar">
@@ -1810,7 +1729,6 @@
             <div class="tb fx">fx</div>
             <div class="tb">📎</div>
             <div class="tb">😊</div>
-            <div class="tb">@</div>
           </div>
           <div class="row">
             <div class="ic-btn">+</div>
@@ -1821,7 +1739,7 @@
       </div>
     </div>
   </div>
-  <p class="desc">패널 너비 <b>380px</b>, slide-in from right. 헤더 = <code>✱ 수행평가</code> 보라 외피, 우측 <code>⋯ ×</code>. 메인 채팅의 카드는 <b>좌측 보라 marker</b> 로 "이 메시지가 패널의 시작 메시지" 임을 표시 — 카드 자체에 box-shadow 입히는 카톡식 강조 폐기. reply-composer 에 <code>B · I · 🔗 · fx · 📎 · 😊 · @</code> mini-toolbar.</p>
+  <p class="desc">패널 너비 <b>380px</b>, slide-in from right. 헤더 = <code>✱ 수행평가</code> 보라 외피, 우측 <code>⋯ ×</code>. 메인 채팅의 카드는 <b>좌측 보라 marker</b> 로 "이 메시지가 패널의 시작 메시지" 임을 표시 — 카드 자체에 box-shadow 입히는 카톡식 강조 폐기. reply-composer 에 <code>B · I · 🔗 · fx · 📎 · 😊</code> mini-toolbar.</p>
 </div>
 
 <!-- ============================================================
@@ -1847,11 +1765,12 @@
       <div class="chat-top">
         <div class="av online"></div>
         <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-        <div class="tools"><div class="t">🔍 검색</div></div>
+        <div class="tools"><div class="t">≡ 메뉴</div></div>
       </div>
+      <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
       <div class="messages">
         <div class="day-sep">5/19 (월)</div>
-        <!-- 메인 채팅의 카드 (학생 등록 변형 — S 모드, 요청사항 노출) + 좌측 보라 marker -->
+        <!-- 메인 채팅의 카드 (학생 등록 변형 — S 모드, composer 요청사항 본문) + 좌측 보라 marker -->
         <div class="msg-row" style="border-left: 3px solid #5E27F0; padding-left: 8px; margin-left: -11px;">
           <div class="av"></div>
           <div class="stack" style="max-width: 540px;">
@@ -1868,6 +1787,7 @@
                 <div class="bk-section bk-attach">📎 첨부 3건</div>
               </div>
             </div>
+            <div class="thread-summary">💬 3개 댓글 <span class="meta">민수 · 5/22 09:32</span></div>
           </div>
         </div>
       </div>
@@ -1913,7 +1833,7 @@
           </div>
         </div>
 
-        <!-- 확장 영역: 차수 + 첨부 + 요청 (S 등록) + 메모 (등록자 본인이 봄) 펼침 -->
+        <!-- 확장 영역: 차수 + 첨부 + 요청 (S 등록) 펼침 -->
         <div class="info-expanded">
           <div>
             <div class="blk-title">📅 모든 차수</div>
@@ -1958,7 +1878,7 @@
                 <div class="file-ic doc">PDF</div>
                 <div class="info-stack">
                   <div class="nm">2024_자기소개서_샘플.pdf</div>
-                  <div class="meta">Chloe · 1.2 MB · (자료실 가져오기)</div>
+                  <div class="meta">Chloe · 1.2 MB · 직접 업로드</div>
                 </div>
                 <div class="dl">↓</div>
               </div>
@@ -1966,15 +1886,11 @@
                 <div class="file-ic doc">DOC</div>
                 <div class="info-stack">
                   <div class="nm">자기소개서_평가표.docx</div>
-                  <div class="meta">Chloe · 240 KB · (자료실 가져오기)</div>
+                  <div class="meta">Chloe · 240 KB · 직접 업로드</div>
                 </div>
                 <div class="dl">↓</div>
               </div>
             </div>
-          </div>
-
-          <div class="memo-row">
-            <span class="priv">🔒 내 메모</span>시간 부족할 수 있으니 핵심 3 영역만 골라서 받기. <span style="font-size:9px; color:#9CA3AF; margin-left:6px;">(등록자=민수 시점에서만 노출)</span>
           </div>
         </div>
 
@@ -1993,7 +1909,7 @@
             <div class="av"></div>
             <div class="stack">
               <div class="who-line"><span class="nm">Chloe</span><span class="who-tag c">컨설턴트</span><span class="tm">5/21 21:18</span></div>
-              <div class="bbl"><b>@민수</b> 좋아요. "왜 이 학과인가" 의 구체성 부분 다시 한 번만 풀어주세요. 단순히 흥미 → 경험 연결 흐름.</div>
+              <div class="bbl">민수, 좋아요. "왜 이 학과인가" 의 구체성 부분 다시 한 번만 풀어주세요. 단순히 흥미 → 경험 연결 흐름.</div>
             </div>
           </div>
 
@@ -2014,7 +1930,6 @@
             <div class="tb fx">fx</div>
             <div class="tb">📎</div>
             <div class="tb">😊</div>
-            <div class="tb">@</div>
           </div>
           <div class="row">
             <div class="ic-btn">+</div>
@@ -2025,103 +1940,17 @@
       </div>
     </div>
   </div>
-  <p class="desc">디테일 패널의 <b>본문 영역 확장</b>: 모든 차수 펼침 + 첨부 펼친 목록 (`↓` 다운로드) + 메모 (등록자만). 답글 3건은 시간순 누적되며 모두 Slack 표준 좌측 정렬. 패널 하단 reply-composer sticky. 메인 카드에는 답글 인라인 요약을 표시하지 않고 hover toolbar 의 <code>💬</code> 로 재진입한다.</p>
+  <p class="desc">디테일 패널의 <b>본문 영역 확장</b>: 모든 차수 펼침 + composer message blocks(요청사항 성격의 본문) + 첨부 펼친 목록 (`↓` 다운로드). 답글 3건은 시간순 누적되며 모두 Slack 표준 좌측 정렬. 패널 하단 reply-composer sticky. 메인 카드는 <code>💬 3개 댓글</code> 요약 row 또는 hover toolbar 의 <code>💬</code> 로 재진입한다.</p>
 </div>
 
 <!-- ============================================================
-     Screen 10 — mini share embed (외부 멘션 위)
+     Screen 10 — 우측 패널 상태 보조 strip (spec §3.5.2 빈/로딩/권한/삭제)
 ============================================================ -->
 <div class="screen">
   <div class="screen-label">
     <span class="num">10</span>
-    <span class="step">STEP 8</span>
-    <span class="title">mini share embed — thread 외부 멘션 메시지 위 (spec §3.13.6)</span>
-    <span class="who consultant">컨설턴트</span>
-  </div>
-  <div class="frame no-right">
-    <div class="sb">
-      <div class="sb-brand"><div class="logo">L</div>Libera</div>
-      <div class="sb-section">담당 학생</div>
-      <div class="sb-list">
-        <div class="item active"><div class="av online"></div><div class="info"><div class="nm" style="color:#FFF;">민수</div><div class="last">@Chloe 위 수행평가…</div></div></div>
-        <div class="item"><div class="av"></div><div class="info"><div class="nm">예진</div><div class="last">네 알겠습니다!</div></div></div>
-      </div>
-    </div>
-    <div class="chat">
-      <div class="chat-top">
-        <div class="av online"></div>
-        <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-        <div class="tools"><div class="t">🔍 검색</div></div>
-      </div>
-      <div class="messages">
-        <div class="day-sep">5/22 (수)</div>
-
-        <!-- 기존 BlockKit 카드 (위쪽, 5/19 작성, Slack 식 좌측 정렬) -->
-        <div class="msg-row">
-          <div class="av"></div>
-          <div class="stack" style="max-width: 540px;">
-            <div class="who-line"><span class="nm">Chloe</span><span class="who-tag c">컨설턴트</span><span class="tm">5/19 14:32</span></div>
-            <div class="bk-wrap">
-              <div class="bk">
-                <div class="bk-header"><span class="star">✱</span> 수행평가 · 영어</div>
-                <div class="bk-divider"></div>
-                <div class="bk-section bk-deadline">
-                  <span class="bk-label">다음 · 1차</span><span class="main">5/26 (월) 18:00</span>
-                </div>
-                <div class="bk-section bk-attach">📎 첨부 2건</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="msg-row">
-          <div class="av"></div>
-          <div class="stack">
-            <div class="who-line"><span class="nm">예진</span><span class="who-tag s">학생</span><span class="tm">5/21 19:08</span></div>
-            <div class="bubble" style="color:#8B919A;">… (그 사이의 일반 메시지들)</div>
-          </div>
-        </div>
-
-        <!-- 학생 메시지 — mini share embed + 본문 텍스트 -->
-        <div class="msg-row">
-          <div class="av"></div>
-          <div class="stack" style="max-width:560px;">
-            <div class="who-line"><span class="nm">민수</span><span class="who-tag s">학생</span><span class="tm">09:14</span></div>
-            <div class="bubble">
-              <div class="mini-embed">
-                <div class="mini-meta"><span class="av-mini"></span><span class="nm">Chloe</span> · 5/19 14:32</div>
-                <div class="mini-body">
-                  <div class="mini-header"><span class="star">✱</span> 수행평가 · 영어</div>
-                  <div class="mini-line">다음 · 1차 5/26 (월) 18:00 — 초안</div>
-                  <div class="mini-line">📎 첨부 2건</div>
-                </div>
-              </div>
-              <div class="mini-hint">💬 클릭 시 우측 thread 패널 열림</div>
-              <div style="margin-top:10px;"><b>@Chloe</b> 위 수행평가 첨부 평가표 확인 부탁드려요 — 1차 초안에 어떤 항목 우선 적용하면 좋을까요?</div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="input">
-        <div class="composer">
-          <div class="plus">+</div>
-          <div class="field">메시지 입력…</div>
-          <div class="send">보내기</div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <p class="desc">mini share embed = <b>좌측 회색 세로선 + 메타 + 본문 압축</b> (Slack share 표준). 사용처는 <b>thread 외부</b> (parent 채널) 의 멘션·답장 메시지 위. thread 안 답글은 자동 컨텍스트라 mini 불필요. 클릭 → 우측 thread 패널 오픈 (spec §3.13.8.1 진입점 표).</p>
-</div>
-
-<!-- ============================================================
-     Screen 11 — 우측 패널 상태 보조 strip (spec §3.5.4 빈/로딩/권한/삭제)
-============================================================ -->
-<div class="screen">
-  <div class="screen-label">
-    <span class="num">11</span>
     <span class="step">상태 보조</span>
-    <span class="title">우측 thread 패널 — 로딩 / 권한 없음 / 시작 메시지 삭제됨 (spec §3.5.4)</span>
+    <span class="title">우측 thread 패널 — 로딩 / 권한 없음 / 시작 메시지 삭제됨 (spec §3.5.2)</span>
   </div>
   <div class="frame solo" style="height: auto;">
     <div class="state-strip">
@@ -2133,7 +1962,7 @@
         <div class="skeleton-line w50"></div>
         <div class="skeleton-line w90"></div>
         <div class="skeleton-line w70"></div>
-        <div style="font-size:10px; color:#8B919A; margin-top: 4px;">패널 슬라이드 인 직후 1회. 300ms 이내 채워지면 생략 (spec §3.5.4).</div>
+        <div style="font-size:10px; color:#8B919A; margin-top: 4px;">패널 슬라이드 인 직후 1회. 300ms 이내 채워지면 생략 (spec §3.5.2).</div>
       </div>
 
       <!-- 권한 없음 -->
@@ -2158,11 +1987,11 @@
           <span style="display:inline-block; padding:2px 8px; background:#F4F5F7; border-radius:6px; margin-bottom:6px; font-size:9px; font-weight:700; color:#9CA3AF; text-transform:uppercase;">✱ 수행평가</span><br/>
           삭제된 메시지 (placeholder)
         </div>
-        <div style="font-size:10px; color:#8B919A;">답글은 그대로 보존 — 사용자는 답글 컨텍스트만 보고 시작 메시지는 회색 placeholder (spec §3.5.4).</div>
+        <div style="font-size:10px; color:#8B919A;">답글은 그대로 보존 — 사용자는 답글 컨텍스트만 보고 시작 메시지는 회색 placeholder (spec §3.5.2).</div>
       </div>
     </div>
   </div>
-  <p class="desc">spec §3.5.4 의 "빈 / 길이 / 로딩 / 에러 상태" 표 중 본 wireframe 에서 명시 시연되지 않은 3 상태 (로딩 skeleton / 권한 없음 / 시작 메시지 삭제됨) 의 보조 strip. 빈 (답글 0건) 상태는 Screen 08 에서 시연 완료.</p>
+  <p class="desc">spec §3.5.2 의 "빈 / 길이 / 로딩 / 에러 상태" 표 중 본 wireframe 에서 명시 시연되지 않은 3 상태 (로딩 skeleton / 권한 없음 / 시작 메시지 삭제됨) 의 보조 strip. 빈 (답글 0건) 상태는 Screen 08 에서 시연 완료.</p>
 </div>
 
 </div>

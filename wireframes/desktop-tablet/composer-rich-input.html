@@ -5,16 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>채팅 UI 와이어프레임 — composer-rich-input (Desktop+Tablet)</title>
 <style>
+  :root {
+    --color-bg-page: #F4F5F7;
+    --color-surface: #FFFFFF;
+    --color-surface-subtle: #FBFBFC;
+    --color-text: #1F2328;
+    --color-text-muted: #6E7681;
+    --color-text-faint: #8B919A;
+    --color-border: #E5E7EB;
+    --color-border-strong: #D1D5DB;
+    --color-primary: #2563EB;
+    --color-accent: #5E27F0;
+    --color-accent-soft: #EEE7FF;
+    --color-accent-wash: #F4EDFF;
+    --color-success: #16A34A;
+    --color-success-soft: #ECFDF5;
+    --color-warning: #B45309;
+    --color-warning-soft: #FEF3C7;
+    --color-danger: #EF4444;
+    --color-danger-soft: #FEE2E2;
+    --space-page-x: 32px;
+    --space-page-top: 48px;
+    --space-screen-gap: 56px;
+    --frame-width: 1280px;
+    --frame-height: 760px;
+    --sidebar-width: 260px;
+    --right-panel-width: 380px;
+    --radius-frame: 14px;
+    --radius-card: 8px;
+    --radius-composer: 10px;
+    --shadow-frame: 0 6px 18px rgba(0,0,0,0.05);
+    --shadow-popover: 0 6px 18px rgba(0,0,0,0.10);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     padding: 48px 32px 96px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    background: #F4F5F7;
-    color: #1F2328;
+    font-family: var(--font-sans);
+    background: var(--color-bg-page);
+    color: var(--color-text);
   }
   h1 { font-size: 24px; margin: 0 0 6px; font-weight: 700; }
-  .subtitle { font-size: 13px; color: #6E7681; margin: 0 0 32px; }
+  .subtitle { font-size: 13px; color: var(--color-text-muted); margin: 0 0 32px; }
   .page-meta {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 4px 10px; border-radius: 12px;
@@ -29,11 +62,11 @@
     padding: 16px 20px;
     border: 1px dashed #6E7681;
     border-radius: 12px;
-    background: #FFF;
+    background: var(--color-surface);
     font-size: 12px; color: #444; line-height: 1.7;
     max-width: 1280px;
   }
-  .legend b { color: #1F2328; }
+  .legend b { color: var(--color-text); }
   .legend .row { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
   .legend .item { display: flex; align-items: center; gap: 6px; }
   .legend .swatch { width: 18px; height: 12px; border-radius: 3px; border: 1px solid #1F2328; }
@@ -43,24 +76,24 @@
   .screen { display: flex; flex-direction: column; }
   .screen-label { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
   .screen-label .num { background: #1F2328; color: #FFF; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; }
-  .screen-label .step { color: #5E27F0; font-size: 11px; font-weight: 700; background: #EEE7FF; padding: 4px 10px; border-radius: 12px; }
-  .screen-label .title { font-size: 15px; font-weight: 600; color: #1F2328; }
+  .screen-label .step { color: #5E27F0; font-size: 11px; font-weight: 700; background: var(--color-accent-soft); padding: 4px 10px; border-radius: 12px; }
+  .screen-label .title { font-size: 15px; font-weight: 600; color: var(--color-text); }
   .screen-label .who { font-size: 11px; color: #FFF; padding: 4px 8px; border-radius: 10px; font-weight: 600; }
   .who.consultant { background: #2563EB; }
   .who.student { background: #16A34A; }
   .who.both { background: #1F2328; }
   .tablet-hint {
     display: inline-flex; gap: 6px; align-items: center;
-    font-size: 11px; color: #6E7681;
-    padding: 2px 8px; border: 1px dashed #C7CACF; border-radius: 10px; background: #FFF;
+    font-size: 11px; color: var(--color-text-muted);
+    padding: 2px 8px; border: 1px dashed #C7CACF; border-radius: 10px; background: var(--color-surface);
   }
-  .desc { font-size: 12px; color: #6E7681; margin: 10px 0 0; line-height: 1.6; max-width: 1280px; }
+  .desc { font-size: 12px; color: var(--color-text-muted); margin: 10px 0 0; line-height: 1.6; max-width: 1280px; }
   .desc code { background: #EEF2FF; color: #1E40AF; padding: 1px 6px; border-radius: 4px; font-size: 11px; }
 
   /* ---------- Frame & 3-column ---------- */
   .frame {
     width: 100%; max-width: 1280px; height: 760px;
-    background: #FFFFFF; border: 1.5px solid #1F2328; border-radius: 14px;
+    background: var(--color-surface); border: 1.5px solid var(--color-text); border-radius: 14px;
     overflow: hidden; display: grid;
     grid-template-columns: 260px 1fr 320px;
     box-shadow: 0 6px 18px rgba(0,0,0,0.05);
@@ -68,10 +101,10 @@
   }
 
   /* ---------- Sidebar ---------- */
-  .sb { border-right: 1px solid #E5E7EB; background: #FBFBFC; display: flex; flex-direction: column; overflow: hidden; }
-  .sb-brand { height: 56px; padding: 0 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #E5E7EB; font-size: 13px; font-weight: 700; letter-spacing: 0.5px; }
+  .sb { border-right: 1px solid var(--color-border); background: var(--color-surface-subtle); display: flex; flex-direction: column; overflow: hidden; }
+  .sb-brand { height: 56px; padding: 0 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--color-border); font-size: 13px; font-weight: 700; letter-spacing: 0.5px; }
   .sb-brand .logo { width: 24px; height: 24px; border-radius: 6px; background: #1F2328; color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; }
-  .sb-section { padding: 14px 16px 6px; font-size: 10px; font-weight: 700; color: #8B919A; letter-spacing: 0.8px; text-transform: uppercase; }
+  .sb-section { padding: 14px 16px 6px; font-size: 10px; font-weight: 700; color: var(--color-text-faint); letter-spacing: 0.8px; text-transform: uppercase; }
   .sb-nav { padding: 0 8px; }
   .sb-nav .item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 8px; font-size: 12px; color: #4B5563; margin-bottom: 2px; }
   .sb-nav .item .ic { width: 16px; height: 16px; background: #D1D5DB; border-radius: 4px; }
@@ -82,8 +115,8 @@
   .sb-list .item .av { width: 28px; height: 28px; border-radius: 50%; background: #D1D5DB; position: relative; flex-shrink: 0; }
   .sb-list .item .av.online::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 9px; height: 9px; border-radius: 50%; background: #16A34A; border: 2px solid #FBFBFC; }
   .sb-list .item .info { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
-  .sb-list .item .nm { font-size: 12px; font-weight: 600; color: #1F2328; }
-  .sb-list .item .last { font-size: 10px; color: #8B919A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sb-list .item .nm { font-size: 12px; font-weight: 600; color: var(--color-text); }
+  .sb-list .item .last { font-size: 10px; color: var(--color-text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sb-list .item .badge { background: #EF4444; color: #FFF; border-radius: 9px; padding: 1px 6px; font-size: 9px; font-weight: 700; }
   .sb-list .item.active { background: #1F2328; color: #FFF; }
   .sb-list .item.active .nm { color: #FFF; }
@@ -91,24 +124,28 @@
 
   /* ---------- Chat ---------- */
   .chat { display: flex; flex-direction: column; min-width: 0; position: relative; }
-  .chat-top { height: 56px; padding: 0 18px; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; gap: 12px; background: #FFF; flex-shrink: 0; }
+  .chat-top { height: 56px; padding: 0 18px; border-bottom: 1px solid var(--color-border); display: flex; align-items: center; gap: 12px; background: var(--color-surface); flex-shrink: 0; }
   .chat-top .av { width: 32px; height: 32px; border-radius: 50%; background: #D1D5DB; position: relative; }
   .chat-top .av.online::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-radius: 50%; background: #16A34A; border: 2px solid #FFF; }
   .chat-top .who { display: flex; flex-direction: column; }
   .chat-top .who .name { font-size: 14px; font-weight: 600; }
-  .chat-top .who .status { font-size: 11px; color: #6E7681; }
+  .chat-top .who .status { font-size: 11px; color: var(--color-text-muted); }
   .chat-top .tools { margin-left: auto; display: flex; gap: 8px; }
-  .chat-top .tools .t { height: 32px; padding: 0 10px; border: 1px solid #D1D5DB; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 11px; color: #4B5563; background: #FFF; }
+  .chat-top .tools .t { height: 32px; padding: 0 10px; border: 1px solid #D1D5DB; border-radius: 8px; display: flex; align-items: center; gap: 6px; font-size: 11px; color: #4B5563; background: var(--color-surface); }
+  .maintab-bar { display: flex; align-items: stretch; height: 38px; border-bottom: 1px solid var(--color-border); background: var(--color-surface-subtle); padding: 0 18px; flex-shrink: 0; overflow-x: auto; }
+  .maintab-bar .tab { display: flex; align-items: center; gap: 6px; padding: 0 14px; font-size: 12px; color: var(--color-text-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; flex: 0 0 auto; }
+  .maintab-bar .tab.active { color: var(--color-text); font-weight: 700; border-bottom-color: var(--color-text); background: var(--color-surface); }
+  .maintab-bar .tab .ic { font-size: 13px; }
 
-  .messages { flex: 1; overflow: hidden; padding: 18px 24px; display: flex; flex-direction: column; gap: 14px; background: #FFF; position: relative; }
-  .day-sep { align-self: center; font-size: 10px; color: #8B919A; padding: 2px 12px; background: #F4F5F7; border-radius: 10px; margin: 4px 0; }
+  .messages { flex: 1; overflow: hidden; padding: 18px 24px; display: flex; flex-direction: column; gap: 14px; background: var(--color-surface); position: relative; }
+  .day-sep { align-self: center; font-size: 10px; color: var(--color-text-faint); padding: 2px 12px; background: var(--color-bg-page); border-radius: 10px; margin: 4px 0; }
   .msg-row { display: flex; align-items: flex-start; gap: 10px; }
   .msg-row.right { justify-content: flex-start; }
   .msg-row .av { width: 32px; height: 32px; border-radius: 50%; background: #D1D5DB; flex-shrink: 0; }
   .msg-row .stack { display: flex; flex-direction: column; max-width: 68%; gap: 4px; }
   .msg-row.right .stack { align-items: flex-start; }
-  .msg-row .who-name { font-size: 11px; color: #6E7681; padding-left: 4px; }
-  .bubble { background: transparent; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.55; color: #1F2328; max-width: 620px; }
+  .msg-row .who-name { font-size: 11px; color: var(--color-text-muted); padding-left: 4px; }
+  .bubble { background: transparent; padding: 0; border-radius: 0; font-size: 13px; line-height: 1.55; color: var(--color-text); max-width: 620px; }
   .msg-row.right .bubble { background: transparent; border-radius: 0; }
   .msg-row.right::before {
     content: "";
@@ -118,17 +155,17 @@
   .msg-row.right .who-name,
   .msg-row.right .meta-line { text-align: left !important; }
   .bubble.media { padding: 6px; display: flex; flex-direction: column; gap: 6px; }
-  .meta-line { display: flex; gap: 8px; align-items: center; font-size: 10px; color: #8B919A; padding: 0 4px; }
+  .meta-line { display: flex; gap: 8px; align-items: center; font-size: 10px; color: var(--color-text-faint); padding: 0 4px; }
   .meta-line.read { color: #2563EB; }
 
   /* ---------- Slack-style Composer (재사용) ---------- */
-  .input { padding: 12px 18px 16px; border-top: 1px solid #E5E7EB; background: #FFF; flex-shrink: 0; }
-  .slack-composer { border: 1.5px solid #1F2328; border-radius: 10px; background: #FFF; overflow: hidden; display: flex; flex-direction: column; }
+  .input { padding: 12px 18px 16px; border-top: 1px solid #E5E7EB; background: var(--color-surface); flex-shrink: 0; }
+  .slack-composer { border: 1.5px solid var(--color-text); border-radius: 10px; background: var(--color-surface); overflow: hidden; display: flex; flex-direction: column; }
   .slack-composer.focused { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
   .slack-composer.math-active { border-color: #5E27F0; box-shadow: 0 0 0 3px rgba(94, 39, 240, 0.12); }
 
   /* attach stripe (Slack-style) */
-  .attach-stripe { padding: 10px 12px; background: #F4F7FB; border-bottom: 1px solid #E5E7EB; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .attach-stripe { padding: 10px 12px; background: #F4F7FB; border-bottom: 1px solid var(--color-border); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .attach-stripe .thumb {
     position: relative; width: 60px; height: 60px;
     border-radius: 8px; background: linear-gradient(135deg, #C7CACF 0%, #9CA3AF 100%);
@@ -151,7 +188,7 @@
   }
   .attach-stripe .filecard {
     height: 60px; padding: 0 14px;
-    border: 1px solid #C7CACF; border-radius: 8px; background: #FFF;
+    border: 1px solid #C7CACF; border-radius: 8px; background: var(--color-surface);
     display: flex; align-items: center; gap: 10px;
     position: relative; min-width: 220px;
   }
@@ -162,16 +199,16 @@
     font-size: 11px; font-weight: 700;
   }
   .attach-stripe .filecard .meta { display: flex; flex-direction: column; }
-  .attach-stripe .filecard .nm { font-size: 12px; font-weight: 600; color: #1F2328; }
-  .attach-stripe .filecard .sz { font-size: 10px; color: #6E7681; }
+  .attach-stripe .filecard .nm { font-size: 12px; font-weight: 600; color: var(--color-text); }
+  .attach-stripe .filecard .sz { font-size: 10px; color: var(--color-text-muted); }
   .attach-stripe .filecard .x { position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%; background: #1F2328; color: #FFF; font-size: 10px; display: flex; align-items: center; justify-content: center; border: 2px solid #FFF; }
   .attach-stripe .add-more {
     width: 60px; height: 60px; border: 1.5px dashed #9CA3AF; border-radius: 8px;
-    color: #6E7681; font-size: 18px;
-    display: flex; align-items: center; justify-content: center; background: #FFF;
+    color: var(--color-text-muted); font-size: 18px;
+    display: flex; align-items: center; justify-content: center; background: var(--color-surface);
   }
 
-  .slack-format { padding: 6px 8px; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; gap: 1px; background: #FAFAFC; flex-wrap: wrap; position: relative; }
+  .slack-format { padding: 6px 8px; border-bottom: 1px solid var(--color-border); display: flex; align-items: center; gap: 1px; background: #FAFAFC; flex-wrap: wrap; position: relative; }
   .slack-format .fbtn { width: 28px; height: 28px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #4B5563; font-size: 12px; background: transparent; }
   .slack-format .fbtn:hover { background: #E5E7EB; }
   .slack-format .fbtn.bold { font-weight: 800; }
@@ -179,12 +216,12 @@
   .slack-format .fbtn.strike { text-decoration: line-through; }
   .slack-format .fbtn.code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 10px; }
   .slack-format .fbtn.math { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; font-style: italic; font-size: 16px; color: #5E27F0; font-weight: 600; }
-  .slack-format .fbtn.math.active { background: #EEE7FF; }
+  .slack-format .fbtn.math.active { background: var(--color-accent-soft); }
   .slack-format .fbtn.math-caret { width: 18px; font-size: 9px; color: #5E27F0; }
   .slack-format .fdiv { width: 1px; height: 16px; background: #D1D5DB; margin: 0 6px; }
 
-  .slack-body { padding: 12px 14px 14px; min-height: 80px; font-size: 13px; color: #9CA3AF; line-height: 1.55; background: #FFF; position: relative; }
-  .slack-body.typed { color: #1F2328; }
+  .slack-body { padding: 12px 14px 14px; min-height: 80px; font-size: 13px; color: #9CA3AF; line-height: 1.55; background: var(--color-surface); position: relative; }
+  .slack-body.typed { color: var(--color-text); }
   .caret { display: inline-block; width: 1px; height: 14px; background: #1F2328; vertical-align: middle; animation: blink 1s steps(2) infinite; margin-left: 1px; }
   .caret.math { background: #5E27F0; height: 16px; }
   @keyframes blink { 50% { opacity: 0; } }
@@ -192,7 +229,7 @@
   /* Inline math region (in composer body) */
   .math-region {
     display: inline-flex; align-items: center; gap: 4px;
-    background: #F4EDFF; color: #1F2328;
+    background: var(--color-accent-wash); color: var(--color-text);
     padding: 2px 8px; border-radius: 6px;
     border: 1px solid #DCC9FF;
     font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
@@ -220,7 +257,7 @@
   .math-preview .rendered {
     flex: 1;
     font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
-    font-style: italic; color: #1F2328; font-size: 16px;
+    font-style: italic; color: var(--color-text); font-size: 16px;
     text-align: center;
   }
   .math-preview .empty {
@@ -230,44 +267,44 @@
   /* Math autocomplete popup */
   .math-ac {
     position: absolute;
-    background: #FFF; border: 1.5px solid #5E27F0; border-radius: 10px;
+    background: var(--color-surface); border: 1.5px solid #5E27F0; border-radius: 10px;
     box-shadow: 0 12px 32px rgba(94, 39, 240, 0.18);
     padding: 6px; min-width: 280px;
     z-index: 40;
   }
-  .math-ac .head { font-size: 9px; color: #8B919A; padding: 6px 10px 8px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
+  .math-ac .head { font-size: 9px; color: var(--color-text-faint); padding: 6px 10px 8px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; }
   .math-ac .item { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 6px; }
-  .math-ac .item.active { background: #F4EDFF; }
-  .math-ac .item .preview { width: 60px; text-align: center; font-family: "Cambria Math", serif; font-style: italic; color: #1F2328; font-size: 16px; }
+  .math-ac .item.active { background: var(--color-accent-wash); }
+  .math-ac .item .preview { width: 60px; text-align: center; font-family: "Cambria Math", serif; font-style: italic; color: var(--color-text); font-size: 16px; }
   .math-ac .item .code { flex: 1; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; color: #5E27F0; }
-  .math-ac .item .desc { font-size: 10px; color: #6E7681; }
-  .math-ac .foot { padding: 6px 10px 4px; font-size: 9px; color: #8B919A; border-top: 1px solid #E5E7EB; margin-top: 4px; }
+  .math-ac .item .desc { font-size: 10px; color: var(--color-text-muted); }
+  .math-ac .foot { padding: 6px 10px 4px; font-size: 9px; color: var(--color-text-faint); border-top: 1px solid #E5E7EB; margin-top: 4px; }
   .math-ac .foot kbd { background: #F1F3F5; border: 1px solid #D1D5DB; border-bottom-width: 2px; padding: 1px 5px; border-radius: 3px; font-family: ui-monospace, monospace; font-size: 9px; }
 
   /* Math palette popover */
   .math-palette {
     position: absolute;
-    background: #FFF; border: 1.5px solid #5E27F0; border-radius: 12px;
+    background: var(--color-surface); border: 1.5px solid #5E27F0; border-radius: 12px;
     box-shadow: 0 16px 40px rgba(94, 39, 240, 0.2);
     width: 420px; padding: 12px;
     z-index: 40;
   }
-  .math-palette .ptabs { display: flex; gap: 4px; border-bottom: 1px solid #E5E7EB; padding-bottom: 8px; margin-bottom: 10px; overflow-x: auto; }
-  .math-palette .ptab { padding: 5px 10px; font-size: 10px; color: #6E7681; border-radius: 6px; flex-shrink: 0; font-weight: 600; }
+  .math-palette .ptabs { display: flex; gap: 4px; border-bottom: 1px solid var(--color-border); padding-bottom: 8px; margin-bottom: 10px; overflow-x: auto; }
+  .math-palette .ptab { padding: 5px 10px; font-size: 10px; color: var(--color-text-muted); border-radius: 6px; flex-shrink: 0; font-weight: 600; }
   .math-palette .ptab.active { background: #5E27F0; color: #FFF; }
   .math-palette .pgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
   .math-palette .pitem {
     aspect-ratio: 1;
-    border: 1px solid #E5E7EB; border-radius: 8px;
+    border: 1px solid var(--color-border); border-radius: 8px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 2px; background: #FFF;
+    gap: 2px; background: var(--color-surface);
     font-family: "Cambria Math", serif; font-style: italic;
-    font-size: 16px; color: #1F2328;
+    font-size: 16px; color: var(--color-text);
     position: relative;
   }
-  .math-palette .pitem:hover { border-color: #5E27F0; background: #F4EDFF; }
-  .math-palette .pitem .lbl { font-family: -apple-system, sans-serif; font-style: normal; font-size: 8px; color: #6E7681; font-weight: 600; }
-  .math-palette .pitem.hover { border-color: #5E27F0; background: #F4EDFF; }
+  .math-palette .pitem:hover { border-color: #5E27F0; background: var(--color-accent-wash); }
+  .math-palette .pitem .lbl { font-family: -apple-system, sans-serif; font-style: normal; font-size: 8px; color: var(--color-text-muted); font-weight: 600; }
+  .math-palette .pitem.hover { border-color: #5E27F0; background: var(--color-accent-wash); }
   .math-palette .ptip {
     position: absolute; top: -38px; left: 50%; transform: translateX(-50%);
     background: #1F2328; color: #FFF;
@@ -281,7 +318,7 @@
   }
   .math-palette .pfoot {
     margin-top: 10px; padding-top: 8px; border-top: 1px solid #E5E7EB;
-    font-size: 10px; color: #6E7681;
+    font-size: 10px; color: var(--color-text-muted);
     display: flex; gap: 12px; align-items: center;
   }
   .math-palette .pfoot b { color: #5E27F0; }
@@ -297,51 +334,52 @@
   }
   .shorthand-ghost .kbd {
     font-family: ui-monospace, monospace; font-style: normal; font-size: 9px;
-    background: #FFF; border: 1px solid #5E27F0;
+    background: var(--color-surface); border: 1px solid #5E27F0;
     color: #5E27F0; padding: 1px 4px; border-radius: 3px;
   }
 
-  .slack-actions { padding: 6px 6px; border-top: 1px solid #E5E7EB; display: flex; align-items: center; gap: 1px; background: #FFF; }
+  .slack-actions { padding: 6px 6px; border-top: 1px solid #E5E7EB; display: flex; align-items: center; gap: 1px; background: var(--color-surface); }
   .slack-actions .abtn { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #4B5563; font-size: 14px; background: transparent; }
   .slack-actions .abtn:hover { background: #F1F3F5; }
   .slack-actions .abtn.plus { border: 1px solid #C7CACF; color: #4B5563; width: 30px; height: 30px; border-radius: 6px; margin-right: 4px; font-size: 16px; }
   .slack-actions .abtn.aa { font-weight: 800; font-size: 11px; letter-spacing: -0.5px; }
   .slack-actions .spacer { flex: 1; }
-  .slack-actions .send { display: flex; align-items: stretch; border-radius: 6px; overflow: hidden; margin-left: 6px; }
-  .slack-actions .send .main { height: 30px; padding: 0 12px; background: #007A5A; color: #FFF; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-  .slack-actions .send .arrow { width: 26px; background: #007A5A; color: #FFF; border-left: 1px solid rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 9px; }
-  .slack-actions .send.disabled .main, .slack-actions .send.disabled .arrow { background: #E5E7EB; color: #9CA3AF; }
+  .slack-actions .send {
+    height: 30px; padding: 0 14px;
+    border-radius: 6px; margin-left: 6px;
+    background: #007A5A; color: #FFF;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .slack-actions .send.disabled { background: #E5E7EB; color: #9CA3AF; }
 
   /* ---------- Right panel ---------- */
-  .rp { border-left: 1px solid #E5E7EB; background: #FBFBFC; display: flex; flex-direction: column; overflow: hidden; }
-  .rp-top { height: 56px; padding: 0 18px; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; font-size: 13px; font-weight: 600; }
-  .rp-tabs { display: flex; gap: 4px; padding: 8px 14px; border-bottom: 1px solid #E5E7EB; }
-  .rp-tabs .tab { padding: 6px 10px; font-size: 11px; color: #6E7681; border-radius: 6px; }
-  .rp-tabs .tab.active { background: #1F2328; color: #FFF; font-weight: 600; }
+  .rp { border-left: 1px solid var(--color-border); background: var(--color-surface-subtle); display: flex; flex-direction: column; overflow: hidden; }
+  .rp-top { height: 56px; padding: 0 18px; border-bottom: 1px solid var(--color-border); display: flex; align-items: center; font-size: 13px; font-weight: 600; }
   .rp-content { padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
-  .rp-item { border: 1px solid #E5E7EB; border-radius: 8px; padding: 10px; background: #FFF; display: flex; flex-direction: column; gap: 4px; }
-  .rp-item .t { font-size: 12px; font-weight: 600; color: #1F2328; }
-  .rp-item .s { font-size: 10px; color: #6E7681; }
-  .rp-item.tip { background: #F4EDFF; border-color: #DCC9FF; }
+  .rp-item { border: 1px solid var(--color-border); border-radius: 8px; padding: 10px; background: var(--color-surface); display: flex; flex-direction: column; gap: 4px; }
+  .rp-item .t { font-size: 12px; font-weight: 600; color: var(--color-text); }
+  .rp-item .s { font-size: 10px; color: var(--color-text-muted); }
+  .rp-item.tip { background: var(--color-accent-wash); border-color: #DCC9FF; }
   .rp-item.tip .t { color: #5E27F0; }
-  .rp-item.tip kbd { background: #FFF; border: 1px solid #DCC9FF; padding: 1px 5px; border-radius: 3px; font-family: ui-monospace, monospace; font-size: 9px; color: #5E27F0; }
+  .rp-item.tip kbd { background: var(--color-surface); border: 1px solid #DCC9FF; padding: 1px 5px; border-radius: 3px; font-family: ui-monospace, monospace; font-size: 9px; color: #5E27F0; }
 
   /* ---------- Rendered math block (sent message) ---------- */
   .math-block {
     margin: 10px 0 4px;
     padding: 14px 18px;
-    background: #FFF;
-    border: 1px solid #E5E7EB;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 8px;
     text-align: center;
     font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
     font-style: italic;
     font-size: 20px;
-    color: #1F2328;
+    color: var(--color-text);
   }
   .math-inline {
     font-family: "Cambria Math", serif; font-style: italic;
-    color: #1F2328;
+    color: var(--color-text);
   }
 
   /* ---------- DnD overlay ---------- */
@@ -362,7 +400,7 @@
     display: flex; align-items: center; justify-content: center; font-size: 32px;
   }
   .dnd-overlay .lbl { font-size: 16px; font-weight: 700; color: #5E27F0; }
-  .dnd-overlay .sub { font-size: 12px; color: #6E7681; }
+  .dnd-overlay .sub { font-size: 12px; color: var(--color-text-muted); }
   .ghost-file {
     position: absolute; top: 220px; right: 80px;
     transform: rotate(-6deg);
@@ -420,8 +458,8 @@
     position: absolute;
     top: -14px; right: 12px;
     display: inline-flex; align-items: center;
-    background: #FFF;
-    border: 1px solid #E5E7EB;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 10px;
     box-shadow: 0 6px 18px rgba(0,0,0,0.10);
     padding: 2px;
@@ -435,11 +473,12 @@
   }
   .msg-toolbar .tb.check { color: #16A34A; font-weight: 700; }
   .msg-toolbar .tb.reply-thread { color: #5E27F0; }
+  .msg-toolbar .tb.bookmark { color: var(--color-accent); }
 
   /* ---------- File card (sent) ---------- */
   .file-card {
-    border: 1px solid #E5E7EB; border-radius: 10px;
-    padding: 10px 12px; background: #FFF;
+    border: 1px solid var(--color-border); border-radius: 10px;
+    padding: 10px 12px; background: var(--color-surface);
     display: flex; align-items: center; gap: 12px;
     width: 320px;
     margin-top: 4px;
@@ -451,11 +490,11 @@
     font-size: 11px; font-weight: 800;
   }
   .file-card .meta { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-  .file-card .nm { font-size: 12px; font-weight: 600; color: #1F2328; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .file-card .sz { font-size: 10px; color: #6E7681; }
+  .file-card .nm { font-size: 12px; font-weight: 600; color: var(--color-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file-card .sz { font-size: 10px; color: var(--color-text-muted); }
   .file-card .dl { width: 30px; height: 30px; border: 1px solid #D1D5DB; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #4B5563; font-size: 13px; }
 
-  .caption { font-size: 12px; color: #1F2328; padding: 6px 4px; }
+  .caption { font-size: 12px; color: var(--color-text); padding: 6px 4px; }
 
 </style>
 </head>
@@ -481,7 +520,7 @@
     <div class="item"><div class="swatch" style="background:#E5E7EB; border-color:#9CA3AF;"></div>첨부 인라인 (Slack 식)</div>
   </div>
   <div style="margin-top:10px; font-size:11px; color:#6E7681; line-height:1.7;">
-    • 기준 해상도: <b>1280px</b>. 슬랙-스타일 composer (멘션 제외, ∑ 수식 추가) 를 그대로 재사용.
+    • 기준 해상도: <b>1280px</b>. 슬랙-스타일 composer 에 ∑ 수식 입력을 추가한 상태를 그대로 재사용.
     <br/>• <b>수식 트리거 4종</b>: <code style="background:#EEF2FF;color:#1E40AF;padding:1px 5px;border-radius:4px;">$</code> 입력 · <code style="background:#EEF2FF;color:#1E40AF;padding:1px 5px;border-radius:4px;">$$</code> · 툴바 ∑ · <code style="background:#EEF2FF;color:#1E40AF;padding:1px 5px;border-radius:4px;">⌘/Ctrl + M</code>
     <br/>• <b>첨부 트리거 3종</b>: 드래그 앤 드롭 · 액션 패널 📎🖼️ · 클립보드 붙여넣기
   </div>
@@ -516,8 +555,9 @@
         <div class="chat-top">
           <div class="av online"></div>
           <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+          <div class="tools"><div class="t">≡ 메뉴</div></div>
         </div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="day-sep">2026년 2월 7일 (토)</div>
           <div class="msg-row"><div class="av"></div><div class="stack">
@@ -565,7 +605,7 @@
               <div class="abtn">🎙️</div>
               <div class="abtn">⋯</div>
               <div class="spacer"></div>
-              <div class="send"><div class="main">전송</div><div class="arrow">▾</div></div>
+              <div class="send">전송</div>
             </div>
           </div>
         </div>
@@ -593,14 +633,14 @@
   </div>
 
   <!-- ============================================================
-       Screen 2 — [C] LaTeX 자동완성 popup
+       Screen 2 — [C] LaTeX 추천 popup
   ============================================================= -->
   <div class="screen">
     <div class="screen-label">
       <div class="num">02</div>
       <div class="step">수식 #2</div>
       <div class="who consultant">컨설턴트</div>
-      <div class="title">LaTeX 자동완성 — <code>\f</code> 입력 → 추천 popup</div>
+      <div class="title">LaTeX 추천 — <code>\f</code> 입력 → 추천 popup</div>
     </div>
     <div class="frame">
       <aside class="sb">
@@ -617,8 +657,9 @@
         <div class="chat-top">
           <div class="av online"></div>
           <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+          <div class="tools"><div class="t">≡ 메뉴</div></div>
         </div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="msg-row"><div class="av"></div><div class="stack">
             <div class="who-name">민수 · 오후 3:12</div>
@@ -653,7 +694,7 @@
 
               <!-- Autocomplete popup -->
               <div class="math-ac" style="left: 90px; top: 28px;">
-                <div class="head">LaTeX 자동완성 — <code style="background:#F4EDFF; color:#5E27F0; padding:1px 4px; border-radius:3px;">\f</code> 로 시작</div>
+                <div class="head">LaTeX 추천 — <code style="background:#F4EDFF; color:#5E27F0; padding:1px 4px; border-radius:3px;">\f</code> 로 시작</div>
                 <div class="item active">
                   <div class="preview" style="font-size:18px;">a&frasl;b</div>
                   <div>
@@ -683,7 +724,7 @@
             <div class="math-preview">
               <div class="ico">∑</div>
               <div class="lbl">Live Preview</div>
-              <div class="empty">자동완성을 선택하면 여기에 결과가 표시돼요</div>
+              <div class="empty">추천 항목을 선택하면 여기에 결과가 표시돼요</div>
             </div>
             <div class="slack-actions">
               <div class="abtn plus">+</div>
@@ -694,14 +735,14 @@
               <div class="abtn">🎙️</div>
               <div class="abtn">⋯</div>
               <div class="spacer"></div>
-              <div class="send"><div class="main">전송</div><div class="arrow">▾</div></div>
+              <div class="send">전송</div>
             </div>
           </div>
         </div>
       </section>
 
       <aside class="rp">
-        <div class="rp-top">자동완성</div>
+        <div class="rp-top">수식 추천</div>
         <div class="rp-content">
           <div class="rp-item tip">
             <div class="t">⌨️ LaTeX 익숙한 사용자</div>
@@ -713,12 +754,12 @@
           </div>
           <div class="rp-item">
             <div class="t">📚 학생용 보조</div>
-            <div class="s">자동완성 항목마다 렌더링된 결과 + 코드 + 설명이 함께 표시되어 외울 필요 없어요</div>
+            <div class="s">추천 항목마다 렌더링된 결과 + 코드 + 설명이 함께 표시되어 외울 필요 없어요</div>
           </div>
         </div>
       </aside>
     </div>
-    <div class="desc">수식 영역 안에 <code>\f</code> 까지 치자 caret 옆에 자동완성 popup이 떠 <code>\frac</code>, <code>\forall</code>, <code>\fbox</code> 추천. 항목마다 <b>렌더링된 미리보기 + 코드 + 한국어 설명</b>이 함께 표시되어 LaTeX를 모르는 사용자도 의미를 한눈에 파악할 수 있다.</div>
+    <div class="desc">수식 영역 안에 <code>\f</code> 까지 치자 caret 옆에 수식 추천 popup이 떠 <code>\frac</code>, <code>\forall</code>, <code>\fbox</code> 추천. 항목마다 <b>렌더링된 미리보기 + 코드 + 한국어 설명</b>이 함께 표시되어 LaTeX를 모르는 사용자도 의미를 한눈에 파악할 수 있다.</div>
   </div>
 
   <!-- ============================================================
@@ -745,8 +786,9 @@
         <div class="chat-top">
           <div class="av online"></div>
           <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+          <div class="tools"><div class="t">≡ 메뉴</div></div>
         </div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="msg-row"><div class="av"></div><div class="stack">
             <div class="who-name">민수 · 오후 3:12</div>
@@ -829,7 +871,7 @@
               <div class="abtn">🎙️</div>
               <div class="abtn">⋯</div>
               <div class="spacer"></div>
-              <div class="send"><div class="main">전송</div><div class="arrow">▾</div></div>
+              <div class="send">전송</div>
             </div>
           </div>
         </div>
@@ -880,8 +922,9 @@
         <div class="chat-top">
           <div class="av online"></div>
           <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+          <div class="tools"><div class="t">≡ 메뉴</div></div>
         </div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="msg-row"><div class="av"></div><div class="stack">
             <div class="who-name">민수 · 오후 3:12</div>
@@ -933,7 +976,7 @@
               <div class="abtn">🎙️</div>
               <div class="abtn">⋯</div>
               <div class="spacer"></div>
-              <div class="send"><div class="main">전송</div><div class="arrow">▾</div></div>
+              <div class="send">전송</div>
             </div>
           </div>
         </div>
@@ -987,15 +1030,16 @@
         <div class="chat-top">
           <div class="av online"></div>
           <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+          <div class="tools"><div class="t">≡ 메뉴</div></div>
         </div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="msg-row"><div class="av"></div><div class="stack">
             <div class="who-name">민수 · 오후 3:12</div>
             <div class="bubble">선생님, 적분 문제 잘 모르겠어요... 정규분포 적분이요!</div>
           </div></div>
 
-          <div class="msg-row right"><div class="stack">
+          <div class="msg-row right"><div class="stack" style="position:relative;">
             <div class="bubble" style="max-width:380px;">
               다음 풀이 같이 보자! 표준편차 공식부터:
               <div class="math-block" style="background:#FFFAE0; border-color:#F0E2A8;">
@@ -1007,6 +1051,13 @@
               <div class="math-block" style="background:#FFFAE0; border-color:#F0E2A8;">
                 ∫<sub style="font-size:11px;">−∞</sub><sup style="font-size:11px;">+∞</sup> e<sup style="font-size:11px;">−x²</sup> dx = √π
               </div>
+            </div>
+            <div class="msg-toolbar">
+              <div class="tb">😀+</div>
+              <div class="tb check">✓</div>
+              <div class="tb reply-thread">💬</div>
+              <div class="tb bookmark">🔖</div>
+              <div class="tb">⋯</div>
             </div>
             <div class="rxn-chip">✓ 1</div><div class="meta-line">오후 3:18</div>
           </div></div>
@@ -1045,7 +1096,7 @@
               <div class="abtn">🎙️</div>
               <div class="abtn">⋯</div>
               <div class="spacer"></div>
-              <div class="send disabled"><div class="main">전송</div><div class="arrow">▾</div></div>
+              <div class="send disabled">전송</div>
             </div>
           </div>
         </div>
@@ -1096,8 +1147,9 @@
         <div class="chat-top">
           <div class="av online"></div>
           <div class="who"><div class="name">Chloe 컨설턴트</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+          <div class="tools"><div class="t">≡ 메뉴</div></div>
         </div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages" style="opacity:0.5;">
           <div class="msg-row"><div class="av"></div><div class="stack">
             <div class="who-name">Chloe · 오후 3:18</div>
@@ -1134,7 +1186,7 @@
               <div class="abtn plus">+</div><div class="abtn aa">Aa</div>
               <div class="abtn">😀</div><div class="abtn">📎</div><div class="abtn">🎥</div><div class="abtn">🎙️</div><div class="abtn">⋯</div>
               <div class="spacer"></div>
-              <div class="send disabled"><div class="main">전송</div><div class="arrow">▾</div></div>
+              <div class="send disabled">전송</div>
             </div>
           </div>
         </div>
@@ -1153,7 +1205,7 @@
           </div>
           <div class="rp-item">
             <div class="t">📋 3. 클립보드</div>
-            <div class="s">이미지 캡쳐 후 ⌘V 로 바로 붙여넣기 가능</div>
+            <div class="s">스크린샷 이미지를 ⌘V 로 바로 붙여넣기 가능</div>
           </div>
         </div>
       </aside>
@@ -1184,8 +1236,9 @@
         <div class="chat-top">
           <div class="av online"></div>
           <div class="who"><div class="name">Chloe 컨설턴트</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+          <div class="tools"><div class="t">≡ 메뉴</div></div>
         </div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="msg-row"><div class="av"></div><div class="stack">
             <div class="who-name">Chloe · 오후 3:18</div>
@@ -1233,7 +1286,7 @@
               <div class="abtn plus">+</div><div class="abtn aa">Aa</div>
               <div class="abtn">😀</div><div class="abtn">📎</div><div class="abtn">🎥</div><div class="abtn">🎙️</div><div class="abtn">⋯</div>
               <div class="spacer"></div>
-              <div class="send"><div class="main">전송</div><div class="arrow">▾</div></div>
+              <div class="send">전송</div>
             </div>
           </div>
         </div>
@@ -1285,8 +1338,9 @@
         <div class="chat-top">
           <div class="av online"></div>
           <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+          <div class="tools"><div class="t">≡ 메뉴</div></div>
         </div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="msg-row right"><div class="stack">
             <div class="bubble">다음 풀이 같이 보자!</div>
@@ -1331,7 +1385,7 @@
               <div class="abtn plus">+</div><div class="abtn aa">Aa</div>
               <div class="abtn">😀</div><div class="abtn">📎</div><div class="abtn">🎥</div><div class="abtn">🎙️</div><div class="abtn">⋯</div>
               <div class="spacer"></div>
-              <div class="send disabled"><div class="main">전송</div><div class="arrow">▾</div></div>
+              <div class="send disabled">전송</div>
             </div>
           </div>
         </div>
@@ -1350,7 +1404,7 @@
           </div>
           <div class="rp-item">
             <div class="t">💬 본문 + 첨부 = 한 메시지</div>
-            <div class="s">텍스트 → 이미지 인라인 → 파일 카드 순. 자료실 (§3.15 우측 패널 탭) 에도 자동 누적</div>
+            <div class="s">텍스트 → 이미지 인라인 → 파일 카드 순. 자료실 (§3.15 메인 영역 상단 탭) 에도 자동 누적</div>
           </div>
         </div>
       </aside>
@@ -1382,8 +1436,9 @@
         <div class="chat-top">
           <div class="av online"></div>
           <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+          <div class="tools"><div class="t">≡ 메뉴</div></div>
         </div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="msg-row right"><div class="stack">
             <div class="bubble">오늘 수업 정리해서 사진으로 보내볼래?</div>
@@ -1432,7 +1487,7 @@
               <div class="abtn plus">+</div><div class="abtn aa">Aa</div>
               <div class="abtn">😀</div><div class="abtn">📎</div><div class="abtn">🎥</div><div class="abtn">🎙️</div><div class="abtn">⋯</div>
               <div class="spacer"></div>
-              <div class="send disabled"><div class="main">전송</div><div class="arrow">▾</div></div>
+              <div class="send disabled">전송</div>
             </div>
           </div>
         </div>

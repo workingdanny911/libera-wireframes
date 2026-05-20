@@ -5,16 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>채팅 UI 와이어프레임 — video-lesson-booking (Desktop+Tablet)</title>
 <style>
+  :root {
+    --color-bg-page: #F4F5F7;
+    --color-surface: #FFFFFF;
+    --color-surface-subtle: #FBFBFC;
+    --color-text: #1F2328;
+    --color-text-muted: #6E7681;
+    --color-text-faint: #8B919A;
+    --color-border: #E5E7EB;
+    --color-border-strong: #D1D5DB;
+    --color-primary: #2563EB;
+    --color-accent: #5E27F0;
+    --color-accent-soft: #EEE7FF;
+    --color-accent-wash: #F4EDFF;
+    --color-success: #16A34A;
+    --color-success-soft: #ECFDF5;
+    --color-warning: #B45309;
+    --color-warning-soft: #FEF3C7;
+    --color-danger: #EF4444;
+    --color-danger-soft: #FEE2E2;
+    --space-page-x: 32px;
+    --space-page-top: 48px;
+    --space-screen-gap: 56px;
+    --frame-width: 1280px;
+    --frame-height: 760px;
+    --sidebar-width: 260px;
+    --right-panel-width: 380px;
+    --radius-frame: 14px;
+    --radius-card: 8px;
+    --radius-composer: 10px;
+    --shadow-frame: 0 6px 18px rgba(0,0,0,0.05);
+    --shadow-popover: 0 6px 18px rgba(0,0,0,0.10);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     padding: 48px 32px 96px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    background: #F4F5F7;
-    color: #1F2328;
+    font-family: var(--font-sans);
+    background: var(--color-bg-page);
+    color: var(--color-text);
   }
   h1 { font-size: 24px; margin: 0 0 6px; font-weight: 700; }
-  .subtitle { font-size: 13px; color: #6E7681; margin: 0 0 32px; }
+  .subtitle { font-size: 13px; color: var(--color-text-muted); margin: 0 0 32px; }
   .page-meta {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 4px 10px; border-radius: 12px;
@@ -29,11 +62,11 @@
     padding: 16px 20px;
     border: 1px dashed #6E7681;
     border-radius: 12px;
-    background: #FFF;
+    background: var(--color-surface);
     font-size: 12px; color: #444; line-height: 1.7;
     max-width: 1280px;
   }
-  .legend b { color: #1F2328; }
+  .legend b { color: var(--color-text); }
   .legend .row { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
   .legend .item { display: flex; align-items: center; gap: 6px; }
   .legend .swatch { width: 18px; height: 12px; border-radius: 3px; border: 1px solid #1F2328; }
@@ -58,7 +91,7 @@
     color: #B45309; font-size: 11px; font-weight: 700;
     background: #FEF3C7; padding: 4px 10px; border-radius: 12px;
   }
-  .screen-label .title { font-size: 15px; font-weight: 600; color: #1F2328; }
+  .screen-label .title { font-size: 15px; font-weight: 600; color: var(--color-text); }
   .screen-label .who {
     font-size: 11px; color: #FFF;
     padding: 4px 8px; border-radius: 10px; font-weight: 600;
@@ -67,7 +100,7 @@
   .who.student { background: #16A34A; }
   .who.both { background: linear-gradient(90deg,#2563EB 0%,#2563EB 50%,#16A34A 50%,#16A34A 100%); }
   .desc {
-    font-size: 12px; color: #6E7681;
+    font-size: 12px; color: var(--color-text-muted);
     margin: 10px 0 0; line-height: 1.6;
     max-width: 1280px;
   }
@@ -76,8 +109,8 @@
     width: 100%;
     max-width: 1280px;
     height: 760px;
-    background: #FFFFFF;
-    border: 1.5px solid #1F2328;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-text);
     border-radius: 14px;
     overflow: hidden;
     display: grid;
@@ -90,15 +123,15 @@
 
   /* ---------- Left sidebar ---------- */
   .sb {
-    border-right: 1px solid #E5E7EB;
-    background: #FBFBFC;
+    border-right: 1px solid var(--color-border);
+    background: var(--color-surface-subtle);
     display: flex; flex-direction: column;
     overflow: hidden;
   }
   .sb-brand {
     height: 56px; padding: 0 16px;
     display: flex; align-items: center; gap: 8px;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid var(--color-border);
     font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
   }
   .sb-brand .logo {
@@ -110,7 +143,7 @@
   .sb-section {
     padding: 14px 16px 6px;
     font-size: 10px; font-weight: 700;
-    color: #8B919A; letter-spacing: 0.8px;
+    color: var(--color-text-faint); letter-spacing: 0.8px;
     text-transform: uppercase;
   }
   .sb-list { padding: 4px 8px 16px; flex: 1; overflow-y: auto; }
@@ -129,8 +162,8 @@
     background: #16A34A; border: 2px solid #FBFBFC;
   }
   .sb-list .item .info { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
-  .sb-list .item .nm { font-size: 12px; font-weight: 600; color: #1F2328; }
-  .sb-list .item .last { font-size: 10px; color: #8B919A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sb-list .item .nm { font-size: 12px; font-weight: 600; color: var(--color-text); }
+  .sb-list .item .last { font-size: 10px; color: var(--color-text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sb-list .item.active { background: #1F2328; }
   .sb-list .item.active .nm { color: #FFF; }
   .sb-list .item.active .last { color: #C0C4CB; }
@@ -141,12 +174,12 @@
   }
 
   /* ---------- Center: Chat ---------- */
-  .chat { display: flex; flex-direction: column; min-width: 0; background: #FFF; }
+  .chat { display: flex; flex-direction: column; min-width: 0; background: var(--color-surface); }
   .chat-top {
     height: 56px; padding: 0 18px;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid var(--color-border);
     display: flex; align-items: center; gap: 12px;
-    background: #FFF;
+    background: var(--color-surface);
     flex-shrink: 0;
   }
   .chat-top .av {
@@ -160,36 +193,39 @@
   }
   .chat-top .who { display: flex; flex-direction: column; }
   .chat-top .who .name { font-size: 14px; font-weight: 600; }
-  .chat-top .who .status { font-size: 11px; color: #6E7681; }
+  .chat-top .who .status { font-size: 11px; color: var(--color-text-muted); }
   .chat-top .tools { margin-left: auto; display: flex; gap: 8px; }
   .chat-top .tools .t {
     height: 32px; padding: 0 10px;
     border: 1px solid #D1D5DB; border-radius: 8px;
     display: flex; align-items: center; gap: 6px;
-    font-size: 11px; color: #4B5563; background: #FFF;
+    font-size: 11px; color: #4B5563; background: var(--color-surface);
   }
 
   /* ---------- Maintab bar (메인 영역 상단 탭 — §3.8.7 / §3.15) ---------- */
   .maintab-bar {
     display: flex; align-items: stretch;
     height: 38px;
-    border-bottom: 1px solid #E5E7EB;
-    background: #FBFBFC;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface-subtle);
     padding: 0 18px;
     flex-shrink: 0;
+    overflow-x: auto;
   }
   .maintab-bar .tab {
     display: flex; align-items: center; gap: 6px;
     padding: 0 14px;
-    font-size: 12px; color: #6E7681;
+    font-size: 12px; color: var(--color-text-muted);
     border-bottom: 2px solid transparent;
     margin-bottom: -1px;
     cursor: pointer;
+    white-space: nowrap;
+    flex: 0 0 auto;
   }
   .maintab-bar .tab.active {
-    color: #1F2328; font-weight: 700;
-    border-bottom-color: #1F2328;
-    background: #FFF;
+    color: var(--color-text); font-weight: 700;
+    border-bottom-color: var(--color-text);
+    background: var(--color-surface);
   }
   .maintab-bar .tab .ic { font-size: 13px; }
 
@@ -251,13 +287,13 @@
     padding: 18px 24px;
     display: flex; flex-direction: column;
     gap: 14px;
-    background: #FFF;
+    background: var(--color-surface);
     position: relative;
   }
   .day-sep {
     align-self: center;
-    font-size: 10px; color: #8B919A;
-    padding: 2px 12px; background: #F4F5F7; border-radius: 10px;
+    font-size: 10px; color: var(--color-text-faint);
+    padding: 2px 12px; background: var(--color-bg-page); border-radius: 10px;
     margin: 4px 0;
   }
   .msg-row { display: flex; align-items: flex-start; gap: 10px; position: relative; }
@@ -268,16 +304,36 @@
   }
   .msg-row .stack { display: flex; flex-direction: column; max-width: 60%; gap: 4px; }
   .msg-row.right .stack { align-items: flex-start; }
-  .msg-row .who-name { font-size: 11px; color: #6E7681; padding-left: 4px; }
+  .msg-row .who-name { font-size: 11px; color: var(--color-text-muted); padding-left: 4px; }
   .bubble {
     background: transparent;
     padding: 0;
     border-radius: 0;
     font-size: 13px; line-height: 1.55;
-    color: #1F2328;
+    color: var(--color-text);
     max-width: 620px;
     position: relative;
   }
+  .msg-action-bar {
+    position: absolute;
+    top: -18px; right: 8px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 8px;
+    padding: 2px;
+    display: flex; gap: 2px;
+    z-index: 10;
+    box-shadow: var(--shadow-popover);
+  }
+  .msg-action-bar .ab {
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 6px;
+    font-size: 13px; color: #4B5563;
+    background: var(--color-surface);
+  }
+  .msg-action-bar .ab.active { background: var(--color-bg-page); color: var(--color-text); }
+  .msg-action-bar .ab.bookmark { color: var(--color-accent); }
   .msg-row.right .bubble {
     background: transparent;
     border-radius: 0;
@@ -289,10 +345,10 @@
   }
   .meta-line {
     display: flex; gap: 8px; align-items: center;
-    font-size: 10px; color: #8B919A;
+    font-size: 10px; color: var(--color-text-faint);
     padding: 0 4px;
   }
-  /* ---------- BlockKit card — common (설문 + 화상수업) ---------- */
+  /* ---------- BlockKit card — common (화상수업) ---------- */
   /* spec §2 용어집: BlockKit 메시지 = 외곽선 박스 없음, 좌측 thin bar + 본문 블럭 */
   .bk-card {
     display: flex;
@@ -312,10 +368,10 @@
     padding: 2px 0;
     min-width: 0;
   }
-  /* thin bar 색 토큰 — §3.16.3 (설문) + §3.8.3 (화상수업) */
-  .bar.wait        { background: #2563EB; }   /* 설문 대기 (파랑) */
-  .bar.replied     { background: #16A34A; }   /* 설문 응답 있음 (초록) */
-  .bar.closed      { background: #9CA3AF; }   /* 설문 종료 / 화상수업 예약·종료 (회색) */
+  /* thin bar 색 토큰 — §3.8.3 (화상수업) */
+  .bar.wait        { background: #2563EB; }   /* 조율중 (파랑) */
+  .bar.replied     { background: #16A34A; }   /* 답글 있음 (초록) */
+  .bar.closed      { background: #9CA3AF; }   /* 화상수업 예약·종료 (회색) */
   .bar.warn-soft   { background: #FBBF24; }   /* 화상수업 임박 T-15m */
   .bar.warn-strong { background: #F59E0B; }   /* 화상수업 임박 T-5m */
   .bar.live        { background: #EF4444; }   /* 화상수업 진행 중 */
@@ -328,7 +384,7 @@
   /* BlockKit card header */
   .bk-card .bk-header {
     display: flex; align-items: center; gap: 8px;
-    font-size: 13px; font-weight: 700; color: #1F2328;
+    font-size: 13px; font-weight: 700; color: var(--color-text);
   }
   .bk-card .bk-header .ic { font-size: 15px; }
   .bk-card .bk-header .badge {
@@ -349,7 +405,7 @@
 
   /* BlockKit body 텍스트 */
   .bk-card .bk-body {
-    font-size: 13px; line-height: 1.5; color: #1F2328;
+    font-size: 13px; line-height: 1.5; color: var(--color-text);
   }
   .bk-card .bk-meta {
     font-size: 12px; color: #4B5563;
@@ -365,46 +421,6 @@
   }
   .bk-card .bk-meta .att.ok { color: #166534; }
 
-  /* BlockKit interactive — 라디오 슬롯 */
-  .bk-slot {
-    display: flex; align-items: center; gap: 10px;
-    padding: 8px 10px;
-    border: 1px solid #E5E7EB; border-radius: 8px;
-    background: #FFF;
-    font-size: 12px; color: #1F2328;
-  }
-  .bk-slot .radio {
-    width: 14px; height: 14px; border-radius: 50%;
-    border: 2px solid #C7CACF; flex-shrink: 0;
-    position: relative;
-  }
-  .bk-slot.selected .radio {
-    border-color: #16A34A;
-  }
-  .bk-slot.selected .radio::after {
-    content: ""; position: absolute;
-    inset: 2px; border-radius: 50%;
-    background: #16A34A;
-  }
-  .bk-slot.hover {
-    background: #F9FAFB;
-    border-color: #C7CACF;
-  }
-  .bk-slot .label { flex: 1; }
-  .bk-slot .pickbtn {
-    display: inline-flex; align-items: center; gap: 4px;
-    padding: 4px 10px;
-    border: 1px solid #2563EB;
-    background: #EFF6FF;
-    color: #1E40AF;
-    border-radius: 12px;
-    font-size: 11px; font-weight: 700;
-  }
-  .bk-slots-more {
-    font-size: 11px; color: #6E7681;
-    padding: 4px 4px;
-  }
-
   /* BlockKit divider */
   .bk-divider {
     height: 1px;
@@ -415,12 +431,12 @@
   /* BlockKit action row */
   .bk-footer {
     display: flex; align-items: center; gap: 12px;
-    font-size: 11px; color: #6E7681;
+    font-size: 11px; color: var(--color-text-muted);
   }
   .bk-footer .cnt {
     display: inline-flex; align-items: center; gap: 4px;
   }
-  .bk-footer .cnt:hover { color: #1F2328; }
+  .bk-footer .cnt:hover { color: var(--color-text); }
   .bk-footer .cta {
     margin-left: auto;
     padding: 4px 12px; border-radius: 14px;
@@ -429,26 +445,39 @@
     display: inline-flex; align-items: center; gap: 4px;
   }
   .bk-footer .cta.outline {
-    background: #FFF;
+    background: var(--color-surface);
     border: 1px solid #1F2328;
-    color: #1F2328;
+    color: var(--color-text);
   }
   .bk-footer .cta.live {
     background: #DC2626; color: #FFF;
   }
+  .thread-summary {
+    display: inline-flex; align-items: center; gap: 6px;
+    width: fit-content;
+    margin-top: 2px;
+    padding: 3px 8px;
+    border: 1px solid #D8DEE8;
+    border-radius: 12px;
+    background: #F8FAFC;
+    color: #2563EB;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .thread-summary .meta { color: var(--color-text-faint); font-weight: 600; }
 
   /* msg-row 안에 BlockKit 카드를 담는 wrapper */
   .msg-row .bk-stack {
     display: flex; flex-direction: column; gap: 4px;
     max-width: 560px;
   }
-  .msg-row .bk-stack .who-name { font-size: 11px; color: #6E7681; padding-left: 4px; }
+  .msg-row .bk-stack .who-name { font-size: 11px; color: var(--color-text-muted); padding-left: 4px; }
 
   /* ---------- Input bar (메인 composer) ---------- */
   .input {
     padding: 12px 18px 16px;
     border-top: 1px solid #E5E7EB;
-    background: #FFF;
+    background: var(--color-surface);
     display: flex; flex-direction: column; gap: 8px;
     flex-shrink: 0;
     position: relative;
@@ -458,16 +487,16 @@
     width: 36px; height: 36px;
     border: 1px solid #C7CACF; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    background: #FFF; color: #4B5563; font-size: 18px; flex-shrink: 0;
+    background: var(--color-surface); color: #4B5563; font-size: 18px; flex-shrink: 0;
   }
   .input .plus.active {
     background: #1F2328; color: #FFF;
-    border-color: #1F2328;
+    border-color: var(--color-text);
   }
   .input .field {
     flex: 1; height: 40px;
     border: 1px solid #C7CACF; border-radius: 20px;
-    background: #FFF; display: flex; align-items: center;
+    background: var(--color-surface); display: flex; align-items: center;
     padding: 0 16px; font-size: 13px; color: #9CA3AF;
   }
   .input .send {
@@ -477,13 +506,55 @@
     font-size: 13px; font-weight: 600;
     display: flex; align-items: center; flex-shrink: 0;
   }
+  .composer-meta {
+    border: 1px solid #D8DEE8;
+    border-left: 4px solid #2563EB;
+    border-radius: 8px;
+    background: #F8FAFC;
+    padding: 8px 10px;
+    display: flex; align-items: center; gap: 10px;
+    min-width: 0;
+  }
+  .composer-meta .ic {
+    width: 26px; height: 26px; border-radius: 7px;
+    background: #2563EB; color: #FFF;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; flex-shrink: 0;
+  }
+  .composer-meta .meta-main {
+    flex: 1; min-width: 0;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .composer-meta .title {
+    font-size: 12px; font-weight: 700; color: var(--color-text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .composer-meta .sub {
+    font-size: 10px; color: var(--color-text-muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .composer-meta .meta-action {
+    font-size: 11px; font-weight: 700;
+    color: #2563EB;
+    padding: 4px 6px;
+    border-radius: 6px;
+    background: #EFF6FF;
+    flex-shrink: 0;
+  }
+  .composer-meta .clear {
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 1px solid #C7CACF;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+  }
 
-  /* ---------- Action Panel (§3.3 / D2.14) — `[+]` 슬라이드업 ---------- */
+  /* ---------- Action Panel (§3.3) — `[+]` 슬라이드업 ---------- */
   .action-panel {
     position: absolute;
     left: 18px; right: 18px;
     bottom: 76px;
-    background: #FFF;
+    background: var(--color-surface);
     border: 1px solid #1F2328;
     border-radius: 12px;
     padding: 14px 16px 12px;
@@ -492,7 +563,7 @@
   }
   .action-panel .ap-section {
     font-size: 10px; font-weight: 700;
-    color: #8B919A; text-transform: uppercase; letter-spacing: 0.6px;
+    color: var(--color-text-faint); text-transform: uppercase; letter-spacing: 0.6px;
     margin-bottom: 8px;
   }
   .action-panel .ap-grid {
@@ -504,23 +575,23 @@
   .action-panel .ap-item {
     display: flex; flex-direction: column; align-items: center; gap: 6px;
     padding: 10px 6px;
-    border: 1px solid #E5E7EB; border-radius: 10px;
-    background: #FBFBFC;
-    font-size: 11px; color: #1F2328;
+    border: 1px solid var(--color-border); border-radius: 10px;
+    background: var(--color-surface-subtle);
+    font-size: 11px; color: var(--color-text);
     text-align: center;
   }
   .action-panel .ap-item .ic {
     width: 32px; height: 32px; border-radius: 8px;
-    background: #FFF; border: 1px solid #E5E7EB;
+    background: var(--color-surface); border: 1px solid var(--color-border);
     display: flex; align-items: center; justify-content: center;
     font-size: 16px;
   }
   .action-panel .ap-item.hot {
-    background: #F4EDFF; border-color: #C7B6FD;
+    background: var(--color-accent-wash); border-color: #C7B6FD;
     color: #5E27F0;
   }
   .action-panel .ap-item.hot .ic {
-    background: #FFF; border-color: #C7B6FD;
+    background: var(--color-surface); border-color: #C7B6FD;
   }
   .action-panel .ap-divider {
     height: 1px; background: #E5E7EB;
@@ -534,7 +605,7 @@
     display: inline-flex; align-items: center; gap: 4px;
   }
 
-  /* ---------- Modal (공통 — 설문 작성 / 화상수업 등록) ---------- */
+  /* ---------- Modal (화상수업 메타 등록) ---------- */
   .modal-overlay {
     position: absolute; inset: 0;
     background: rgba(15, 23, 42, 0.42);
@@ -544,7 +615,7 @@
   }
   .modal-box {
     width: 520px;
-    background: #FFF;
+    background: var(--color-surface);
     border-radius: 14px;
     border: 1px solid #1F2328;
     box-shadow: 0 20px 40px rgba(0,0,0,0.18);
@@ -555,7 +626,7 @@
   .modal-box.wider { width: 580px; }
   .modal-head {
     padding: 16px 20px 12px;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid var(--color-border);
     display: flex; align-items: center; gap: 8px;
     font-size: 15px; font-weight: 700;
   }
@@ -563,9 +634,9 @@
   .modal-head .close {
     margin-left: auto;
     width: 26px; height: 26px;
-    border: 1px solid #E5E7EB; border-radius: 50%;
+    border: 1px solid var(--color-border); border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    color: #6E7681; font-size: 13px;
+    color: var(--color-text-muted); font-size: 13px;
   }
   .modal-body {
     padding: 16px 20px;
@@ -576,12 +647,12 @@
     padding: 12px 20px;
     border-top: 1px solid #E5E7EB;
     display: flex; align-items: center; gap: 10px;
-    background: #FBFBFC;
+    background: var(--color-surface-subtle);
   }
   .modal-foot .secondary {
     padding: 8px 14px;
     border: 1px solid #C7CACF; border-radius: 18px;
-    background: #FFF;
+    background: var(--color-surface);
     font-size: 12px; color: #4B5563;
   }
   .modal-foot .primary {
@@ -595,7 +666,7 @@
     background: #E5E7EB; color: #9CA3AF;
   }
   .modal-foot .hint {
-    font-size: 10px; color: #8B919A;
+    font-size: 10px; color: var(--color-text-faint);
   }
 
   /* form field */
@@ -614,8 +685,8 @@
     border: 1px solid #C7CACF; border-radius: 8px;
     padding: 0 12px;
     display: flex; align-items: center;
-    font-size: 13px; color: #1F2328;
-    background: #FFF;
+    font-size: 13px; color: var(--color-text);
+    background: var(--color-surface);
   }
   .field-row .input-line.empty { color: #9CA3AF; }
   .field-row .input-line.focused {
@@ -629,7 +700,7 @@
     resize: none;
   }
   .field-row .hint {
-    font-size: 10px; color: #8B919A;
+    font-size: 10px; color: var(--color-text-faint);
     padding: 0 2px;
   }
   .field-row .prefill-tag {
@@ -641,69 +712,47 @@
     margin-left: auto;
   }
 
-  /* ---------- Timeslot row (§3.16.6 atomic) ---------- */
-  .timeslot-row {
+  /* ---------- Time row (§3.8.2) ---------- */
+  .time-row {
     display: flex; align-items: center; gap: 8px;
     padding: 4px 0;
   }
-  .timeslot-row .drag {
+  .time-row .drag {
     width: 18px; height: 32px;
     display: flex; align-items: center; justify-content: center;
     color: #9CA3AF; font-size: 16px;
     cursor: grab; flex-shrink: 0;
   }
-  .timeslot-row .picker {
+  .time-row .picker {
     height: 36px;
     border: 1px solid #C7CACF; border-radius: 8px;
-    background: #FFF;
+    background: var(--color-surface);
     display: flex; align-items: center; gap: 6px;
     padding: 0 10px;
-    font-size: 12px; color: #1F2328;
+    font-size: 12px; color: var(--color-text);
   }
-  .timeslot-row .picker.empty { color: #9CA3AF; }
-  .timeslot-row .picker .ic { font-size: 13px; }
-  .timeslot-row .picker.date  { width: 130px; }
-  .timeslot-row .picker.time  { width: 110px; }
-  .timeslot-row .picker.dur   { width: 92px; }
-  .timeslot-row .x {
+  .time-row .picker.empty { color: #9CA3AF; }
+  .time-row .picker .ic { font-size: 13px; }
+  .time-row .picker.date  { width: 130px; }
+  .time-row .picker.time  { width: 110px; }
+  .time-row .picker.dur   { width: 92px; }
+  .time-row .x {
     width: 26px; height: 26px;
-    border: 1px solid #E5E7EB; border-radius: 50%;
+    border: 1px solid var(--color-border); border-radius: 50%;
     color: #9CA3AF; font-size: 13px;
     display: flex; align-items: center; justify-content: center;
     flex-shrink: 0;
   }
-  .timeslot-row.disabled .drag,
-  .timeslot-row.disabled .x { opacity: 0.3; pointer-events: none; }
-  .add-slot-btn {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 6px 12px;
-    border: 1px dashed #C7CACF; border-radius: 18px;
-    background: #FBFBFC;
-    color: #4B5563;
-    font-size: 11px; font-weight: 600;
-    align-self: flex-start;
-  }
-
-  /* ---------- Inline pickbtn (`이 시간으로 잡기`) ---------- */
-  .pickbtn-inline {
-    display: inline-flex; align-items: center; gap: 4px;
-    padding: 4px 10px;
-    border: 1px solid #2563EB;
-    background: #EFF6FF;
-    color: #1E40AF;
-    border-radius: 12px;
-    font-size: 11px; font-weight: 700;
-    margin-left: auto;
-    flex-shrink: 0;
-  }
+  .time-row.disabled .drag,
+  .time-row.disabled .x { opacity: 0.3; pointer-events: none; }
 
   /* ---------- Detail panel (디테일 ① 우측 패널 — F4 공유) ---------- */
   .detail-panel {
     display: flex; flex-direction: column;
     height: 100%; min-height: 0;
     overflow-y: auto;
-    background: #FBFBFC;
-    border-left: 1px solid #E5E7EB;
+    background: var(--color-surface-subtle);
+    border-left: 1px solid var(--color-border);
     position: relative;
   }
   .detail-panel > .detail-head { position: sticky; top: 0; z-index: 5; flex-shrink: 0; }
@@ -712,30 +761,29 @@
   .detail-panel > .replies-area { flex-shrink: 0; }
   .detail-head {
     padding: 14px 16px;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid var(--color-border);
     background: #F8F9FA;
   }
-  .detail-head.poll-head    { background: #EFF6FF; }
-  .detail-head.lesson-head  { background: #F4EDFF; }
+  .detail-head.lesson-head  { background: var(--color-accent-wash); }
   .detail-head .row1 {
     display: flex; align-items: center; gap: 8px;
-    font-size: 11px; color: #1F2328; font-weight: 700;
+    font-size: 11px; color: var(--color-text); font-weight: 700;
   }
   .detail-head .row1 .ic { font-size: 14px; }
-  .detail-head .row1 .label { color: #1F2328; }
+  .detail-head .row1 .label { color: var(--color-text); }
   .detail-head .row1 .head-actions {
     display: flex; align-items: center; gap: 4px;
     margin-left: auto;
   }
   .detail-head .row1 .head-actions .ba {
     width: 26px; height: 26px; border-radius: 50%;
-    border: 1px solid #E5E7EB; background: #FFF;
-    color: #6E7681; font-size: 13px;
+    border: 1px solid var(--color-border); background: var(--color-surface);
+    color: var(--color-text-muted); font-size: 13px;
     display: flex; align-items: center; justify-content: center;
   }
   .detail-head .context {
     margin-top: 6px;
-    font-size: 11px; color: #6E7681;
+    font-size: 11px; color: var(--color-text-muted);
     display: flex; align-items: center; gap: 6px;
     flex-wrap: wrap;
   }
@@ -743,27 +791,27 @@
   /* parent-card = 디테일 패널 본문의 카드 풀 노출 (BlockKit 카드 그대로) */
   .parent-card {
     padding: 14px 16px;
-    border-bottom: 1px solid #E5E7EB;
-    background: #FFF;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
   }
   .parent-card .who-line {
-    font-size: 11px; color: #6E7681;
+    font-size: 11px; color: var(--color-text-muted);
     margin-bottom: 8px;
     display: flex; align-items: center; gap: 6px;
   }
-  .parent-card .who-line .nm { color: #1F2328; font-weight: 600; }
+  .parent-card .who-line .nm { color: var(--color-text); font-weight: 600; }
 
   /* replies-area */
   .replies-area {
     flex: 1;
     padding: 12px 16px 0;
-    background: #FBFBFC;
+    background: var(--color-surface-subtle);
     display: flex; flex-direction: column; gap: 10px;
     min-height: 0;
   }
   .replies-area .label {
     font-size: 10px; font-weight: 700;
-    color: #8B919A; text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--color-text-faint); text-transform: uppercase; letter-spacing: 0.5px;
     display: flex; align-items: center; gap: 6px;
   }
   .replies-area .label .cnt {
@@ -776,18 +824,18 @@
     padding: 28px 12px;
     border: 1px dashed #E5E7EB;
     border-radius: 8px;
-    background: #FFF;
+    background: var(--color-surface);
   }
   .cmt { display: flex; align-items: flex-start; gap: 8px; }
   .cmt.right { justify-content: flex-start; }
   .cmt .av { width: 24px; height: 24px; border-radius: 50%; background: #D1D5DB; flex-shrink: 0; }
   .cmt .stack { display: flex; flex-direction: column; max-width: 78%; gap: 2px; }
   .cmt.right .stack { align-items: flex-start; }
-  .cmt .who-name { font-size: 10px; color: #6E7681; padding: 0 4px; }
+  .cmt .who-name { font-size: 10px; color: var(--color-text-muted); padding: 0 4px; }
   .cmt .bbl {
     background: transparent; padding: 0;
     border-radius: 0;
-    font-size: 12px; color: #1F2328; line-height: 1.45;
+    font-size: 12px; color: var(--color-text); line-height: 1.45;
   }
   .cmt.right .bbl {
     background: transparent;
@@ -802,27 +850,27 @@
 
   /* reply-composer */
   .reply-composer {
-    background: #FFF;
+    background: var(--color-surface);
     border-top: 1px solid #E5E7EB;
     padding: 8px 14px 10px;
     display: flex; flex-direction: column; gap: 6px;
   }
   .reply-composer .mini-toolbar {
     display: flex; gap: 4px;
-    font-size: 11px; color: #6E7681;
+    font-size: 11px; color: var(--color-text-muted);
   }
   .reply-composer .mini-toolbar .tb {
     width: 22px; height: 22px;
     border-radius: 4px;
     display: flex; align-items: center; justify-content: center;
     font-size: 11px;
-    color: #6E7681;
+    color: var(--color-text-muted);
   }
-  .reply-composer .mini-toolbar .tb.b { font-weight: 800; color: #1F2328; }
-  .reply-composer .mini-toolbar .tb.i { font-style: italic; color: #1F2328; }
+  .reply-composer .mini-toolbar .tb.b { font-weight: 800; color: var(--color-text); }
+  .reply-composer .mini-toolbar .tb.i { font-style: italic; color: var(--color-text); }
   .reply-composer .mini-toolbar .tb.fx {
     color: #5E27F0; font-weight: 700;
-    background: #F4EDFF;
+    background: var(--color-accent-wash);
   }
   .reply-composer .mini-toolbar .sep {
     width: 1px; height: 14px; background: #E5E7EB;
@@ -842,9 +890,9 @@
     border: 1px solid #C7CACF; border-radius: 16px;
     padding: 0 12px;
     display: flex; align-items: center;
-    font-size: 12px; color: #9CA3AF; background: #FFF;
+    font-size: 12px; color: #9CA3AF; background: var(--color-surface);
   }
-  .reply-composer .ipt.typed { color: #1F2328; }
+  .reply-composer .ipt.typed { color: var(--color-text); }
   .reply-composer .send-sm {
     height: 32px; padding: 0 14px;
     background: #1F2328; color: #FFF;
@@ -856,18 +904,18 @@
   .fullpage {
     flex: 1; min-width: 0;
     display: flex; flex-direction: column;
-    background: #FFF;
+    background: var(--color-surface);
     overflow: hidden;
   }
   .lesson-meta-bar {
     display: flex; align-items: center; gap: 12px;
     padding: 14px 22px;
-    border-bottom: 1px solid #E5E7EB;
-    background: #FBFBFC;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface-subtle);
     flex-shrink: 0;
   }
   .lesson-meta-bar .topic {
-    font-size: 15px; font-weight: 700; color: #1F2328;
+    font-size: 15px; font-weight: 700; color: var(--color-text);
     display: flex; align-items: center; gap: 8px;
   }
   .lesson-meta-bar .topic .ic { font-size: 16px; }
@@ -890,7 +938,7 @@
   }
   .lesson-meta-bar .btn-start {
     padding: 8px 16px; border-radius: 16px;
-    background: #FFF; color: #1F2328;
+    background: var(--color-surface); color: var(--color-text);
     border: 1px solid #1F2328;
     font-size: 12px; font-weight: 700;
   }
@@ -902,8 +950,8 @@
   .lesson-meta-bar .btn-edit,
   .lesson-meta-bar .btn-more {
     width: 32px; height: 32px;
-    border: 1px solid #E5E7EB; border-radius: 50%;
-    background: #FFF; color: #4B5563;
+    border: 1px solid var(--color-border); border-radius: 50%;
+    background: var(--color-surface); color: #4B5563;
     display: inline-flex; align-items: center; justify-content: center;
     font-size: 13px;
   }
@@ -924,20 +972,20 @@
     display: flex; flex-direction: column; gap: 20px;
   }
   .fullpage-section {
-    border: 1px solid #E5E7EB; border-radius: 10px;
-    background: #FFF;
+    border: 1px solid var(--color-border); border-radius: 10px;
+    background: var(--color-surface);
     overflow: hidden;
   }
   .fullpage-section .sec-head {
     padding: 12px 16px;
-    border-bottom: 1px solid #E5E7EB;
-    background: #FBFBFC;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface-subtle);
     display: flex; align-items: center; gap: 8px;
     font-size: 13px; font-weight: 700;
   }
   .fullpage-section .sec-head .cnt {
-    font-size: 10px; color: #6E7681;
-    background: #F4F5F7;
+    font-size: 10px; color: var(--color-text-muted);
+    background: var(--color-bg-page);
     padding: 1px 7px; border-radius: 8px;
     font-weight: 600;
   }
@@ -949,10 +997,10 @@
   }
   .fullpage-section .sec-body {
     padding: 14px 16px;
-    font-size: 13px; color: #1F2328; line-height: 1.65;
+    font-size: 13px; color: var(--color-text); line-height: 1.65;
   }
   .fullpage-section.disabled .sec-body {
-    background: #FBFBFC;
+    background: var(--color-surface-subtle);
     font-style: italic;
   }
   .fullpage-section .rich-empty {
@@ -960,14 +1008,14 @@
     padding: 24px 12px;
     text-align: center;
     border: 1px dashed #E5E7EB; border-radius: 8px;
-    background: #FBFBFC;
+    background: var(--color-surface-subtle);
   }
   .fullpage-section .attach-inline {
     display: inline-flex; align-items: center; gap: 8px;
     margin-top: 8px;
     padding: 8px 12px;
     border: 1px solid #C7CACF; border-radius: 8px;
-    background: #FBFBFC;
+    background: var(--color-surface-subtle);
     font-size: 12px; color: #4B5563;
   }
   .fullpage-section .attach-inline .ic {
@@ -976,8 +1024,8 @@
     display: inline-flex; align-items: center; justify-content: center;
     font-size: 11px; font-weight: 700;
   }
-  .fullpage-section .attach-inline .nm { color: #1F2328; font-weight: 600; }
-  .fullpage-section .attach-inline .sz { color: #8B919A; font-size: 11px; }
+  .fullpage-section .attach-inline .nm { color: var(--color-text); font-weight: 600; }
+  .fullpage-section .attach-inline .sz { color: var(--color-text-faint); font-size: 11px; }
   /* 출석 섹션 */
   .attend-grid {
     display: grid;
@@ -989,14 +1037,14 @@
     color: #4B5563;
   }
   .attend-grid .val {
-    font-size: 13px; color: #1F2328;
+    font-size: 13px; color: var(--color-text);
   }
   .attend-grid .select-dd {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 4px 12px;
     border: 1px solid #C7CACF; border-radius: 14px;
-    background: #FFF;
-    font-size: 12px; color: #1F2328;
+    background: var(--color-surface);
+    font-size: 12px; color: var(--color-text);
   }
   .attend-grid .select-dd.attend  { background: #DCFCE7; color: #166534; border-color: #BBF7D0; }
   .attend-grid .select-dd.late    { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
@@ -1004,8 +1052,8 @@
   .attend-grid .note-line {
     border: 1px solid #C7CACF; border-radius: 8px;
     padding: 8px 10px;
-    font-size: 12px; color: #1F2328;
-    background: #FFF;
+    font-size: 12px; color: var(--color-text);
+    background: var(--color-surface);
   }
 
   /* fullpage caption ("외부 새 탭" 표기) */
@@ -1014,11 +1062,11 @@
     margin-left: 8px;
     padding: 2px 8px;
     border: 1px dashed #C7CACF; border-radius: 10px;
-    font-size: 10px; color: #8B919A;
+    font-size: 10px; color: var(--color-text-faint);
     font-weight: 600;
   }
 
-  /* ---------- Vantage point label (양측 분할 화면 — Screen 07/09) ---------- */
+  /* ---------- Vantage point label (양측 분할 화면 — Screen 04) ---------- */
   .vantage-banner {
     position: absolute;
     top: 14px; left: 50%;
@@ -1055,7 +1103,7 @@
   /* ---------- callouts inside frame (annotations) ---------- */
   .frame .callout {
     position: absolute;
-    background: #FFF;
+    background: var(--color-surface);
     border: 1px solid #5E27F0;
     color: #5E27F0;
     padding: 4px 10px;
@@ -1071,19 +1119,19 @@
   /* ---------- tablet hint ---------- */
   .tablet-hint {
     display: inline-flex; gap: 6px; align-items: center;
-    font-size: 11px; color: #6E7681;
+    font-size: 11px; color: var(--color-text-muted);
     padding: 2px 8px;
     border: 1px dashed #C7CACF; border-radius: 10px;
-    background: #FFF;
+    background: var(--color-surface);
   }
 
-  /* ---------- Screen 14 mini preview (종료 카드 미리보기) ---------- */
+  /* ---------- Screen 09 mini preview (종료 카드 미리보기) ---------- */
   .end-preview-strip {
     margin-top: 16px;
     padding: 12px 16px;
     border: 1px dashed #1F2328;
     border-radius: 10px;
-    background: #FBFBFC;
+    background: var(--color-surface-subtle);
     display: flex; gap: 12px; align-items: flex-start;
   }
   .end-preview-strip .lbl-tag {
@@ -1102,8 +1150,8 @@
 <body>
 
 <div class="page-meta">DESKTOP + TABLET · <code style="background:rgba(255,255,255,0.15); padding:1px 6px; border-radius:4px; font-family:ui-monospace,monospace; color:#FFF;">video-lesson-booking</code></div>
-<h1>채팅 UI 와이어프레임 — 화상수업 예약 (두 진입로) → 진행 → 종료</h1>
-<p class="subtitle">시나리오 2 — ① 타임슬롯 설문 경유 (권장) ② 직접 등록 (사전 합의 케이스) · 단일 도메인 객체로 수렴 · 카드 4 상태 in-place · 디테일 ①(우측 패널) + ②(메인 상단 탭 풀 페이지) 독립 공존</p>
+<h1>채팅 UI 와이어프레임 — 화상수업 메타 등록 → composer 본문 → 진행 → 종료</h1>
+<p class="subtitle">시나리오 2 — 메타 모달 → composer 상단 strip → 본문 전송 → 조율중/예약 카드 · 디테일 ①(우측 패널) + ②(메인 상단 탭 풀 페이지) 독립 공존</p>
 
 <div class="legend">
   <div class="row" style="margin-bottom:8px;">
@@ -1114,166 +1162,37 @@
   </div>
   <div class="row" style="margin-bottom:8px;">
     <div class="item"><b>BlockKit thin bar</b> (좌측 4px)</div>
-    <div class="item"><div class="bar-chip" style="background:#2563EB;"></div>설문 대기 (응답 0)</div>
-    <div class="item"><div class="bar-chip" style="background:#16A34A;"></div>설문 응답 있음</div>
-    <div class="item"><div class="bar-chip" style="background:#9CA3AF;"></div>화상수업 예약·종료 / 설문 만료</div>
+    <div class="item"><div class="bar-chip" style="background:#2563EB;"></div>조율중</div>
+    <div class="item"><div class="bar-chip" style="background:#16A34A;"></div>답글 있음</div>
+    <div class="item"><div class="bar-chip" style="background:#9CA3AF;"></div>화상수업 예약·종료</div>
     <div class="item"><div class="bar-chip" style="background:#FBBF24;"></div>임박 T-15m</div>
     <div class="item"><div class="bar-chip" style="background:#F59E0B;"></div>임박 T-5m</div>
     <div class="item"><div class="bar-chip" style="background:#EF4444;"></div>진행 중 (펄스)</div>
   </div>
   <div class="row">
     <div class="item"><b>spec 매핑</b></div>
-    <div class="item">§3.16 설문 (BlockKit + 쓰레드)</div>
+    <div class="item">§3.8 화상수업 조율중 카드</div>
     <div class="item">§3.8 화상수업 (4 상태 카드 · 디테일 ①·②)</div>
     <div class="item">§6 <code>video-lesson-booking</code> Step 6.15~6.24</div>
     <div class="item">§7 row 17~21</div>
   </div>
   <div class="row" style="margin-top:6px;">
-    <span class="tablet-hint">D-03 : 데스크톱+태블릿 1차 · 1280×760 frame · 3 col grid (260+1fr+380)</span>
-    <span class="tablet-hint">L-03 : 14 화면 (의식적 초과 — 두 진입로 단일 모델 수렴 메타포 보존)</span>
+    <span class="tablet-hint">Desktop: 데스크톱+태블릿 1차 · 1280×760 frame · 3 col grid (260+1fr+380)</span>
+    <span class="tablet-hint">L-03 : 9 화면</span>
   </div>
 </div>
 
 <div class="screens">
 
   <!-- ============================================================
-       Screen 01 — [C] 액션 패널 + 타임슬롯 설문 작성 모달
-       spec §3.3 · §3.16.6 · D2.1 · D2.14
-       Step 6.15
+       Screen 01 — [C] 액션 패널 → 화상수업 메타 모달 (시간 미정)
+       spec §3.3 · §3.8.1 · §3.8.2
   ============================================================ -->
   <div class="screen">
     <div class="screen-label">
       <span class="num">01</span>
       <span class="step">STEP 6.15</span>
-      <span class="title">[C] 액션 패널 → 🗳 설문 → 타임슬롯 설문 작성 모달</span>
-      <span class="who consultant">컨설턴트</span>
-    </div>
-    <div class="frame">
-      <div class="sb">
-        <div class="sb-brand"><div class="logo">L</div>Libera</div>
-        <div class="sb-section">담당 학생</div>
-        <div class="sb-list">
-          <div class="item active"><div class="av online"></div><div class="info"><div class="nm" style="color:#FFF;">민수</div><div class="last">자기소개서 작성할 때…</div></div></div>
-          <div class="item"><div class="av"></div><div class="info"><div class="nm">예진</div><div class="last">네 알겠습니다!</div></div></div>
-          <div class="item"><div class="av online"></div><div class="info"><div class="nm">지호</div><div class="last">수학 풀이 다시 봤어요</div></div><div class="unread">2</div></div>
-          <div class="item"><div class="av"></div><div class="info"><div class="nm">소율</div><div class="last">감사합니다 :)</div></div></div>
-        </div>
-      </div>
-
-      <div class="chat" style="position:relative;">
-        <div class="chat-top">
-          <div class="av online"></div>
-          <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
-        </div>
-        <div class="messages" style="opacity:0.4;">
-          <div class="day-sep">11/19 (수)</div>
-          <div class="msg-row">
-            <div class="av"></div>
-            <div class="stack">
-              <div class="who-name">민수 · 17:22</div>
-              <div class="bubble">샘 다음주 화·수 저녁쯤 시간 어떠세요?</div>
-            </div>
-          </div>
-          <div class="msg-row right">
-            <div class="stack">
-              <div class="bubble">정확한 시간 몇 개 잡아서 보내드릴게요 — 골라주시면 잡읍시다 👍</div>
-              <div class="meta-line">17:24</div>
-            </div>
-          </div>
-        </div>
-        <div class="input">
-          <div class="composer">
-            <div class="plus active">+</div>
-            <div class="field" style="color:#9CA3AF;">메시지 입력…</div>
-            <div class="send">전송</div>
-          </div>
-        </div>
-
-        <!-- 액션 패널 — §3.3 / D2.14 -->
-        <div class="action-panel">
-          <div class="ap-section">주요 액션</div>
-          <div class="ap-grid">
-            <div class="ap-item"><div class="ic">🎥</div>화상수업</div>
-            <div class="ap-item hot"><div class="ic">🗳</div>설문 ▾</div>
-            <div class="ap-item"><div class="ic">✱</div>수행평가</div>
-            <div class="ap-item"><div class="ic">📎</div>자료 요청</div>
-          </div>
-          <div class="ap-divider"></div>
-          <div class="ap-secondary">
-            <span class="ap-s">📷 사진</span>
-            <span class="ap-s">📁 파일</span>
-            <span class="ap-s">⋯ 더보기</span>
-          </div>
-        </div>
-
-        <!-- 설문 작성 모달 — §3.16.6 -->
-        <div class="modal-overlay">
-          <div class="modal-box wider">
-            <div class="modal-head">
-              <span class="ic">🗳</span>
-              <span>타임슬롯 설문 작성</span>
-              <div class="close">×</div>
-            </div>
-            <div class="modal-body">
-
-              <div class="field-row">
-                <div class="lbl"><span>안내 텍스트</span><span class="req">*</span></div>
-                <textarea class="input-line focused">이번 주 중 가능한 시간이에요. 되는 시간 골라주시고, 다른 시간이 필요하면 댓글로 알려주세요 :)</textarea>
-                <div class="hint">설문 카드의 body 블록에 들어갑니다 — 별도 안내 메시지 동반 X (§3.16.3)</div>
-              </div>
-
-              <div class="field-row">
-                <div class="lbl"><span>시간 후보</span><span class="req">*</span><span class="opt">· `[+ 시간 추가]` 로 행 추가 · 드래그로 우선순위 reorder</span></div>
-
-                <div class="timeslot-row">
-                  <span class="drag">⋮</span>
-                  <div class="picker date"><span class="ic">📅</span>11/24 (월)</div>
-                  <div class="picker time"><span class="ic">⏰</span>19:00</div>
-                  <div class="picker dur"><span class="ic">⏱</span>1h ▾</div>
-                  <div class="x">✕</div>
-                </div>
-                <div class="timeslot-row">
-                  <span class="drag">⋮</span>
-                  <div class="picker date"><span class="ic">📅</span>11/25 (화)</div>
-                  <div class="picker time"><span class="ic">⏰</span>20:00</div>
-                  <div class="picker dur"><span class="ic">⏱</span>1h ▾</div>
-                  <div class="x">✕</div>
-                </div>
-                <div class="timeslot-row">
-                  <span class="drag">⋮</span>
-                  <div class="picker date"><span class="ic">📅</span>11/26 (수)</div>
-                  <div class="picker time"><span class="ic">⏰</span>21:00</div>
-                  <div class="picker dur"><span class="ic">⏱</span>1h ▾</div>
-                  <div class="x">✕</div>
-                </div>
-
-                <div class="add-slot-btn">＋ 시간 추가</div>
-                <div class="hint">종료 시각은 표시하지 않습니다 — 시작 + 소요로 자동 계산 (§3.16.6)</div>
-              </div>
-
-            </div>
-            <div class="modal-foot">
-              <span class="hint">설문 전송 = 확인 prompt 한 번 더</span>
-              <div class="secondary">취소</div>
-              <div class="primary">전송</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p class="desc">spec §3.16.6 설문 작성 모달 + §3.3 액션 패널 (D2.14). 액션 패널 = `🎥 화상수업 · 🗳 설문 · ✱ 수행평가 · 📎 자료 요청` 주요 액션 그룹 (구분선 아래 일반 첨부). 본 화면은 `🗳 설문` 선택 후 종류 `타임슬롯` 선택 상태 → 모달 = 안내 텍스트 + 슬롯 3행 (`⋮` `📅` `⏰` `⏱ ▾` `✕`) + `[+ 시간 추가]` + `[전송]`. 배경 채팅 dimmed.</p>
-  </div>
-
-  <!-- ============================================================
-       Screen 02 — [C] 설문 카드 발신 직후 (좌측 thin bar 파랑)
-       spec §3.16.3 · Step 6.15 후반
-  ============================================================ -->
-  <div class="screen">
-    <div class="screen-label">
-      <span class="num">02</span>
-      <span class="step">STEP 6.15</span>
-      <span class="title">[C] 설문 카드 발신 — BlockKit 패턴 · thin bar 파랑 (대기)</span>
+      <span class="title">[C] 액션 패널 → 🎥 화상수업 메타 모달 — 시간 비우면 조율중</span>
       <span class="who consultant">컨설턴트</span>
     </div>
     <div class="frame no-right">
@@ -1281,506 +1200,174 @@
         <div class="sb-brand"><div class="logo">L</div>Libera</div>
         <div class="sb-section">담당 학생</div>
         <div class="sb-list">
-          <div class="item active"><div class="av online"></div><div class="info"><div class="nm" style="color:#FFF;">민수</div><div class="last">🗳 타임슬롯 설문 (방금)</div></div></div>
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm" style="color:#FFF;">민수</div><div class="last">첫 수업 일정 조율</div></div></div>
           <div class="item"><div class="av"></div><div class="info"><div class="nm">예진</div><div class="last">네 알겠습니다!</div></div></div>
-          <div class="item"><div class="av online"></div><div class="info"><div class="nm">지호</div><div class="last">수학 풀이 다시 봤어요</div></div><div class="unread">2</div></div>
-          <div class="item"><div class="av"></div><div class="info"><div class="nm">소율</div><div class="last">감사합니다 :)</div></div></div>
         </div>
       </div>
+      <div class="chat" style="position:relative;">
+        <div class="chat-top">
+          <div class="av online"></div>
+          <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
+          <div class="tools"><div class="t">≡ 메뉴</div></div>
+        </div>
+        <div class="maintab-bar">
+          <div class="tab active"><span class="ic">#</span>메시지</div>
+          <div class="tab"><span class="ic">🎥</span>화상수업</div>
+          <div class="tab"><span class="ic">📎</span>자료실</div>
+          <div class="tab"><span class="ic">✱</span>수행평가</div>
+          <div class="tab"><span class="ic">🔖</span>메시지 북마크</div>
+          <div class="tab"><span class="ic">💳</span>크레딧 사용내역</div>
+          <div class="tab"><span class="ic">📝</span>서면수업</div>
+        </div>
+        <div class="messages" style="opacity:0.35;">
+          <div class="day-sep">11/19 (수)</div>
+          <div class="msg-row right"><div class="stack"><div class="bubble">이번 주 안에 첫 화상수업 시간을 잡아볼게요.</div></div></div>
+        </div>
+        <div class="input">
+          <div class="composer"><div class="plus active">+</div><div class="field">메시지 입력…</div><div class="send">전송</div></div>
+        </div>
+        <div class="action-panel" style="bottom:auto; top:50px; right:auto; left:18px; width:300px;">
+          <div class="ap-section">주요 액션</div>
+          <div class="ap-grid">
+            <div class="ap-item hot"><div class="ic">🎥</div>화상수업</div>
+            <div class="ap-item"><div class="ic">✱</div>수행평가</div>
+            <div class="ap-item"><div class="ic">💳</div>크레딧 청구</div>
+            <div class="ap-item"><div class="ic">📝</div>서면수업</div>
+          </div>
+        </div>
+        <div class="modal-overlay">
+          <div class="modal-box">
+            <div class="modal-head"><span class="ic">🎥</span><span>화상수업 메타 등록</span><div class="close">×</div></div>
+            <div class="modal-body">
+              <div class="field-row">
+                <div class="lbl"><span>시간</span><span class="opt">선택 · 비우면 조율중</span></div>
+                <div class="time-row disabled" style="padding-left:2px;">
+                  <span class="drag" style="visibility:hidden;">⋮</span>
+                  <div class="picker date empty"><span class="ic">📅</span>날짜 선택</div>
+                  <div class="picker time empty"><span class="ic">⏰</span>--:--</div>
+                  <div class="picker dur empty"><span class="ic">⏱</span>소요 ▾</div>
+                </div>
+	                <div class="hint">시간을 비우면 composer 메타 strip 에 조율중으로 표시되고, 전송 후 카드 쓰레드에서 일정을 합의합니다.</div>
+              </div>
+              <div class="field-row">
+                <div class="lbl"><span>주제</span><span class="opt">선택</span></div>
+                <div class="input-line empty">예: 자기소개서 첫 미팅</div>
+              </div>
+            </div>
+            <div class="modal-foot"><span class="hint">메타만 입력 · 본문은 채팅 input 에 작성</span><div class="secondary">취소</div><div class="primary">작성 계속</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="desc">spec §3.8.2 — 등록 모달은 시간·주제 메타만 입력한다. 비워두면 composer 상단에 조율중 메타 strip 이 붙고, 사용자가 채팅 input 에 작성한 본문을 전송할 때 화상수업 카드 메시지가 발행된다.</p>
+  </div>
 
+  <!-- ============================================================
+       Screen 02 — [C] composer 메타 strip + 본문 작성
+       spec §3.8.2.1
+  ============================================================ -->
+  <div class="screen">
+    <div class="screen-label">
+      <span class="num">02</span>
+      <span class="step">STEP 6.15b</span>
+      <span class="title">[C] composer 상단 메타 strip — 채팅 input 본문 작성 후 전송</span>
+      <span class="who consultant">컨설턴트</span>
+    </div>
+    <div class="frame no-right">
+      <div class="sb">
+        <div class="sb-brand"><div class="logo">L</div>Libera</div>
+        <div class="sb-section">담당 학생</div>
+        <div class="sb-list">
+          <div class="item active"><div class="av online"></div><div class="info"><div class="nm" style="color:#FFF;">민수</div><div class="last">🎥 화상수업 작성 중</div></div></div>
+          <div class="item"><div class="av"></div><div class="info"><div class="nm">예진</div><div class="last">네 알겠습니다!</div></div></div>
+        </div>
+      </div>
       <div class="chat">
         <div class="chat-top">
           <div class="av online"></div>
           <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+          <div class="tools"><div class="t">≡ 메뉴</div></div>
+        </div>
+        <div class="maintab-bar">
+          <div class="tab active"><span class="ic">#</span>메시지</div>
+          <div class="tab"><span class="ic">🎥</span>화상수업</div>
+          <div class="tab"><span class="ic">📎</span>자료실</div>
+          <div class="tab"><span class="ic">✱</span>수행평가</div>
+          <div class="tab"><span class="ic">🔖</span>메시지 북마크</div>
+          <div class="tab"><span class="ic">💳</span>크레딧 사용내역</div>
+          <div class="tab"><span class="ic">📝</span>서면수업</div>
         </div>
         <div class="messages">
           <div class="day-sep">11/19 (수)</div>
-          <div class="msg-row right">
-            <div class="stack">
-              <div class="bubble">정확한 시간 몇 개 잡아서 보내드릴게요 — 골라주시면 잡읍시다 👍</div>
-              <div class="meta-line">17:24</div>
-            </div>
-          </div>
-
-          <!-- 설문 카드 (BlockKit) — 내 메시지 (right) -->
-          <div class="msg-row right">
-            <div class="bk-stack">
-              <div class="who-name" style="align-self:flex-end;">Chloe · 17:25</div>
-              <div class="bk-card">
-                <div class="bar wait"></div>
-                <div class="body">
-                  <div class="bk-header">
-                    <span class="ic">🗳</span>
-                    <span>타임슬롯 설문</span>
-                    <span class="badge wait">대기</span>
-                  </div>
-                  <div class="bk-body">이번 주 중 가능한 시간이에요. 되는 시간 골라주시고, 다른 시간이 필요하면 댓글로 알려주세요 :)</div>
-                  <div class="bk-slot"><div class="radio"></div><div class="label">11/24 (월) 19:00 · 1h</div></div>
-                  <div class="bk-slot"><div class="radio"></div><div class="label">11/25 (화) 20:00 · 1h</div></div>
-                  <div class="bk-slot"><div class="radio"></div><div class="label">11/26 (수) 21:00 · 1h</div></div>
-                  <div class="bk-divider"></div>
-                  <div class="bk-footer">
-                    <span class="cta">답변하기 →</span>
-                  </div>
-                </div>
-              </div>
-              <div class="meta-line" style="align-self:flex-end;">17:25</div>
-            </div>
-          </div>
+          <div class="msg-row"><div class="av"></div><div class="stack"><div class="who-name">민수 · 17:20</div><div class="bubble">첫 수업은 이번 주 안으로 가능해요.</div></div></div>
         </div>
         <div class="input">
+          <div class="composer-meta">
+            <div class="ic">🎥</div>
+            <div class="meta-main">
+              <div class="title">화상수업 · 첫 수업 일정 조율</div>
+              <div class="sub">시간 미정 · 전송 후 조율중 카드 · 쓰레드에서 일정 합의</div>
+            </div>
+            <div class="meta-action">수정</div>
+            <div class="clear">×</div>
+          </div>
           <div class="composer">
             <div class="plus">+</div>
-            <div class="field">메시지 입력…</div>
+            <div class="field" style="color:var(--color-text); height:48px; align-items:flex-start; padding-top:11px;">이번 주 안에 첫 화상수업 시간을 잡아볼게요. 가능한 시간대를 댓글로 알려주세요.</div>
             <div class="send">전송</div>
           </div>
         </div>
       </div>
     </div>
-    <p class="desc">spec §3.16.3 BlockKit 카드 — header `🗳 타임슬롯 설문` + 대기 배지 + body 안내 텍스트 + 라디오 3개 (옵션 ≤3 = 모두 카드 위 노출) + divider + action `[답변하기 →]`. 쓰레드 진입은 hover `💬`. 좌측 4px thin bar = 파랑 (대기, 응답 0건). 외곽선 박스 없음 — Slack BlockKit attachments 패턴 1:1.</p>
+    <p class="desc">모달에서 받은 시간·주제는 composer 상단 strip 으로 내려온다. 본문은 별도 모달 필드가 아니라 채팅 input 에 작성하며, 전송 시 이 본문이 화상수업 카드 메시지의 message blocks 가 된다.</p>
   </div>
 
   <!-- ============================================================
-       Screen 03 — [S] 카드 위 라디오 응답 + thin bar 파랑→초록 전환
-       spec §3.16.4 · Step 6.16
+       Screen 03 — [C↔S] 조율중 카드 + 쓰레드 일정 합의
+       spec §3.8.3 · §3.8.6
   ============================================================ -->
   <div class="screen">
     <div class="screen-label">
       <span class="num">03</span>
       <span class="step">STEP 6.16</span>
-      <span class="title">[S] 카드 위 라디오 응답 · 좌측 thin bar 초록 전환</span>
-      <span class="who student">학생</span>
-    </div>
-    <div class="frame no-right">
-      <div class="sb">
-        <div class="sb-brand"><div class="logo">L</div>Libera</div>
-        <div class="sb-section">컨설턴트</div>
-        <div class="sb-list">
-          <div class="item active"><div class="av online"></div><div class="info"><div class="nm" style="color:#FFF;">Chloe</div><div class="last">🗳 타임슬롯 설문 (방금)</div></div></div>
-        </div>
-      </div>
-
-      <div class="chat" style="position:relative;">
-        <div class="chat-top">
-          <div class="av online"></div>
-          <div class="who"><div class="name">Chloe (컨설턴트)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
-        </div>
-        <div class="messages">
-          <div class="day-sep">11/19 (수)</div>
-          <div class="msg-row">
-            <div class="av"></div>
-            <div class="stack">
-              <div class="who-name">Chloe · 17:24</div>
-              <div class="bubble">정확한 시간 몇 개 잡아서 보내드릴게요 — 골라주시면 잡읍시다 👍</div>
-            </div>
-          </div>
-
-          <!-- 설문 카드 (BlockKit) — 학생 시점 = 상대 메시지 (left) -->
-          <div class="msg-row">
-            <div class="av"></div>
-            <div class="bk-stack">
-              <div class="who-name">Chloe · 17:25</div>
-              <div class="bk-card">
-                <div class="bar replied"></div>
-                <div class="body">
-                  <div class="bk-header">
-                    <span class="ic">🗳</span>
-                    <span>타임슬롯 설문</span>
-                    <span class="badge replied">응답 있음</span>
-                  </div>
-                  <div class="bk-body">이번 주 중 가능한 시간이에요. 되는 시간 골라주시고, 다른 시간이 필요하면 댓글로 알려주세요 :)</div>
-                  <div class="bk-slot"><div class="radio"></div><div class="label">11/24 (월) 19:00 · 1h</div></div>
-                  <div class="bk-slot selected"><div class="radio"></div><div class="label">11/25 (화) 20:00 · 1h</div></div>
-                  <div class="bk-slot"><div class="radio"></div><div class="label">11/26 (수) 21:00 · 1h</div></div>
-                  <div class="bk-divider"></div>
-                  <div class="bk-footer">
-                    <span class="cta">답변하기 →</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="input">
-          <div class="composer">
-            <div class="plus">+</div>
-            <div class="field">메시지 입력…</div>
-            <div class="send">전송</div>
-          </div>
-        </div>
-
-        <!-- annotation callouts -->
-        <div class="callout" style="top:138px; right:32px;">파랑 → 초록 자동 전환</div>
-        <div class="callout arrow" style="top:218px; right:120px; background:#DCFCE7; border-color:#16A34A; color:#166534;">탭 = 즉시 응답 (저장)</div>
-      </div>
-    </div>
-    <p class="desc">spec §3.16.4 — 학생이 `● 11/25 (화) 20:00` 라디오를 카드 위에서 직접 클릭 = 즉시 응답 (Slack BlockKit 패턴, '확인' 버튼 X). 다른 옵션 다시 누르면 변경 (라디오 single). 응답 발생 즉시 좌측 thin bar 파랑 → 초록 자동 전환 (§3.16.3). '기타' 필드 / '확인' 버튼 없음 — 추가 의견은 action `[답변하기 →]` 또는 hover `💬` 로 여는 쓰레드에 남긴다.</p>
-  </div>
-
-  <!-- ============================================================
-       Screen 04 — [S] 카드 action [답변하기 →] → 디테일 패널 (외피 🗳)
-       spec §3.16.5 · Step 6.16 후반
-  ============================================================ -->
-  <div class="screen">
-    <div class="screen-label">
-      <span class="num">04</span>
-      <span class="step">STEP 6.16</span>
-      <span class="title">[S] 디테일 패널 (🗳 외피) — 답글 "이 시간 좋아요!"</span>
-      <span class="who student">학생</span>
+      <span class="title">[C↔S] 조율중 화상수업 카드 — 쓰레드에서 일정 합의</span>
+      <span class="who both">양측</span>
     </div>
     <div class="frame">
-      <div class="sb">
-        <div class="sb-brand"><div class="logo">L</div>Libera</div>
-        <div class="sb-section">컨설턴트</div>
-        <div class="sb-list">
-          <div class="item active"><div class="av online"></div><div class="info"><div class="nm" style="color:#FFF;">Chloe</div><div class="last">🗳 타임슬롯 설문</div></div></div>
-        </div>
-      </div>
-
+      <div class="sb"><div class="sb-brand"><div class="logo">L</div>Libera</div><div class="sb-section">담당 학생</div><div class="sb-list"><div class="item active"><div class="av online"></div><div class="info"><div class="nm" style="color:#FFF;">민수</div><div class="last">🎥 조율중</div></div></div></div></div>
       <div class="chat">
-        <div class="chat-top">
-          <div class="av online"></div>
-          <div class="who"><div class="name">Chloe (컨설턴트)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
-        </div>
+        <div class="chat-top"><div class="av online"></div><div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div><div class="tools"><div class="t">≡ 메뉴</div></div></div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
-          <div class="day-sep">11/19 (수)</div>
-          <div class="msg-row">
-            <div class="av"></div>
-            <div class="bk-stack">
-              <div class="who-name">Chloe · 17:25</div>
-              <div class="bk-card">
-                <div class="bar replied"></div>
-                <div class="body">
-                  <div class="bk-header">
-                    <span class="ic">🗳</span>
-                    <span>타임슬롯 설문</span>
-                    <span class="badge replied">응답 있음</span>
-                  </div>
-                  <div class="bk-body">이번 주 중 가능한 시간이에요. …</div>
-                  <div class="bk-slot"><div class="radio"></div><div class="label">11/24 (월) 19:00 · 1h</div></div>
-                  <div class="bk-slot selected"><div class="radio"></div><div class="label">11/25 (화) 20:00 · 1h</div></div>
-                  <div class="bk-slot"><div class="radio"></div><div class="label">11/26 (수) 21:00 · 1h</div></div>
-                  <div class="bk-divider"></div>
-                  <div class="bk-footer">
-                    <span class="cta">답변하기 →</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="input">
-          <div class="composer">
-            <div class="plus">+</div>
-            <div class="field">메시지 입력…</div>
-            <div class="send">전송</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 디테일 패널 — §3.16.5 외피 🗳 -->
-      <div class="detail-panel">
-        <div class="detail-head poll-head">
-          <div class="row1">
-            <span class="ic">🗳</span>
-            <span class="label">타임슬롯 설문</span>
-            <div class="head-actions">
-              <div class="ba">⋯</div>
-              <div class="ba">×</div>
-            </div>
-          </div>
-          <div class="context">Chloe (컨설턴트) · <span>답글 1</span></div>
-        </div>
-
-        <!-- 시작 메시지 = 설문 카드 풀 노출 (라디오 살아있음) -->
-        <div class="parent-card">
-          <div class="who-line"><span class="nm">Chloe</span><span>컨설턴트</span><span>·</span><span>17:25</span></div>
-          <div class="bk-card">
-            <div class="bar replied"></div>
-            <div class="body">
-              <div class="bk-header">
-                <span class="ic">🗳</span>
-                <span>타임슬롯 설문</span>
-              </div>
-              <div class="bk-body">이번 주 중 가능한 시간이에요. 되는 시간 골라주시고, 다른 시간이 필요하면 댓글로 알려주세요 :)</div>
-              <div class="bk-slot"><div class="radio"></div><div class="label">11/24 (월) 19:00 · 1h</div></div>
-              <div class="bk-slot selected"><div class="radio"></div><div class="label">11/25 (화) 20:00 · 1h</div></div>
-              <div class="bk-slot"><div class="radio"></div><div class="label">11/26 (수) 21:00 · 1h</div></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- replies -->
-        <div class="replies-area">
-          <div class="label">답글 <span class="cnt">1</span></div>
-          <div class="cmt right">
-            <div class="stack">
-              <div class="who-name">민수 · 17:31</div>
-              <div class="bbl">이 시간 좋아요! 11/25 화요일로 잡읍시다 :)</div>
-              <div class="meta">17:31</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- reply composer -->
-        <div class="reply-composer">
-          <div class="mini-toolbar">
-            <div class="tb b">B</div>
-            <div class="tb i">I</div>
-            <div class="tb">🔗</div>
-            <div class="tb fx">fx</div>
-            <div class="sep"></div>
-            <div class="tb">📎</div>
-            <div class="tb">😊</div>
-          </div>
-          <div class="row">
-            <div class="ic-btn">+</div>
-            <div class="ipt">답글 입력…</div>
-            <div class="send-sm">전송</div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p class="desc">spec §3.16.5 디테일 패널 — `.detail-panel` 컨테이너 (380px, sticky head + composer) 그대로 공유, 외피만 `🗳 타임슬롯 설문` 으로 교체 (`.detail-head.poll-head` 옅은 파랑 톤). 시작 메시지 = 카드 풀 리스트 (라디오 살아있음, 클릭 가능 — 카드 위 응답과 동일 1슬롯 갱신). replies: 학생 자유 응답 "이 시간 좋아요!". 본 패널의 ⋯ 메뉴 = 링크 / (C) 설문 종료·수정·삭제 (§3.16.5).</p>
-  </div>
-
-  <!-- ============================================================
-       Screen 05 — [C] 같은 카드 디테일 + 📅 이 시간으로 잡기 인라인
-       spec §3.16.6 (C 시점) · Step 6.17
-  ============================================================ -->
-  <div class="screen">
-    <div class="screen-label">
-      <span class="num">05</span>
-      <span class="step">STEP 6.17</span>
-      <span class="title">[C] 학생 응답 확인 · `📅 이 시간으로 잡기` 인라인 (C 전용)</span>
-      <span class="who consultant">컨설턴트</span>
-    </div>
-    <div class="frame">
-      <div class="sb">
-        <div class="sb-brand"><div class="logo">L</div>Libera</div>
-        <div class="sb-section">담당 학생</div>
-        <div class="sb-list">
-          <div class="item active"><div class="av online"></div><div class="info"><div class="nm" style="color:#FFF;">민수</div><div class="last">이 시간 좋아요!</div></div></div>
-          <div class="item"><div class="av"></div><div class="info"><div class="nm">예진</div><div class="last">네 알겠습니다!</div></div></div>
-          <div class="item"><div class="av online"></div><div class="info"><div class="nm">지호</div><div class="last">수학 풀이 다시 봤어요</div></div><div class="unread">2</div></div>
-          <div class="item"><div class="av"></div><div class="info"><div class="nm">소율</div><div class="last">감사합니다 :)</div></div></div>
-        </div>
-      </div>
-
-      <div class="chat">
-        <div class="chat-top">
-          <div class="av online"></div>
-          <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
-        </div>
-        <div class="messages" style="opacity:0.6;">
           <div class="day-sep">11/19 (수)</div>
           <div class="msg-row right">
             <div class="bk-stack">
               <div class="who-name" style="align-self:flex-end;">Chloe · 17:25</div>
-              <div class="bk-card">
-                <div class="bar replied"></div>
-                <div class="body">
-                  <div class="bk-header">
-                    <span class="ic">🗳</span>
-                    <span>타임슬롯 설문</span>
-                    <span class="badge replied">응답 있음</span>
-                  </div>
-                  <div class="bk-body">이번 주 중 가능한 시간이에요. …</div>
-                  <div class="bk-slot"><div class="radio"></div><div class="label">11/24 (월) 19:00 · 1h</div></div>
-                  <div class="bk-slot selected"><div class="radio"></div><div class="label">11/25 (화) 20:00 · 1h</div></div>
-                  <div class="bk-slot"><div class="radio"></div><div class="label">11/26 (수) 21:00 · 1h</div></div>
-                  <div class="bk-divider"></div>
-                  <div class="bk-footer">
-                    <span class="cta">답변하기 →</span>
-                  </div>
-                </div>
-              </div>
+              <div class="bk-card"><div class="bar wait"></div><div class="body"><div class="bk-header"><span class="ic">🎥</span><span>화상수업</span><span class="badge wait">조율중</span></div><div class="bk-body" style="font-weight:600;">첫 수업 일정 조율</div><div class="bk-body">이번 주 안에 첫 화상수업 시간을 잡아볼게요. 가능한 시간대를 댓글로 알려주세요.</div><div class="bk-meta"><span>시간 미정</span><span>· 카드 쓰레드에서 조율</span></div><div class="bk-divider"></div><div class="bk-footer"><span class="cta outline">자세히 →</span></div></div></div>
+              <div class="thread-summary">💬 2개 댓글 <span class="meta">Chloe · 17:33</span></div>
             </div>
           </div>
         </div>
-        <div class="input">
-          <div class="composer">
-            <div class="plus">+</div>
-            <div class="field">메시지 입력…</div>
-            <div class="send">전송</div>
-          </div>
-        </div>
+        <div class="input"><div class="composer"><div class="plus">+</div><div class="field">메시지 입력…</div><div class="send">전송</div></div></div>
       </div>
-
-      <!-- 디테일 패널 — C 시점 (외피 🗳 + 학생 선택 슬롯 옆 인라인 pickbtn) -->
       <div class="detail-panel">
-        <div class="detail-head poll-head">
-          <div class="row1">
-            <span class="ic">🗳</span>
-            <span class="label">타임슬롯 설문</span>
-            <div class="head-actions">
-              <div class="ba">⋯</div>
-              <div class="ba">×</div>
-            </div>
-          </div>
-          <div class="context">민수 (학생) 응답 완료 · <span>답글 1</span></div>
-        </div>
-
-        <div class="parent-card">
-          <div class="who-line"><span class="nm">Chloe</span><span>컨설턴트</span><span>·</span><span>17:25</span></div>
-          <div class="bk-card">
-            <div class="bar replied"></div>
-            <div class="body">
-              <div class="bk-header">
-                <span class="ic">🗳</span>
-                <span>타임슬롯 설문</span>
-              </div>
-              <div class="bk-body" style="font-size:12px; color:#4B5563;">이번 주 중 가능한 시간이에요. 되는 시간 골라주시고, 다른 시간이 필요하면 댓글로 알려주세요 :)</div>
-              <div class="bk-slot"><div class="radio"></div><div class="label">11/24 (월) 19:00 · 1h</div></div>
-              <div class="bk-slot selected">
-                <div class="radio"></div>
-                <div class="label">11/25 (화) 20:00 · 1h</div>
-                <span class="pickbtn">📅 이 시간으로 잡기</span>
-              </div>
-              <div class="bk-slot"><div class="radio"></div><div class="label">11/26 (수) 21:00 · 1h</div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="replies-area">
-          <div class="label">답글 <span class="cnt">1</span></div>
-          <div class="cmt">
-            <div class="av"></div>
-            <div class="stack">
-              <div class="who-name">민수 · 17:31</div>
-              <div class="bbl">이 시간 좋아요! 11/25 화요일로 잡읍시다 :)</div>
-              <div class="meta">17:31</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="reply-composer">
-          <div class="mini-toolbar">
-            <div class="tb b">B</div>
-            <div class="tb i">I</div>
-            <div class="tb">🔗</div>
-            <div class="tb fx">fx</div>
-            <div class="sep"></div>
-            <div class="tb">📎</div>
-            <div class="tb">😊</div>
-          </div>
-          <div class="row">
-            <div class="ic-btn">+</div>
-            <div class="ipt">답글 입력…</div>
-            <div class="send-sm">전송</div>
-          </div>
-        </div>
+        <div class="detail-head lesson-head"><div class="row1"><span class="ic">🎥</span><span class="label">화상수업 · 조율중</span><div class="head-actions"><div class="ba">⋯</div><div class="ba">×</div></div></div><div class="context">민수 (학생) · 답글 2 · 시간 미정</div></div>
+        <div class="parent-card"><div class="who-line"><span class="nm">Chloe</span><span>컨설턴트</span><span>·</span><span>17:25</span></div><div class="bk-card"><div class="bar wait"></div><div class="body"><div class="bk-header"><span class="ic">🎥</span><span>화상수업</span><span class="badge wait">조율중</span></div><div class="bk-body" style="font-weight:600;">첫 수업 일정 조율</div><div class="bk-body">이번 주 안에 첫 화상수업 시간을 잡아볼게요.</div><div class="bk-meta"><span>시간 미정</span></div></div></div></div>
+        <div class="replies-area"><div class="label">답글 <span class="cnt">2</span></div><div class="cmt"><div class="av"></div><div class="stack"><div class="who-name">민수 · 17:31</div><div class="bbl">저는 11/25 화요일 20시가 좋아요.</div></div></div><div class="cmt right"><div class="stack"><div class="who-name">Chloe · 17:33</div><div class="bbl">좋아요. 그 시간으로 확정해둘게요.</div></div></div></div>
+        <div class="reply-composer"><div class="mini-toolbar"><div class="tb b">B</div><div class="tb i">I</div><div class="tb">🔗</div><div class="tb fx">fx</div><div class="sep"></div><div class="tb">📎</div><div class="tb">😊</div></div><div class="row"><div class="ic-btn">+</div><div class="ipt">답글 입력…</div><div class="send-sm">전송</div></div></div>
       </div>
     </div>
-    <p class="desc">spec §3.16.6 (C 시점) — 학생이 선택한 슬롯 옆에 `📅 이 시간으로 잡기` 인라인 버튼이 C 전용으로 노출. 클릭 시 화상수업 등록 모달 (§3.8.2) prefill 상태로 전환 → Screen 06. **분기 — 학생이 라디오 없이 댓글로만 응답한 경우**: 인라인 pickbtn 미노출, C 는 `[+] → 🎥 화상수업` (§3.8.1 진입로 2b, Screen 08) 으로 빈 모달 진입.</p>
+    <p class="desc">spec §3.8.6 — 화상수업 디테일 ①은 우측 쓰레드 패널이다. 일정 조율, 수업 대화, 자료는 이 패널의 답글로 누적되고 메인 채팅 흐름에는 별도 선택 카드가 생기지 않는다. 답글이 생긴 카드는 Slack식 <code>💬 2개 댓글</code> 요약 row 로 재진입할 수 있다.</p>
   </div>
 
-  <!-- ============================================================
-       Screen 06 — [C] 화상수업 등록 모달 (prefill 상태)
-       spec §3.8.2 · Step 6.17 후반
-  ============================================================ -->
-  <div class="screen">
-    <div class="screen-label">
-      <span class="num">06</span>
-      <span class="step">STEP 6.17</span>
-      <span class="title">[C] 화상수업 등록 모달 — prefill 상태 (시나리오 2a)</span>
-      <span class="who consultant">컨설턴트</span>
-    </div>
-    <div class="frame">
-      <div class="sb">
-        <div class="sb-brand"><div class="logo">L</div>Libera</div>
-        <div class="sb-section">담당 학생</div>
-        <div class="sb-list">
-          <div class="item active"><div class="av online"></div><div class="info"><div class="nm" style="color:#FFF;">민수</div><div class="last">이 시간 좋아요!</div></div></div>
-          <div class="item"><div class="av"></div><div class="info"><div class="nm">예진</div><div class="last">네 알겠습니다!</div></div></div>
-        </div>
-      </div>
-
-      <div class="chat" style="position:relative;">
-        <div class="chat-top">
-          <div class="av online"></div>
-          <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
-        </div>
-        <div class="messages" style="opacity:0.35;">
-          <div class="msg-row right">
-            <div class="bk-stack">
-              <div class="bk-card">
-                <div class="bar replied"></div>
-                <div class="body">
-                  <div class="bk-header"><span class="ic">🗳</span><span>타임슬롯 설문</span></div>
-                  <div class="bk-body" style="font-size:12px;">이번 주 중 가능한 시간이에요. …</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="input">
-          <div class="composer">
-            <div class="plus">+</div>
-            <div class="field">메시지 입력…</div>
-            <div class="send">전송</div>
-          </div>
-        </div>
-
-        <!-- 화상수업 등록 모달 — prefill 상태 (§3.8.2) -->
-        <div class="modal-overlay">
-          <div class="modal-box">
-            <div class="modal-head">
-              <span class="ic">🎥</span>
-              <span>화상수업 등록</span>
-              <div class="close">×</div>
-            </div>
-            <div class="modal-body">
-
-              <div class="field-row">
-                <div class="lbl">
-                  <span>시간</span><span class="req">*</span>
-                  <span class="prefill-tag">PREFILL · 학생 선택</span>
-                </div>
-                <div class="timeslot-row disabled" style="padding-left:2px;">
-                  <span class="drag" style="visibility:hidden;">⋮</span>
-                  <div class="picker date"><span class="ic">📅</span>11/25 (화)</div>
-                  <div class="picker time"><span class="ic">⏰</span>20:00</div>
-                  <div class="picker dur"><span class="ic">⏱</span>1h ▾</div>
-                </div>
-                <div class="hint">학생이 설문에서 고른 시간이에요 — 필요하면 수정 가능 (§3.8.2)</div>
-              </div>
-
-              <div class="field-row">
-                <div class="lbl"><span>주제</span><span class="opt">선택</span></div>
-                <div class="input-line focused">자기소개서 첫 미팅</div>
-              </div>
-
-              <div class="field-row">
-                <div class="lbl"><span>메모</span><span class="opt">선택 · C 만 볼 수 있어요</span></div>
-                <textarea class="input-line empty">다중 학생 관리 시 식별·메모용 (학생에게 안 보임)</textarea>
-              </div>
-
-            </div>
-            <div class="modal-foot">
-              <span class="hint">등록 = 확인 prompt 한 번 더</span>
-              <div class="secondary">취소</div>
-              <div class="primary">등록</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p class="desc">spec §3.8.2 화상수업 등록 모달 — **prefill 상태** (시나리오 2a). 시간 = 학생이 고른 슬롯 (11/25 (화) 20:00 / 1h), 슬롯 행 컴포넌트의 **직접 등록 모드** (`⋮` `[+]` `✕` 비활성, §3.16.6). 1차 정책 = prefill 자체로 충분 — 모달 상단 별도 캡션·배지 없음. 단, 시간 필드 라벨에 `PREFILL · 학생 선택` 작은 태그로 진입 맥락 인지 보조.</p>
-  </div>
 
   <!-- ============================================================
-       Screen 07 — [C/S] 화상수업 카드 (예약 상태) · 양측 vantage
+       Screen 04 — [C/S] 화상수업 카드 (예약 상태) · 양측 vantage
        spec §3.8.3 · §3.8.5b (예약 sticky 미노출) · Step 6.18
   ============================================================ -->
   <div class="screen">
     <div class="screen-label">
-      <span class="num">07</span>
+      <span class="num">04</span>
       <span class="step">STEP 6.18</span>
       <span class="title">[C/S] 화상수업 카드 — 예약 상태 (좌: C / 우: S vantage)</span>
       <span class="who both">양측</span>
@@ -1809,10 +1396,11 @@
           <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
           <div class="tools"><div class="t">≡ 메뉴</div></div>
         </div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="day-sep">11/19 (수)</div>
           <div class="msg-row right">
-            <div class="bk-stack">
+            <div class="bk-stack" style="position:relative;">
               <div class="who-name" style="align-self:flex-end;">Chloe · 17:32</div>
               <div class="bk-card">
                 <div class="bar closed"></div>
@@ -1834,6 +1422,13 @@
                 </div>
               </div>
               <div class="meta-line" style="align-self:flex-end;">17:32</div>
+              <div class="msg-action-bar" style="top:0; right:0;">
+                <div class="ab">😀+</div>
+                <div class="ab">✓</div>
+                <div class="ab active">💬</div>
+                <div class="ab bookmark">🔖</div>
+                <div class="ab">⋯</div>
+              </div>
             </div>
           </div>
         </div>
@@ -1853,6 +1448,7 @@
           <div class="who"><div class="name">Chloe (컨설턴트)</div><div class="status">접속 중</div></div>
           <div class="tools"><div class="t">≡ 메뉴</div></div>
         </div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="day-sep">11/19 (수)</div>
           <div class="msg-row">
@@ -1896,245 +1492,12 @@
   </div>
 
   <!-- ============================================================
-       Screen 08 — [C] (2b) 액션 패널 → 🎥 화상수업 → 등록 모달 (빈)
-       spec §3.3 · §3.8.1 진입로 2b · §3.8.2 · Step 6.19
-  ============================================================ -->
-  <div class="screen">
-    <div class="screen-label">
-      <span class="num">08</span>
-      <span class="step">STEP 6.19</span>
-      <span class="title">[C] (시나리오 2b) 액션 패널 🎥 → 등록 모달 빈 상태</span>
-      <span class="who consultant">컨설턴트</span>
-    </div>
-    <div class="frame">
-      <div class="sb">
-        <div class="sb-brand"><div class="logo">L</div>Libera</div>
-        <div class="sb-section">담당 학생</div>
-        <div class="sb-list">
-          <div class="item active"><div class="av online"></div><div class="info"><div class="nm" style="color:#FFF;">예진</div><div class="last">네 그 시간에 봬요!</div></div></div>
-          <div class="item"><div class="av online"></div><div class="info"><div class="nm">민수</div><div class="last">🎥 11/25 (화) 20:00</div></div></div>
-          <div class="item"><div class="av online"></div><div class="info"><div class="nm">지호</div><div class="last">수학 풀이 다시 봤어요</div></div><div class="unread">2</div></div>
-          <div class="item"><div class="av"></div><div class="info"><div class="nm">소율</div><div class="last">감사합니다 :)</div></div></div>
-        </div>
-      </div>
-
-      <div class="chat" style="position:relative;">
-        <div class="chat-top">
-          <div class="av online"></div>
-          <div class="who"><div class="name">예진 (학생)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
-        </div>
-        <div class="messages" style="opacity:0.35;">
-          <div class="day-sep">11/20 (목)</div>
-          <div class="msg-row">
-            <div class="av"></div>
-            <div class="stack">
-              <div class="bubble">샘 오프라인에서 말씀드린 거 그대로 12/02 화 20시로 잡아주실래요?</div>
-            </div>
-          </div>
-          <div class="msg-row right">
-            <div class="stack">
-              <div class="bubble">네 좋아요, 바로 잡을게요 👍</div>
-            </div>
-          </div>
-        </div>
-        <div class="input">
-          <div class="composer">
-            <div class="plus active">+</div>
-            <div class="field" style="color:#9CA3AF;">메시지 입력…</div>
-            <div class="send">전송</div>
-          </div>
-        </div>
-
-        <!-- 액션 패널 — `🎥 화상수업` 강조 -->
-        <div class="action-panel" style="bottom:auto; top:50px; right:auto; left:18px; width:300px;">
-          <div class="ap-section">주요 액션</div>
-          <div class="ap-grid">
-            <div class="ap-item hot"><div class="ic">🎥</div>화상수업</div>
-            <div class="ap-item"><div class="ic">🗳</div>설문</div>
-            <div class="ap-item"><div class="ic">✱</div>수행평가</div>
-            <div class="ap-item"><div class="ic">📎</div>자료 요청</div>
-          </div>
-          <div class="ap-divider"></div>
-          <div class="ap-secondary">
-            <span class="ap-s">📷 사진</span>
-            <span class="ap-s">📁 파일</span>
-            <span class="ap-s">⋯ 더보기</span>
-          </div>
-        </div>
-
-        <!-- 등록 모달 — 빈 상태 (§3.8.2 2b) -->
-        <div class="modal-overlay">
-          <div class="modal-box">
-            <div class="modal-head">
-              <span class="ic">🎥</span>
-              <span>화상수업 등록</span>
-              <div class="close">×</div>
-            </div>
-            <div class="modal-body">
-
-              <div class="field-row">
-                <div class="lbl"><span>시간</span><span class="req">*</span></div>
-                <div class="timeslot-row disabled" style="padding-left:2px;">
-                  <span class="drag" style="visibility:hidden;">⋮</span>
-                  <div class="picker date empty"><span class="ic">📅</span>날짜 선택</div>
-                  <div class="picker time empty"><span class="ic">⏰</span>--:--</div>
-                  <div class="picker dur empty"><span class="ic">⏱</span>소요 ▾</div>
-                </div>
-                <div class="hint">슬롯 행 컴포넌트 직접 등록 모드 — 단일 행 (§3.16.6). 다중 시간이 필요하면 설문 (§3.16) 권장.</div>
-              </div>
-
-              <div class="field-row">
-                <div class="lbl"><span>주제</span><span class="opt">선택</span></div>
-                <div class="input-line empty">예: 수능 9월 모의고사 리뷰</div>
-              </div>
-
-              <div class="field-row">
-                <div class="lbl"><span>메모</span><span class="opt">선택 · C 만 볼 수 있어요</span></div>
-                <textarea class="input-line empty">(빈 상태)</textarea>
-              </div>
-
-            </div>
-            <div class="modal-foot">
-              <span class="hint">필수 (*) 입력 후 등록</span>
-              <div class="secondary">취소</div>
-              <div class="primary disabled">등록</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="callout arrow" style="bottom:200px; left:18px;">시나리오 2b · 사전 오프라인 합의 케이스</div>
-      </div>
-    </div>
-    <p class="desc">spec §3.8.1 진입로 2b — 사전에 일정이 합의된 경우. `[+] → 🎥 화상수업` 으로 §3.8.2 등록 모달의 **빈 상태** 오픈. 시간 필드 = 슬롯 행 직접 등록 모드 (단일 행, `⋮` `[+]` `✕` 비활성), 주제·메모 빈. 시나리오 2a 의 (B) 분기 (학생이 라디오 없이 댓글로만 응답) 도 같은 진입점·같은 모달.</p>
-  </div>
-
-  <!-- ============================================================
-       Screen 09 — [C/S] 2b 카드 = 2a 카드와 시각 동일 (D2.15)
-       spec §3.8.10 · Step 6.19 끝
-  ============================================================ -->
-  <div class="screen">
-    <div class="screen-label">
-      <span class="num">09</span>
-      <span class="step">STEP 6.19</span>
-      <span class="title">[C/S] 2b 화상수업 카드 — 진입 경로 무관 시각 동일 (§3.8.10)</span>
-      <span class="who both">양측</span>
-    </div>
-    <div class="frame split-view" style="position:relative;">
-      <div class="vantage-banner">
-        <span class="v-c">컨설턴트 시점</span>
-        <span class="v-s">학생 시점 (예진)</span>
-      </div>
-
-      <div class="sb">
-        <div class="sb-brand"><div class="logo">L</div>Libera</div>
-        <div class="sb-section">담당 학생</div>
-        <div class="sb-list">
-          <div class="item active"><div class="av online"></div><div class="info"><div class="nm" style="color:#FFF;">예진</div><div class="last">🎥 12/02 (화) 20:00</div></div></div>
-          <div class="item"><div class="av online"></div><div class="info"><div class="nm">민수</div><div class="last">🎥 11/25 (화) 20:00</div></div></div>
-        </div>
-      </div>
-
-      <!-- 좌측 vantage: C (직접 등록 직후) -->
-      <div class="chat left-vantage">
-        <div class="chat-top">
-          <div class="av online"></div>
-          <div class="who"><div class="name">예진 (학생)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">≡ 메뉴</div></div>
-        </div>
-        <div class="messages">
-          <div class="day-sep">11/20 (목)</div>
-          <div class="msg-row right">
-            <div class="bk-stack">
-              <div class="who-name" style="align-self:flex-end;">Chloe · 09:14</div>
-              <div class="bk-card">
-                <div class="bar closed"></div>
-                <div class="body">
-                  <div class="bk-header">
-                    <span class="ic">🎥</span>
-                    <span>화상수업</span>
-                    <span class="badge scheduled">예약</span>
-                  </div>
-                  <div class="bk-body" style="font-weight:600;">수능 9월 모의고사 리뷰</div>
-                  <div class="bk-meta">
-                    <span>📅 12/02 (화) 20:00</span>
-                    <span>· 1h</span>
-                  </div>
-                  <div class="bk-divider"></div>
-                  <div class="bk-footer">
-                    <span class="cta outline">자세히 →</span>
-                  </div>
-                </div>
-              </div>
-              <div class="meta-line" style="align-self:flex-end;">09:14</div>
-            </div>
-          </div>
-        </div>
-        <div class="input">
-          <div class="composer">
-            <div class="plus">+</div>
-            <div class="field">메시지 입력…</div>
-            <div class="send">전송</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 우측 vantage: S -->
-      <div class="chat">
-        <div class="chat-top">
-          <div class="av online"></div>
-          <div class="who"><div class="name">Chloe (컨설턴트)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">≡ 메뉴</div></div>
-        </div>
-        <div class="messages">
-          <div class="day-sep">11/20 (목)</div>
-          <div class="msg-row">
-            <div class="av"></div>
-            <div class="bk-stack">
-              <div class="who-name">Chloe · 09:14</div>
-              <div class="bk-card">
-                <div class="bar closed"></div>
-                <div class="body">
-                  <div class="bk-header">
-                    <span class="ic">🎥</span>
-                    <span>화상수업</span>
-                    <span class="badge scheduled">예약</span>
-                  </div>
-                  <div class="bk-body" style="font-weight:600;">수능 9월 모의고사 리뷰</div>
-                  <div class="bk-meta">
-                    <span>📅 12/02 (화) 20:00</span>
-                    <span>· 1h</span>
-                  </div>
-                  <div class="bk-divider"></div>
-                  <div class="bk-footer">
-                    <span class="cta outline">자세히 →</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="input">
-          <div class="composer">
-            <div class="plus">+</div>
-            <div class="field">메시지 입력…</div>
-            <div class="send">전송</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="same-as-cap">▲ Screen 07 (2a) 와 시각 100% 동일 · 진입 경로만 다름</div>
-    </div>
-    <p class="desc">spec §3.8.10 — 시나리오 2a (설문 경유) 와 2b (직접 등록) 화상수업 카드는 **시각적으로 완전 동일**. 1 도메인 객체 = 1 카드 종류 (D2.15). 진입 경로 추적은 디테일 ② 풀 페이지 메타 캡션에서만 (Screen 12·14). 본 화면은 다른 학생 (예진) · 다른 시간 (12/02) 으로 시연하되 카드 자체는 Screen 07 과 픽셀 동일.</p>
-  </div>
-
-  <!-- ============================================================
-       Screen 10 — [C/S] 임박 T-15m · 카드 + sticky warning-soft
+       Screen 05 — [C/S] 임박 T-15m · 카드 + sticky warning-soft
        spec §3.8.4 (T-15m) · §3.8.5b · Step 6.20
   ============================================================ -->
   <div class="screen">
     <div class="screen-label">
-      <span class="num">10</span>
+      <span class="num">05</span>
       <span class="step">STEP 6.20</span>
       <span class="title">[C/S] 임박 T-15m · warning-soft (예열 단계)</span>
       <span class="who both">양측</span>
@@ -2153,7 +1516,7 @@
         <div class="chat-top">
           <div class="av online"></div>
           <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+          <div class="tools"><div class="t">≡ 메뉴</div></div>
         </div>
 
         <!-- 채팅방 sticky bar — warning-soft (§3.8.5b) -->
@@ -2165,6 +1528,7 @@
           <span class="enter-cta" style="background:#FFF; color:#7A5B17; border:1px solid #F0E2A8;">자세히 →</span>
         </div>
 
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="day-sep">11/25 (화)</div>
           <div class="msg-row right">
@@ -2203,16 +1567,16 @@
         </div>
       </div>
     </div>
-    <p class="desc">spec §3.8.4 T-15m **예열** — 카드 thin bar warning-soft + 헤더 `15분 후` 배지 + body 카운트다운 표기. 펄스 없음 — 점진 강조 (cry-wolf 회피, D2.6). 카드 CTA 여전히 `[자세히 →]`. 채팅방 sticky bar 활성 (warning-soft, 카운트다운 + 자세히 보기). C/S 양측 동일 시각 처리 — 본 화면은 C 시점이지만 학생 채팅방도 픽셀 동일.</p>
+    <p class="desc">spec §3.8.4 T-15m **예열** — 카드 thin bar warning-soft + 헤더 `15분 후` 배지 + body 카운트다운 표기. 펄스 없음 — 점진 강조 (cry-wolf 회피, 점진 강조). 카드 CTA 여전히 `[자세히 →]`. 채팅방 sticky bar 활성 (warning-soft, 카운트다운 + 자세히 보기). C/S 양측 동일 시각 처리 — 본 화면은 C 시점이지만 학생 채팅방도 픽셀 동일.</p>
   </div>
 
   <!-- ============================================================
-       Screen 11 — [C/S] 임박 T-5m · warning-strong + 펄스 + CTA 교체
+       Screen 06 — [C/S] 임박 T-5m · warning-strong + 펄스 + CTA 교체
        spec §3.8.4 (T-5m) · Step 6.20
   ============================================================ -->
   <div class="screen">
     <div class="screen-label">
-      <span class="num">11</span>
+      <span class="num">06</span>
       <span class="step">STEP 6.20</span>
       <span class="title">[C/S] 임박 T-5m · warning-strong + 펄스 · CTA `[입장하기 →]` 교체</span>
       <span class="who both">양측</span>
@@ -2231,7 +1595,7 @@
         <div class="chat-top">
           <div class="av online"></div>
           <div class="who"><div class="name">민수 (학생)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+          <div class="tools"><div class="t">≡ 메뉴</div></div>
         </div>
 
         <!-- 채팅방 sticky bar — warning-strong + 펄스 -->
@@ -2244,6 +1608,7 @@
           <div class="pulse-ring"></div>
         </div>
 
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="day-sep">11/25 (화)</div>
           <div class="msg-row right">
@@ -2289,12 +1654,12 @@
   </div>
 
   <!-- ============================================================
-       Screen 12 — [C] 입장하기 → 디테일 ② 풀 페이지 (시작 직전)
+       Screen 07 — [C] 입장하기 → 디테일 ② 풀 페이지 (시작 직전)
        spec §3.8.5d · §3.8.7 · Step 6.21
   ============================================================ -->
   <div class="screen">
     <div class="screen-label">
-      <span class="num">12</span>
+      <span class="num">07</span>
       <span class="step">STEP 6.21</span>
       <span class="title">[C] 디테일 ② 풀 페이지 — 메인 영역 상단 탭 전환 · `[시작]` 직전</span>
       <span class="who consultant">컨설턴트</span>
@@ -2316,7 +1681,7 @@
           <div class="tab active"><span class="ic">🎥</span>화상수업</div>
           <div class="tab"><span class="ic">📁</span>자료실</div>
           <div class="tab"><span class="ic">✱</span>수행평가</div>
-          <div class="tab" style="margin-left:auto;"><span class="ic">📌</span>고정</div>
+          <div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div>
         </div>
 
         <!-- 화상수업 본 페이지 메타바 -->
@@ -2337,20 +1702,20 @@
         <div class="fullpage-body">
           <!-- 진입 경로 캡션 (§3.8.10) -->
           <div style="font-size:11px; color:#6E7681; padding:4px 2px;">
-            🗳 이 수업은 <a href="#" style="color:#2563EB;">타임슬롯 설문 (11/19)</a> 에서 잡힌 일정입니다.
+            💬 이 수업은 <a href="#" style="color:#2563EB;">조율중 쓰레드 (11/19)</a> 에서 잡힌 일정입니다.
           </div>
 
-          <!-- 수업 자료 (빈) -->
+          <!-- 수업 메타 (빈) -->
           <div class="fullpage-section">
             <div class="sec-head">
               <span>📝</span>
-              <span>수업 자료</span>
+              <span>수업 메타</span>
               <span class="cnt">0</span>
             </div>
             <div class="sec-body">
               <div class="rich-empty">
-                수업 중·후에 자료와 메모를 누적하세요<br>
-                <span style="font-size:11px; color:#C7CACF;">Rich-text 본문 · 인라인 첨부 (§3.2.4 패턴) · C 만 편집</span>
+                수업 중·후에 자료·대화는 우측 쓰레드에 누적됩니다<br>
+                <span style="font-size:11px; color:#C7CACF;">디테일 ① 쓰레드에서 C/S 모두 답글 가능</span>
               </div>
             </div>
           </div>
@@ -2364,7 +1729,7 @@
             </div>
             <div class="sec-body" style="display:flex; align-items:center; gap:10px;">
               <span style="font-size:13px;">⏸</span>
-              <span>수업 `[시작]` 누르면 자동 기록 — 입장 시각 · 퇴장 시각 · 실제 진행 시간 + 1줄 노트 (§3.8.8)</span>
+              <span>수업 `[시작]` 누르면 자동 기록 — 상태 + 사유/노트 (§3.8.8)</span>
             </div>
           </div>
         </div>
@@ -2372,16 +1737,16 @@
 
       <div class="callout" style="top:60px; left:50%; transform:translateX(-50%); background:#1F2328; color:#FFF; border-color:#1F2328;">메시지 → 화상수업 탭으로 메인 전환 · 우측 패널 자동 닫힘</div>
     </div>
-    <p class="desc">spec §3.8.7 디테일 ② **풀 페이지** — 채팅방 메인 영역의 상단 탭 (`메시지 / 화상수업 / 자료실 / 수행평가 / 고정`, §3.15 카테고리 탭) 이 `화상수업` 으로 전환되며 메인 영역이 풀 페이지로 표시. **우측 사이드 패널 자동 닫힘** (`.frame.no-right` — 메인이 풀이라 중복 회피). 메타바: 일시 + 주제 + `[입장하기 ↗ Zoom 새 탭]` + `[▶ 시작]` + `✏ 메타 편집` + `⋯`. **`수업 자료` 빈 상태**: "수업 중·후에 자료와 메모를 누적하세요" placeholder (§3.2.4 rich-text 패턴). **`출석` 섹션 비활성**: `[시작]` 직전. 학생 시점은 동일 구조지만 모든 액션 read-only (§3.8.9).</p>
+    <p class="desc">spec §3.8.7 디테일 ② **풀 페이지** — 채팅방 메인 영역의 상단 탭 (`메시지 / 화상수업 / 자료실 / 수행평가 / 메시지 북마크 / 크레딧 사용내역 / 서면수업`, §3.15 상단 탭) 이 `화상수업` 으로 전환되며 메인 영역이 풀 페이지로 표시. **우측 사이드 패널 자동 닫힘** (`.frame.no-right` — 메인이 풀이라 중복 회피). 메타바: 일시 + 주제 + `[입장하기 ↗ Zoom 새 탭]` + `[▶ 시작]` + `✏ 메타 편집` + `⋯`. **`수업 메타` 빈 상태**: "수업 중·후에 자료·대화는 우측 쓰레드에 누적됩니다" placeholder (§3.2.4 rich-text 패턴). **`출석` 섹션 비활성**: `[시작]` 직전. 학생 시점은 동일 구조지만 모든 액션 read-only (§3.8.9).</p>
   </div>
 
   <!-- ============================================================
-       Screen 13 — [C↔S] 디테일 ① 우측 패널 (🎥) · 시간 조정 답글
+       Screen 08 — [C↔S] 디테일 ① 우측 패널 (🎥) · 시간 조정 답글
        spec §3.8.6 · Step 6.22
   ============================================================ -->
   <div class="screen">
     <div class="screen-label">
-      <span class="num">13</span>
+      <span class="num">08</span>
       <span class="step">STEP 6.22</span>
       <span class="title">[C↔S] 디테일 ① 우측 패널 (🎥) — 시간 조정 대화</span>
       <span class="who both">양측</span>
@@ -2400,8 +1765,9 @@
         <div class="chat-top">
           <div class="av online"></div>
           <div class="who"><div class="name">예진 (학생)</div><div class="status">접속 중</div></div>
-          <div class="tools"><div class="t">🔍 검색</div><div class="t">≡ 메뉴</div></div>
+          <div class="tools"><div class="t">≡ 메뉴</div></div>
         </div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="day-sep">11/30 (일)</div>
           <div class="msg-row right">
@@ -2512,14 +1878,14 @@
   </div>
 
   <!-- ============================================================
-       Screen 14 — [C] 디테일 ② 진행 중 → 자료 누적 → 종료 카드 미리보기
+       Screen 09 — [C] 디테일 ② 진행 중 → 출석 확인 → 종료 카드 미리보기
        spec §3.8.7 · §3.8.8 · §3.8.3 (종료) · Step 6.23~6.24
   ============================================================ -->
   <div class="screen">
     <div class="screen-label">
-      <span class="num">14</span>
+      <span class="num">09</span>
       <span class="step">STEP 6.23 → 6.24</span>
-      <span class="title">[C] 진행 중 → 자료 누적 → `[종료]` · 종료 카드 미리보기</span>
+      <span class="title">[C] 진행 중 → 출석 확인 → `[종료]` · 종료 카드 미리보기</span>
       <span class="who consultant">컨설턴트</span>
     </div>
     <div class="frame no-right">
@@ -2538,7 +1904,7 @@
           <div class="tab active"><span class="ic">🎥</span>화상수업</div>
           <div class="tab"><span class="ic">📁</span>자료실</div>
           <div class="tab"><span class="ic">✱</span>수행평가</div>
-          <div class="tab" style="margin-left:auto;"><span class="ic">📌</span>고정</div>
+          <div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div>
         </div>
 
         <div class="lesson-meta-bar">
@@ -2558,14 +1924,14 @@
 
         <div class="fullpage-body">
           <div style="font-size:11px; color:#6E7681; padding:4px 2px;">
-            🗳 이 수업은 <a href="#" style="color:#2563EB;">타임슬롯 설문 (11/19)</a> 에서 잡힌 일정입니다.
+            💬 이 수업은 <a href="#" style="color:#2563EB;">조율중 쓰레드 (11/19)</a> 에서 잡힌 일정입니다.
           </div>
 
-          <!-- 수업 자료 (누적) -->
+          <!-- 수업 메타 (누적) -->
           <div class="fullpage-section">
             <div class="sec-head">
               <span>📝</span>
-              <span>수업 자료</span>
+              <span>수업 메타</span>
               <span class="cnt">3</span>
             </div>
             <div class="sec-body">
@@ -2595,16 +1961,16 @@
                 <div class="lbl">상태</div>
                 <div class="val"><span class="select-dd attend">✅ 출석 ▾</span></div>
 
-                <div class="lbl">입장 시각 (자동)</div>
-                <div class="val">19:58</div>
+                <div class="lbl">사유 / 노트</div>
+                <div class="val">정상 출석 · 특이사항 없음</div>
 
-                <div class="lbl">퇴장 시각</div>
-                <div class="val" style="color:#9CA3AF;">— (진행 중)</div>
+                <div class="lbl">수정 권한</div>
+                <div class="val" style="color:#9CA3AF;">C 전용</div>
 
-                <div class="lbl">실제 진행 시간</div>
-                <div class="val" style="color:#DC2626; font-weight:700;">1h 2m · count up</div>
+                <div class="lbl">상태 설명</div>
+                <div class="val" style="color:#DC2626; font-weight:700;">출석/지각/결석 중 선택</div>
 
-                <div class="lbl">1줄 노트</div>
+                <div class="lbl">사유 / 노트</div>
                 <div class="val">
                   <div class="note-line">학생이 본인의 SAT 점수와 관련해 솔직한 고민 공유 — 다음 회차 메인 토픽으로 가져가자.</div>
                 </div>
@@ -2644,7 +2010,7 @@
         </div>
       </div>
     </div>
-    <p class="desc">spec §3.8.7 풀 페이지 **진행 중** — 메타바: `🔴 진행 중` pill + 진행 시간 `1h 2m` count up + `[⏹ 종료]` 강조 (danger 색). **`수업 자료`** body rich-text "자기소개서 구조 합의" + `자기소개서_초안_v1.pdf` 인라인 첨부 (§3.2.4). **`출석`** 활성 (§3.8.8) — 3 상태 ▾ (`출석/지각/결석`) 기본값 `출석` · 입장 시각 자동 `19:58` · 진행 시간 count up · 1줄 노트 (F12 리포트 inline 인용 자원). **하단 callout** = `[종료]` 클릭 후 채팅 카드 미리보기 — 회색 thin bar + `· 종료` 배지 + body 일시·진행 시간·`✅ 출석` 한 줄 (§3.8.3 미니멀) + action `[자세히 →]` (디테일 ② 진입 유지). 학생 시점: 본 풀 페이지의 `수업 자료` / `출석` 모두 read-only (§3.8.9).</p>
+    <p class="desc">spec §3.8.7 풀 페이지 **진행 중** — 메타바: `🔴 진행 중` pill + `[⏹ 종료]` 강조 (danger 색). **`수업 메타`** **`출석`** 활성 (§3.8.8) — 3 상태 ▾ (`출석/지각/결석`) 기본값 `출석` · 사유/노트. **하단 callout** = `[종료]` 클릭 후 채팅 카드 미리보기 — 회색 thin bar + `· 종료` 배지 + body 일시·진행 시간·`✅ 출석` 한 줄 (§3.8.3 미니멀) + action `[자세히 →]` (디테일 ② 진입 유지). 학생 시점: 본 풀 페이지의 `출석` 모두 read-only (§3.8.9).</p>
   </div>
 
 </div>

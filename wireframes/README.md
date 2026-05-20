@@ -18,11 +18,16 @@
 
 ```
 wireframes/
-├── README.md                        ← 본 인덱스 (유일한 글로벌 문서)
+├── index.html                       ← 브라우저용 단일 인덱스
+├── README.md                        ← 문서형 인덱스
 ├── desktop-tablet/                  ← 1차 산출물
 │   ├── onboarding.html
 │   ├── composer-rich-input.html
-│   └── notices.html
+│   ├── notices.html
+│   ├── thread-detail.html
+│   ├── assignment.html
+│   ├── video-lesson-booking.html
+│   └── message-bookmark.html
 └── _archived/
     └── mobile/
         └── onboarding.html
@@ -35,9 +40,10 @@ wireframes/
 | [`onboarding`](./desktop-tablet/onboarding.html) | 학생 배정 → 첫 인삿말 → 확인 reaction → hover `💬` → 우측 thread 패널 | `#flow` `#empty-state` `#thread` `#reply` `#ack-reaction` `#slack-model` | 9 | §3.5 쓰레드 · §6 시나리오 |
 | [`composer-rich-input`](./desktop-tablet/composer-rich-input.html) | 정말정말 간편한 수식 입력 + 사진·파일 첨부 (Slack 작성 + 인라인 첨부 wrap) | `#feature` `#composer` `#math` `#attachment` `#drag-drop` `#slack-model` | 9 | §3.2 입력/작성 |
 | [`notices`](./desktop-tablet/notices.html) | 공지 — 메시지 공지화 → 다건 관리 → 댓글 → 만료 | `#feature` `#notices` `#flow` `#student-side` | 9 | §3.6 공지 |
-| [`thread-detail`](./desktop-tablet/thread-detail.html) | 쓰레드 디테일 — Slack 모델 (메시지 = 쓰레드 + 답글 누적, 우측 사이드 패널 380px) | `#feature` `#thread` `#right-panel` `#slack-model` | 9 | §3.5 쓰레드 · §3.6.8 공지 댓글 (비교) |
-| [`assignment`](./desktop-tablet/assignment.html) | 수행평가 — 생성 모달 (C/S 한 모달, 다중 마감, picker inline 펼침) · BlockKit 카드 · lifecycle 4 상태 · 우측 thread 패널 (Slack 식 좌측 정렬) · mini share embed · 패널 상태 보조 (로딩/권한/시작 메시지 삭제) | `#feature` `#assignment` `#blockkit` `#lifecycle` `#right-panel` `#slack-model` | 11 | §3.13 수행평가 · §3.5.4 우측 사이드 패널 (공유 컴포넌트) |
-| [`video-lesson-booking`](./desktop-tablet/video-lesson-booking.html) | 화상수업 — 타임슬롯 설문 경유 (2a) + 직접 등록 (2b) 두 진입로의 단일 모델 수렴 → 임박 (T-15m/T-5m) · 진행 중 · 종료 · 디테일 ① 우측 패널 + ② 메인 영역 상단 탭 풀 페이지 | `#feature` `#lesson` `#poll` `#timeslot` `#blockkit` `#lifecycle` `#right-panel` `#slack-model` `#direct-booking` | 14 | §3.16 설문 · §3.8 화상수업 · §6 `video-lesson-booking` (Step 6.15~6.24) · §7 row 17~21 |
+| [`thread-detail`](./desktop-tablet/thread-detail.html) | 쓰레드 디테일 — Slack 모델 (메시지 = 쓰레드 + 답글 누적, 우측 사이드 패널 380px) + 공지 댓글 패널 변형 | `#feature` `#thread` `#right-panel` `#slack-model` | 9 | §3.5 쓰레드 · §3.6.7 공지 댓글 |
+| [`assignment`](./desktop-tablet/assignment.html) | 수행평가 — 메타 모달(과목·마감일) → composer 상단 메타 strip → 본문/첨부 전송 · BlockKit 카드 · lifecycle 4 상태 · 우측 thread 패널 | `#feature` `#assignment` `#blockkit` `#lifecycle` `#right-panel` `#main-area-tab` `#slack-model` | 10 | §3.13 수행평가 · §3.5.2 우측 사이드 패널 (공유 컴포넌트) |
+| [`video-lesson-booking`](./desktop-tablet/video-lesson-booking.html) | 화상수업 — 메타 모달(시간·주제) → composer 상단 메타 strip → 본문 전송 → 조율중/예약 카드 · 임박 · 진행 · 종료 · 디테일 ① 우측 패널 + ② 메인 영역 상단 탭 풀 페이지 | `#feature` `#lesson` `#blockkit` `#lifecycle` `#right-panel` `#main-area-tab` `#slack-model` | 9 | §3.8 화상수업 · §6 `video-lesson-booking` · §7 row 13~16 |
+| [`message-bookmark`](./desktop-tablet/message-bookmark.html) | 메시지 북마크 — hover `🔖` → 선택 모드 (좌측 체크박스 + 기준 메시지 잠금 + composer 자리 컨트롤바) → 제목 prompt → `메시지 북마크` 탭 일람 + 우측 380px 디테일 패널 (묶인 메시지 `💬` → 쓰레드뷰 swap). 선택 모드 = 재사용 컴포넌트 (크레딧 청구 공유) | `#feature` `#bookmark` `#selection-mode` `#right-panel` `#main-area-tab` `#slack-model` | 8 | §3.4 메시지 북마크 · §3.5.2 우측 패널 (공유) |
 
 ## 태그 사전
 
@@ -49,26 +55,27 @@ wireframes/
 | `#math` | 수식 입력/렌더링 |
 | `#attachment` | 사진·파일 첨부 |
 | `#drag-drop` | 드래그 앤 드롭 |
-| `#thread` | Slack thread 시스템 (메시지 hover `💬` → 우측 패널, footer 라벨 없음) |
+| `#thread` | Slack thread 시스템 (메시지 hover `💬` 또는 `💬 N개 댓글` 요약 row → 우측 패널) |
 | `#notices` | 공지 시스템 |
-| `#reply` | 답장 (인용) |
+| `#reply` | 답장 = 쓰레드 진입 |
 | `#empty-state` | 빈 상태 화면 |
 | `#ack-reaction` | 자동 읽음·전송 표시 대신 명시적 `✓` 확인 reaction |
 | `#student-side` | 학생측 화면 비중이 큼 |
 | `#right-panel` | 우측 사이드 패널 (디테일 컴포넌트) 시연 |
 | `#slack-model` | Slack 1:1 매핑 패턴 채택 (검증된 mental model) |
-| `#assignment` | 수행평가 도메인 (생성 모달 / BlockKit 카드 / 우측 thread 패널) |
+| `#assignment` | 수행평가 도메인 (메타 모달 / composer strip / BlockKit 카드 / 우측 thread 패널) |
 | `#blockkit` | Slack BlockKit 메시지 패턴 — 외곽선 박스 없이 블록 구성 (header / divider / section / context) |
 | `#lifecycle` | 상태 전이 (등록 / 임박 / 마감 / 종료) 시각 시그널 시연 |
-| `#lesson` | 화상수업 도메인 (예약 / 임박 / 진행 / 종료 + Zoom 등 외부 미팅 링크) |
-| `#poll` | 설문 (BlockKit interactive 메시지 + 쓰레드 응답) |
-| `#timeslot` | 타임슬롯 (시간 후보 라디오, `이 시간으로 잡기` 인라인) |
-| `#direct-booking` | 직접 등록 진입 (`[+] → 액션 패널`) — 설문 경유 없이 단일 시간 등록 |
+| `#lesson` | 화상수업 도메인 (조율중 / 예약 / 임박 / 진행 / 종료 + 외부 미팅 링크) |
+| `#bookmark` | 메시지 북마크 (hover `🔖` → 다중 선택 → 제목 묶음 → `메시지 북마크` 탭 일람) |
+| `#selection-mode` | 메시지 다중 선택 모드 (좌측 체크박스 + composer 자리 컨트롤바). 재사용 컴포넌트 — 크레딧 청구가 공유 |
+| `#main-area-tab` | 메인 영역 상단 탭 (도메인 객체 일람, §3.15 — 메시지 / 화상수업 / 자료실 / 수행평가 / 메시지 북마크 / 크레딧 사용내역 / 서면수업) |
 
 > 태그는 자유롭게 추가 가능. 새 태그가 두 군데 이상에서 쓰이기 시작하면 본 사전에 등재한다.
 
 ## 보는 법
 
+- 브라우저용 단일 진입점: [`index.html`](./index.html)
 - 각 HTML 파일은 단일 페이지 정적 산출물 — **브라우저에서 더블클릭하면 그대로 열린다.**
 - 모든 화면이 한 페이지에 세로로 쌓여있어 스크롤하며 비교 가능.
 

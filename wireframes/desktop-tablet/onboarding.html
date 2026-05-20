@@ -5,16 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>채팅 UI 와이어프레임 — onboarding (Desktop+Tablet)</title>
 <style>
+  :root {
+    --color-bg-page: #F4F5F7;
+    --color-surface: #FFFFFF;
+    --color-surface-subtle: #FBFBFC;
+    --color-text: #1F2328;
+    --color-text-muted: #6E7681;
+    --color-text-faint: #8B919A;
+    --color-border: #E5E7EB;
+    --color-border-strong: #D1D5DB;
+    --color-primary: #2563EB;
+    --color-accent: #5E27F0;
+    --color-accent-soft: #EEE7FF;
+    --color-accent-wash: #F4EDFF;
+    --color-success: #16A34A;
+    --color-success-soft: #ECFDF5;
+    --color-warning: #B45309;
+    --color-warning-soft: #FEF3C7;
+    --color-danger: #EF4444;
+    --color-danger-soft: #FEE2E2;
+    --space-page-x: 32px;
+    --space-page-top: 48px;
+    --space-screen-gap: 56px;
+    --frame-width: 1280px;
+    --frame-height: 760px;
+    --sidebar-width: 260px;
+    --right-panel-width: 380px;
+    --radius-frame: 14px;
+    --radius-card: 8px;
+    --radius-composer: 10px;
+    --shadow-frame: 0 6px 18px rgba(0,0,0,0.05);
+    --shadow-popover: 0 6px 18px rgba(0,0,0,0.10);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     padding: 48px 32px 96px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    background: #F4F5F7;
-    color: #1F2328;
+    font-family: var(--font-sans);
+    background: var(--color-bg-page);
+    color: var(--color-text);
   }
   h1 { font-size: 24px; margin: 0 0 6px; font-weight: 700; }
-  .subtitle { font-size: 13px; color: #6E7681; margin: 0 0 32px; }
+  .subtitle { font-size: 13px; color: var(--color-text-muted); margin: 0 0 32px; }
   .page-meta {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 4px 10px; border-radius: 12px;
@@ -29,11 +62,11 @@
     padding: 16px 20px;
     border: 1px dashed #6E7681;
     border-radius: 12px;
-    background: #FFF;
+    background: var(--color-surface);
     font-size: 12px; color: #444; line-height: 1.7;
     max-width: 1280px;
   }
-  .legend b { color: #1F2328; }
+  .legend b { color: var(--color-text); }
   .legend .row { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
   .legend .item { display: flex; align-items: center; gap: 6px; }
   .legend .swatch { width: 18px; height: 12px; border-radius: 3px; border: 1px solid #1F2328; }
@@ -57,9 +90,9 @@
   }
   .screen-label .step {
     color: #5E27F0; font-size: 11px; font-weight: 700;
-    background: #EEE7FF; padding: 4px 10px; border-radius: 12px;
+    background: var(--color-accent-soft); padding: 4px 10px; border-radius: 12px;
   }
-  .screen-label .title { font-size: 15px; font-weight: 600; color: #1F2328; }
+  .screen-label .title { font-size: 15px; font-weight: 600; color: var(--color-text); }
   .screen-label .who {
     font-size: 11px; color: #FFF;
     padding: 4px 8px; border-radius: 10px; font-weight: 600;
@@ -67,7 +100,7 @@
   .who.consultant { background: #2563EB; }
   .who.student { background: #16A34A; }
   .desc {
-    font-size: 12px; color: #6E7681;
+    font-size: 12px; color: var(--color-text-muted);
     margin: 10px 0 0; line-height: 1.6;
     max-width: 1280px;
   }
@@ -76,8 +109,8 @@
     width: 100%;
     max-width: 1280px;
     height: 760px;
-    background: #FFFFFF;
-    border: 1.5px solid #1F2328;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-text);
     border-radius: 14px;
     overflow: hidden;
     display: grid;
@@ -91,15 +124,15 @@
 
   /* ---------- Left sidebar (Consultant) ---------- */
   .sb {
-    border-right: 1px solid #E5E7EB;
-    background: #FBFBFC;
+    border-right: 1px solid var(--color-border);
+    background: var(--color-surface-subtle);
     display: flex; flex-direction: column;
     overflow: hidden;
   }
   .sb-brand {
     height: 56px; padding: 0 16px;
     display: flex; align-items: center; gap: 8px;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid var(--color-border);
     font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
   }
   .sb-brand .logo {
@@ -111,7 +144,7 @@
   .sb-section {
     padding: 14px 16px 6px;
     font-size: 10px; font-weight: 700;
-    color: #8B919A; letter-spacing: 0.8px;
+    color: var(--color-text-faint); letter-spacing: 0.8px;
     text-transform: uppercase;
   }
   .sb-nav { padding: 0 8px; }
@@ -149,8 +182,8 @@
     background: #16A34A; border: 2px solid #FBFBFC;
   }
   .sb-list .item .info { display: flex; flex-direction: column; gap: 1px; flex: 1; min-width: 0; }
-  .sb-list .item .nm { font-size: 12px; font-weight: 600; color: #1F2328; }
-  .sb-list .item .last { font-size: 10px; color: #8B919A; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sb-list .item .nm { font-size: 12px; font-weight: 600; color: var(--color-text); }
+  .sb-list .item .last { font-size: 10px; color: var(--color-text-faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sb-list .item .badge {
     background: #EF4444; color: #FFF;
     border-radius: 9px; padding: 1px 6px; font-size: 9px; font-weight: 700;
@@ -170,9 +203,9 @@
   .chat { display: flex; flex-direction: column; min-width: 0; }
   .chat-top {
     height: 56px; padding: 0 18px;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid var(--color-border);
     display: flex; align-items: center; gap: 12px;
-    background: #FFF;
+    background: var(--color-surface);
   }
   .chat-top .av {
     width: 32px; height: 32px; border-radius: 50%;
@@ -190,18 +223,22 @@
   }
   .chat-top .who { display: flex; flex-direction: column; }
   .chat-top .who .name { font-size: 14px; font-weight: 600; }
-  .chat-top .who .status { font-size: 11px; color: #6E7681; }
+  .chat-top .who .status { font-size: 11px; color: var(--color-text-muted); }
   .chat-top .tools { margin-left: auto; display: flex; gap: 8px; }
   .chat-top .tools .t {
     height: 32px; padding: 0 10px;
     border: 1px solid #D1D5DB; border-radius: 8px;
     display: flex; align-items: center; gap: 6px;
     font-size: 11px; color: #4B5563;
-    background: #FFF;
+    background: var(--color-surface);
   }
   .chat-top .tools .t.toggle-on {
-    border-color: #5E27F0; background: #EEE7FF; color: #5E27F0; font-weight: 600;
+    border-color: #5E27F0; background: var(--color-accent-soft); color: #5E27F0; font-weight: 600;
   }
+  .maintab-bar { display: flex; align-items: stretch; height: 38px; border-bottom: 1px solid var(--color-border); background: var(--color-surface-subtle); padding: 0 18px; flex-shrink: 0; overflow-x: auto; }
+  .maintab-bar .tab { display: flex; align-items: center; gap: 6px; padding: 0 14px; font-size: 12px; color: var(--color-text-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; flex: 0 0 auto; }
+  .maintab-bar .tab.active { color: var(--color-text); font-weight: 700; border-bottom-color: var(--color-text); background: var(--color-surface); }
+  .maintab-bar .tab .ic { font-size: 13px; }
 
   .notice {
     padding: 10px 18px; background: #FEF3C7; border-bottom: 1px solid #F0E2A8;
@@ -221,14 +258,14 @@
     padding: 18px 24px;
     display: flex; flex-direction: column;
     gap: 14px;
-    background: #FFF;
+    background: var(--color-surface);
     position: relative;
   }
 
   .day-sep {
     align-self: center;
-    font-size: 10px; color: #8B919A;
-    padding: 2px 12px; background: #F4F5F7; border-radius: 10px;
+    font-size: 10px; color: var(--color-text-faint);
+    padding: 2px 12px; background: var(--color-bg-page); border-radius: 10px;
     margin: 4px 0;
   }
 
@@ -240,7 +277,7 @@
   }
   .msg-row .stack { display: flex; flex-direction: column; max-width: 60%; gap: 4px; }
   .msg-row.right .stack { align-items: flex-start; }
-  .msg-row .who-name { font-size: 11px; color: #6E7681; padding-left: 4px; }
+  .msg-row .who-name { font-size: 11px; color: var(--color-text-muted); padding-left: 4px; }
 
   .bubble {
     background: transparent;
@@ -248,7 +285,7 @@
     border-radius: 0;
     font-size: 13px;
     line-height: 1.55;
-    color: #1F2328;
+    color: var(--color-text);
     max-width: 620px;
   }
   .msg-row.right .bubble {
@@ -263,20 +300,9 @@
   .msg-row.right .who-name,
   .msg-row.right .meta-line { text-align: left !important; }
   .bubble.long { white-space: pre-line; }
-  .bubble .reply-quote {
-    border-left: 3px solid #6E7681;
-    padding: 6px 10px;
-    margin-bottom: 6px;
-    font-size: 11px;
-    color: #6E7681;
-    background: rgba(0,0,0,0.04);
-    border-radius: 4px;
-  }
-  .bubble .reply-quote b { color: #1F2328; }
-
   .meta-line {
     display: flex; gap: 8px; align-items: center;
-    font-size: 10px; color: #8B919A;
+    font-size: 10px; color: var(--color-text-faint);
     padding: 0 4px;
   }
   .meta-line.read { color: #2563EB; }
@@ -294,32 +320,21 @@
   .input {
     padding: 12px 18px 16px;
     border-top: 1px solid #E5E7EB;
-    background: #FFF;
+    background: var(--color-surface);
     flex-shrink: 0;
   }
   .slack-composer {
-    border: 1.5px solid #1F2328;
+    border: 1.5px solid var(--color-text);
     border-radius: 10px;
-    background: #FFF;
+    background: var(--color-surface);
     overflow: hidden;
     display: flex; flex-direction: column;
   }
   .slack-composer.focused { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
 
-  .slack-reply {
-    padding: 8px 12px;
-    background: #F4F7FB;
-    border-bottom: 1px solid #E5E7EB;
-    display: flex; align-items: center; gap: 10px;
-    font-size: 11px; color: #4B5563;
-  }
-  .slack-reply .label { color: #2563EB; font-weight: 700; }
-  .slack-reply .body { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .slack-reply .close { color: #9CA3AF; cursor: pointer; }
-
   .slack-format {
     padding: 6px 8px;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid var(--color-border);
     display: flex; align-items: center; gap: 1px;
     background: #FAFAFC;
     flex-wrap: wrap;
@@ -341,7 +356,7 @@
     font-style: italic; font-size: 16px;
     color: #5E27F0; font-weight: 600;
   }
-  .slack-format .fbtn.math:hover { background: #EEE7FF; }
+  .slack-format .fbtn.math:hover { background: var(--color-accent-soft); }
   .slack-format .fdiv {
     width: 1px; height: 16px; background: #D1D5DB; margin: 0 6px;
   }
@@ -352,9 +367,9 @@
     font-size: 13px;
     color: #9CA3AF;
     line-height: 1.55;
-    background: #FFF;
+    background: var(--color-surface);
   }
-  .slack-body.typed { color: #1F2328; }
+  .slack-body.typed { color: var(--color-text); }
   .slack-body .caret {
     display: inline-block; width: 1px; height: 14px;
     background: #1F2328; vertical-align: middle;
@@ -367,7 +382,7 @@
     padding: 6px 6px;
     border-top: 1px solid #E5E7EB;
     display: flex; align-items: center; gap: 1px;
-    background: #FFF;
+    background: var(--color-surface);
   }
   .slack-actions .abtn {
     width: 32px; height: 32px;
@@ -386,7 +401,7 @@
     font-size: 16px;
   }
   .slack-actions .abtn.plus.active {
-    background: #1F2328; color: #FFF; border-color: #1F2328;
+    background: #1F2328; color: #FFF; border-color: var(--color-text);
   }
   .slack-actions .abtn.aa { font-weight: 800; font-size: 11px; letter-spacing: -0.5px; }
   .slack-actions .abtn.math {
@@ -394,54 +409,31 @@
     font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
     font-style: italic; font-size: 17px; font-weight: 600;
   }
-  .slack-actions .abtn.math:hover { background: #EEE7FF; }
+  .slack-actions .abtn.math:hover { background: var(--color-accent-soft); }
   .slack-actions .spacer { flex: 1; }
   .slack-actions .send {
-    display: flex; align-items: stretch;
+    height: 30px; padding: 0 14px;
     border-radius: 6px;
-    overflow: hidden;
     margin-left: 6px;
-  }
-  .slack-actions .send .main {
-    height: 30px; padding: 0 12px;
     background: #007A5A; color: #FFF;
     font-size: 12px; font-weight: 700;
-    display: flex; align-items: center; gap: 6px;
-  }
-  .slack-actions .send .arrow {
-    width: 26px;
-    background: #007A5A; color: #FFF;
-    border-left: 1px solid rgba(255,255,255,0.2);
     display: flex; align-items: center; justify-content: center;
-    font-size: 9px;
   }
-  .slack-actions .send.disabled .main,
-  .slack-actions .send.disabled .arrow {
-    background: #E5E7EB; color: #9CA3AF;
-  }
-  .slack-actions .send.disabled .arrow { border-left-color: rgba(0,0,0,0.05); }
+  .slack-actions .send.disabled { background: #E5E7EB; color: #9CA3AF; }
 
   /* ---------- Right panel ---------- */
   .rp {
-    border-left: 1px solid #E5E7EB;
-    background: #FBFBFC;
+    border-left: 1px solid var(--color-border);
+    background: var(--color-surface-subtle);
     display: flex; flex-direction: column;
     overflow: hidden;
   }
   .rp-top {
     height: 56px; padding: 0 18px;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid var(--color-border);
     display: flex; align-items: center;
     font-size: 13px; font-weight: 600;
   }
-  .rp-tabs {
-    display: flex; gap: 4px; padding: 8px 14px;
-    border-bottom: 1px solid #E5E7EB;
-  }
-  .rp-tabs .tab {
-    padding: 6px 10px; font-size: 11px; color: #6E7681; border-radius: 6px;
-  }
-  .rp-tabs .tab.active { background: #1F2328; color: #FFF; font-weight: 600; }
   .rp-content { padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
 
   .stu-profile {
@@ -453,41 +445,41 @@
     background: #D1D5DB; margin: 0 auto 10px;
   }
   .stu-profile .nm { font-size: 14px; font-weight: 700; }
-  .stu-profile .sub { font-size: 11px; color: #6E7681; margin-top: 2px; }
+  .stu-profile .sub { font-size: 11px; color: var(--color-text-muted); margin-top: 2px; }
   .stat-grid {
     display: grid; grid-template-columns: 1fr 1fr;
     gap: 8px;
   }
   .stat-cell {
-    border: 1px solid #E5E7EB; border-radius: 8px;
-    padding: 10px; text-align: center; background: #FFF;
+    border: 1px solid var(--color-border); border-radius: 8px;
+    padding: 10px; text-align: center; background: var(--color-surface);
   }
-  .stat-cell .v { font-size: 16px; font-weight: 700; color: #1F2328; }
-  .stat-cell .l { font-size: 10px; color: #6E7681; margin-top: 2px; }
+  .stat-cell .v { font-size: 16px; font-weight: 700; color: var(--color-text); }
+  .stat-cell .l { font-size: 10px; color: var(--color-text-muted); margin-top: 2px; }
 
   .rp-list { display: flex; flex-direction: column; gap: 6px; }
   .rp-item {
-    border: 1px solid #E5E7EB; border-radius: 8px;
-    padding: 10px; background: #FFF;
+    border: 1px solid var(--color-border); border-radius: 8px;
+    padding: 10px; background: var(--color-surface);
     display: flex; flex-direction: column; gap: 4px;
   }
-  .rp-item .t { font-size: 12px; font-weight: 600; color: #1F2328; }
-  .rp-item .s { font-size: 10px; color: #6E7681; }
+  .rp-item .t { font-size: 12px; font-weight: 600; color: var(--color-text); }
+  .rp-item .s { font-size: 10px; color: var(--color-text-muted); }
   .rp-item.new { border-color: #5E27F0; background: #F8F5FF; }
 
   /* ---------- Empty state ---------- */
   .empty {
     flex: 1; display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: 18px;
-    padding: 40px; text-align: center; color: #6E7681;
+    padding: 40px; text-align: center; color: var(--color-text-muted);
   }
   .empty .illu {
     width: 140px; height: 140px; border: 1.5px dashed #C7CACF; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     color: #C7CACF; font-size: 56px;
   }
-  .empty .title { font-size: 18px; color: #1F2328; font-weight: 700; }
-  .empty .sub { font-size: 13px; color: #6E7681; line-height: 1.6; max-width: 380px; }
+  .empty .title { font-size: 18px; color: var(--color-text); font-weight: 700; }
+  .empty .sub { font-size: 13px; color: var(--color-text-muted); line-height: 1.6; max-width: 380px; }
   .empty .tip {
     margin-top: 6px;
     padding: 8px 14px; background: #EEF2FF; color: #1E40AF;
@@ -498,24 +490,24 @@
   .stu-hero {
     padding: 32px 32px 20px;
     background: linear-gradient(135deg, #EEF2FF 0%, #FFFFFF 100%);
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid var(--color-border);
   }
   .stu-hero h2 { margin: 0 0 4px; font-size: 22px; }
-  .stu-hero p { margin: 0; font-size: 13px; color: #6E7681; }
+  .stu-hero p { margin: 0; font-size: 13px; color: var(--color-text-muted); }
 
   .stu-main {
     flex: 1; padding: 24px 32px; display: flex; flex-direction: column; gap: 24px;
     overflow: hidden;
   }
   .stu-section-title {
-    font-size: 13px; font-weight: 700; color: #1F2328;
+    font-size: 13px; font-weight: 700; color: var(--color-text);
     display: flex; align-items: center; gap: 8px;
   }
-  .stu-section-title .more { margin-left: auto; font-size: 11px; color: #6E7681; }
+  .stu-section-title .more { margin-left: auto; font-size: 11px; color: var(--color-text-muted); }
 
   .lesson-card-lg {
-    border: 1.5px solid #1F2328; border-radius: 14px;
-    padding: 20px 22px; background: #FFF; position: relative;
+    border: 1.5px solid var(--color-text); border-radius: 14px;
+    padding: 20px 22px; background: var(--color-surface); position: relative;
     display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center;
   }
   .lesson-card-lg .av {
@@ -523,7 +515,7 @@
   }
   .lesson-card-lg .info { display: flex; flex-direction: column; gap: 4px; }
   .lesson-card-lg .info .nm { font-size: 16px; font-weight: 700; }
-  .lesson-card-lg .info .meta { font-size: 12px; color: #6E7681; }
+  .lesson-card-lg .info .meta { font-size: 12px; color: var(--color-text-muted); }
   .lesson-card-lg .info .tags {
     display: flex; gap: 6px; margin-top: 4px;
   }
@@ -549,25 +541,25 @@
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
   }
   .feed-card {
-    border: 1px solid #E5E7EB; border-radius: 10px;
-    background: #FFF; overflow: hidden;
+    border: 1px solid var(--color-border); border-radius: 10px;
+    background: var(--color-surface); overflow: hidden;
     display: flex; flex-direction: column;
   }
   .feed-card .thumb {
     height: 90px; background: #D1D5DB;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid var(--color-border);
   }
   .feed-card .body { padding: 12px; }
-  .feed-card .t { font-size: 12px; font-weight: 600; color: #1F2328; margin-bottom: 4px; }
-  .feed-card .s { font-size: 10px; color: #6E7681; line-height: 1.4; }
+  .feed-card .t { font-size: 12px; font-weight: 600; color: var(--color-text); margin-bottom: 4px; }
+  .feed-card .s { font-size: 10px; color: var(--color-text-muted); line-height: 1.4; }
 
   /* ---------- Message hover toolbar (Slack 모델) ---------- */
   .msg-toolbar {
     position: absolute;
     top: -14px; right: 12px;
     display: inline-flex; align-items: center; gap: 0;
-    background: #FFF;
-    border: 1px solid #E5E7EB;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
     border-radius: 10px;
     box-shadow: 0 6px 18px rgba(0,0,0,0.10);
     padding: 2px;
@@ -580,9 +572,10 @@
     border-radius: 8px;
     cursor: pointer;
   }
-  .msg-toolbar .tb:hover { background: #F1F3F5; color: #1F2328; }
+  .msg-toolbar .tb:hover { background: #F1F3F5; color: var(--color-text); }
   .msg-toolbar .tb.check { color: #16A34A; font-weight: 700; }
   .msg-toolbar .tb.reply-thread { color: #5E27F0; }
+  .msg-toolbar .tb.bookmark { color: var(--color-accent); }
 
   /* ---------- ✓ Reaction chip ---------- */
   .rxn-chip {
@@ -594,31 +587,44 @@
     margin-top: 6px;
   }
   .rxn-chip.check { background: #ECFDF5; border-color: #A7F3D0; color: #047857; }
+  .thread-summary {
+    display: inline-flex; align-items: center; gap: 6px;
+    width: fit-content;
+    margin-top: 2px;
+    padding: 3px 8px;
+    border: 1px solid #D8DEE8;
+    border-radius: 12px;
+    background: #F8FAFC;
+    color: #2563EB;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .thread-summary .meta { color: var(--color-text-faint); font-weight: 600; }
 
   /* ---------- 쓰레드 우측 사이드 패널 (Slack 모델) ---------- */
   .thread-panel {
     width: 380px;
-    background: #FFF;
-    border-left: 1px solid #E5E7EB;
+    background: var(--color-surface);
+    border-left: 1px solid var(--color-border);
     display: flex; flex-direction: column;
     flex-shrink: 0;
   }
   .thread-panel .tp-head {
     padding: 12px 16px;
-    border-bottom: 1px solid #E5E7EB;
+    border-bottom: 1px solid var(--color-border);
     display: flex; align-items: center; justify-content: space-between;
     flex-shrink: 0;
   }
   .thread-panel .tp-head .label {
-    font-size: 12px; font-weight: 700; color: #1F2328;
+    font-size: 12px; font-weight: 700; color: var(--color-text);
     display: flex; align-items: center; gap: 6px;
   }
-  .thread-panel .tp-head .ctx { font-size: 11px; color: #6E7681; margin-top: 2px; }
+  .thread-panel .tp-head .ctx { font-size: 11px; color: var(--color-text-muted); margin-top: 2px; }
   .thread-panel .tp-head .acts { display: flex; gap: 4px; }
   .thread-panel .tp-head .acts .a {
     width: 24px; height: 24px;
     display: inline-flex; align-items: center; justify-content: center;
-    color: #6E7681; font-size: 13px; border-radius: 6px;
+    color: var(--color-text-muted); font-size: 13px; border-radius: 6px;
   }
   .thread-panel .tp-body {
     flex: 1; overflow-y: auto;
@@ -627,7 +633,7 @@
   }
   .thread-panel .tp-divider {
     display: flex; align-items: center; gap: 10px;
-    font-size: 10px; color: #6E7681;
+    font-size: 10px; color: var(--color-text-muted);
     margin: 6px 0;
   }
   .thread-panel .tp-divider::before,
@@ -640,7 +646,7 @@
     flex-shrink: 0;
   }
   .thread-panel .tp-input .composer-mini {
-    border: 1px solid #E5E7EB; border-radius: 10px;
+    border: 1px solid var(--color-border); border-radius: 10px;
     padding: 8px 10px;
     font-size: 12px; color: #9CA3AF;
     display: flex; align-items: center; justify-content: space-between;
@@ -655,7 +661,7 @@
     left: 24px;
     bottom: 92px;
     width: 380px;
-    background: #FFF;
+    background: var(--color-surface);
     border: 1px solid #1F2328;
     border-radius: 14px;
     box-shadow: 0 12px 32px rgba(0,0,0,0.18);
@@ -666,14 +672,14 @@
     content: ""; position: absolute;
     left: 18px; bottom: -8px;
     width: 14px; height: 14px;
-    background: #FFF;
+    background: var(--color-surface);
     border-right: 1px solid #1F2328;
     border-bottom: 1px solid #1F2328;
     transform: rotate(45deg);
   }
   .action-pop h4 {
     margin: 0 0 12px; font-size: 12px;
-    color: #1F2328; font-weight: 700;
+    color: var(--color-text); font-weight: 700;
     text-transform: uppercase; letter-spacing: 0.5px;
   }
   .action-grid {
@@ -684,10 +690,10 @@
   .action-grid .a {
     display: flex; flex-direction: column; align-items: center; gap: 6px;
     padding: 12px 6px;
-    border: 1px solid #E5E7EB; border-radius: 10px;
+    border: 1px solid var(--color-border); border-radius: 10px;
     font-size: 11px; color: #4B5563;
     text-align: center;
-    background: #FFF;
+    background: var(--color-surface);
   }
   .action-grid .a .ic {
     width: 32px; height: 32px;
@@ -696,8 +702,8 @@
     font-size: 16px;
   }
   .action-grid .a.hover {
-    border-color: #1F2328; background: #FFFAE0;
-    color: #1F2328; font-weight: 600;
+    border-color: var(--color-text); background: #FFFAE0;
+    color: var(--color-text); font-weight: 600;
   }
   .action-grid .a.hover .ic { background: #FFE89A; }
 
@@ -711,8 +717,8 @@
   }
   .modal {
     width: 520px;
-    background: #FFF;
-    border: 1.5px solid #1F2328;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-text);
     border-radius: 14px;
     padding: 24px 26px;
     display: flex; flex-direction: column; gap: 18px;
@@ -736,7 +742,7 @@
   .modal .ipt {
     border: 1px solid #C7CACF; border-radius: 8px;
     height: 38px; padding: 0 12px; font-size: 13px;
-    color: #1F2328; display: flex; align-items: center;
+    color: var(--color-text); display: flex; align-items: center;
   }
   .modal .tags-box {
     display: flex; gap: 6px; flex-wrap: wrap;
@@ -748,31 +754,31 @@
     padding: 4px 10px; border-radius: 12px;
     display: flex; align-items: center; gap: 4px;
   }
-  .modal .tag.add { background: #FFE89A; color: #1F2328; font-weight: 600; }
+  .modal .tag.add { background: #FFE89A; color: var(--color-text); font-weight: 600; }
   .modal .body-pick {
     display: flex; flex-direction: column; gap: 6px;
   }
   .modal .pick {
     display: flex; align-items: center; gap: 10px;
-    padding: 10px 12px; border: 1px solid #E5E7EB; border-radius: 8px;
+    padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 8px;
     font-size: 12px;
   }
   .modal .pick .radio {
     width: 16px; height: 16px; border: 1.5px solid #9CA3AF; border-radius: 50%;
     position: relative; flex-shrink: 0;
   }
-  .modal .pick.selected { border-color: #1F2328; background: #F9FAFB; }
-  .modal .pick.selected .radio { border-color: #1F2328; }
+  .modal .pick.selected { border-color: var(--color-text); background: #F9FAFB; }
+  .modal .pick.selected .radio { border-color: var(--color-text); }
   .modal .pick.selected .radio::after {
     content: ""; position: absolute; inset: 3px;
     background: #1F2328; border-radius: 50%;
   }
-  .modal .pick .preview { color: #6E7681; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .modal .pick .preview { color: var(--color-text-muted); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .modal .actions {
     display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px;
   }
   .modal .btn-cancel {
-    background: #FFF; color: #4B5563; border: 1px solid #C7CACF;
+    background: var(--color-surface); color: #4B5563; border: 1px solid #C7CACF;
     padding: 8px 18px; border-radius: 18px; font-size: 12px; font-weight: 600;
   }
   .modal .btn-ok {
@@ -783,7 +789,7 @@
   /* ---------- Banner (mode indicator) ---------- */
   .mode-banner {
     padding: 8px 18px;
-    background: #F4EDFF; color: #5E27F0;
+    background: var(--color-accent-wash); color: #5E27F0;
     border-bottom: 1px solid #E0D2FA;
     font-size: 11px; font-weight: 600;
     display: flex; align-items: center; gap: 10px;
@@ -795,10 +801,10 @@
   /* ---------- Tablet hint ---------- */
   .tablet-hint {
     display: inline-flex; gap: 6px; align-items: center;
-    font-size: 11px; color: #6E7681;
+    font-size: 11px; color: var(--color-text-muted);
     padding: 2px 8px;
     border: 1px dashed #C7CACF; border-radius: 10px;
-    background: #FFF;
+    background: var(--color-surface);
   }
 </style>
 </head>
@@ -826,7 +832,7 @@
   </div>
   <div style="margin-top:10px; font-size:11px; color:#6E7681; line-height:1.7;">
     • 기준 해상도: <b>1280px</b> (데스크톱). 태블릿(1024~1194px)에서는 우측 패널을 토글로 접거나 사이드바를 아이콘 전용으로 축소 — 본 wireframe은 데스크톱 펼친 상태 기준.
-    <br/>• 좌측 사이드바 = 학생 목록 / 메뉴 ・ 중앙 = 채팅 영역 ・ 우측 패널 = 학생 정보 / 쓰레드 / 자료실 / 캘린더 (탭 전환).
+    <br/>• 좌측 사이드바 = 학생 목록 / 메뉴 ・ 중앙 = 채팅 영역 ・ 우측 패널 = 학생 정보 / 쓰레드 / 자료실 / 크레딧 (탭 전환).
   </div>
 </div>
 
@@ -851,7 +857,7 @@
         <nav class="sb-nav">
           <div class="item active"><div class="ic"></div>학생</div>
           <div class="item"><div class="ic"></div>자료실</div>
-          <div class="item"><div class="ic"></div>캘린더</div>
+          <div class="item"><div class="ic"></div>크레딧 사용내역</div>
           <div class="item"><div class="ic"></div>리포트</div>
           <div class="item"><div class="ic"></div>설정</div>
         </nav>
@@ -893,16 +899,16 @@
             <div class="status">오프라인 · 마지막 접속 정보 없음</div>
           </div>
           <div class="tools">
-            <div class="t">🔍 검색</div>
             <div class="t">≡ 메뉴</div>
           </div>
         </div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="empty">
             <div class="illu">💬</div>
             <div class="title">아직 메시지가 없어요</div>
             <div class="sub">민수 학생에게 첫 인삿말을 보내보세요.<br/>좋은 시작이 좋은 입시를 만듭니다.</div>
-            <div class="tip">💡 [+] 버튼에서 일정 조율, 자료 요청 등도 함께 보낼 수 있어요</div>
+            <div class="tip">💡 [+] 버튼에서 화상수업, 수행평가, 크레딧 청구, 서면수업도 함께 보낼 수 있어요</div>
           </div>
         </div>
         <div class="input">
@@ -933,10 +939,7 @@
               <div class="abtn">🎙️</div>
               <div class="abtn">⋯</div>
               <div class="spacer"></div>
-              <div class="send disabled">
-                <div class="main">전송</div>
-                <div class="arrow">▾</div>
-              </div>
+              <div class="send disabled">전송</div>
             </div>
           </div>
         </div>
@@ -945,12 +948,6 @@
       <!-- RIGHT PANEL -->
       <aside class="rp">
         <div class="rp-top">학생 정보</div>
-        <div class="rp-tabs">
-          <div class="tab active">프로필</div>
-          <div class="tab">쓰레드</div>
-          <div class="tab">자료</div>
-          <div class="tab">일정</div>
-        </div>
         <div class="rp-content">
           <div class="stu-profile">
             <div class="av"></div>
@@ -995,12 +992,12 @@
           <div class="item active"><div class="ic"></div>홈</div>
           <div class="item"><div class="ic"></div>메시지 <span style="margin-left:auto; background:#EF4444; color:#FFF; padding:1px 6px; border-radius:8px; font-size:9px; font-weight:700;">1</span></div>
           <div class="item"><div class="ic"></div>자료실</div>
-          <div class="item"><div class="ic"></div>캘린더</div>
+          <div class="item"><div class="ic"></div>크레딧 사용내역</div>
           <div class="item"><div class="ic"></div>마이페이지</div>
         </nav>
         <div style="margin-top:auto; padding:14px;">
           <div class="rp-item" style="background:#FFFAE0; border-color:#F0E2A8;">
-            <div class="t">🎯 입시 D-356</div>
+            <div class="t">🎯 입시 만료 3일 전56</div>
             <div class="s">매일 한 걸음씩!</div>
           </div>
         </div>
@@ -1065,16 +1062,16 @@
   </div>
 
   <!-- =========================================================
-       Screen 3 — [S] 답장 입력 중
+       Screen 3 — [S] 쓰레드 답글 입력 중
   ========================================================== -->
   <div class="screen">
     <div class="screen-label">
       <div class="num">03</div>
       <div class="step">Step 2</div>
       <div class="who student">학생</div>
-      <div class="title">채팅방 — 답장 입력 중 (인용 박스 활성)</div>
+      <div class="title">채팅방 — 쓰레드 패널에서 답글 입력 중</div>
     </div>
-    <div class="frame">
+    <div class="frame has-thread">
       <aside class="sb">
         <div class="sb-brand"><div class="logo">L</div>Libera</div>
         <div class="sb-section">대화</div>
@@ -1091,7 +1088,7 @@
         <div class="sb-section">바로가기</div>
         <nav class="sb-nav">
           <div class="item"><div class="ic"></div>자료실</div>
-          <div class="item"><div class="ic"></div>캘린더</div>
+          <div class="item"><div class="ic"></div>크레딧 사용내역</div>
         </nav>
       </aside>
 
@@ -1103,10 +1100,10 @@
             <div class="status">접속 중</div>
           </div>
           <div class="tools">
-            <div class="t">🔍 검색</div>
             <div class="t">≡ 메뉴</div>
           </div>
         </div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="day-sep">2026년 2월 1일 (월)</div>
           <div class="msg-row">
@@ -1124,71 +1121,42 @@
           </div>
         </div>
         <div class="input">
-          <div class="slack-composer focused">
-            <div class="slack-reply">
-              <span class="label">↳ 답장</span>
-              <div class="body"><b>Chloe</b> · 안녕하세요! 만나서 반가워요~ 이번에 민수 학생과…</div>
-              <div class="close">✕</div>
-            </div>
-            <div class="slack-format">
-              <div class="fbtn bold">B</div>
-              <div class="fbtn italic">I</div>
-              <div class="fbtn strike">S</div>
-              <div class="fdiv"></div>
-              <div class="fbtn">🔗</div>
-              <div class="fdiv"></div>
-              <div class="fbtn">1.</div>
-              <div class="fbtn">•</div>
-              <div class="fbtn">❝</div>
-              <div class="fdiv"></div>
-              <div class="fbtn code">&lt;/&gt;</div>
-              <div class="fbtn code">{ }</div>
-              <div class="fdiv"></div>
-              <div class="fbtn math" title="수식 (LaTeX)">∑</div>
-            </div>
-            <div class="slack-body typed">안녕하세요, 저는 민수입니다. 정치외교 분야에 관심이 있어서…<span class="caret"></span></div>
-            <div class="slack-actions">
-              <div class="abtn plus">+</div>
-              <div class="abtn aa">Aa</div>
-              <div class="abtn">😀</div>
-              <div class="abtn">📎</div>
-              <div class="abtn">🎥</div>
-              <div class="abtn">🎙️</div>
-              <div class="abtn">⋯</div>
-              <div class="spacer"></div>
-              <div class="send">
-                <div class="main">전송</div>
-                <div class="arrow">▾</div>
-              </div>
-            </div>
-          </div>
+          <div class="placeholder">메시지를 입력하세요</div>
         </div>
       </section>
 
-      <aside class="rp">
-        <div class="rp-top">컨설턴트 정보</div>
-        <div class="rp-content">
-          <div class="stu-profile">
-            <div class="av"></div>
-            <div class="nm">Chloe</div>
-            <div class="sub">서울대 정치외교</div>
+      <div class="thread-panel">
+        <div class="tp-head">
+          <div>
+            <div class="label">💬 쓰레드</div>
+            <div class="ctx">Chloe · 답글 0개</div>
           </div>
-          <div class="rp-item">
-            <div class="t">학력 / 전공</div>
-            <div class="s">외대부고 → 서울대 정치외교학부</div>
-          </div>
-          <div class="rp-item">
-            <div class="t">전문 분야</div>
-            <div class="s">정치외교, 인문사회 생기부</div>
-          </div>
-          <div class="rp-item">
-            <div class="t">잔여 수업</div>
-            <div class="s">12 / 12회</div>
+          <div class="acts">
+            <div class="a">⋯</div>
+            <div class="a">×</div>
           </div>
         </div>
-      </aside>
+        <div class="tp-body">
+          <div class="msg-row">
+            <div class="av"></div>
+            <div class="stack">
+              <div class="who-name">Chloe · 오전 10:42</div>
+              <div class="bubble long">안녕하세요! 만나서 반가워요~
+
+이번에 민수 학생과 함께 수업 달려볼 컨설턴트 Chloe입니다…</div>
+            </div>
+          </div>
+          <div class="tp-divider">💬 0개의 답글</div>
+        </div>
+        <div class="tp-input">
+          <div class="composer-mini">
+            <span>안녕하세요, 저는 민수입니다. 정치외교 분야에 관심이 있어서…</span>
+            <span class="send">↑</span>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="desc">↳ 답장 = 입력창 위에 인용 박스가 1줄로 truncate 되어 붙는다. 우측 패널은 컨설턴트 프로필 정보 표시.</div>
+    <div class="desc">답장은 인용 답장이 아니라 <b>쓰레드로 일원화</b> — 메시지의 <code>💬</code> 로 우측 thread panel을 열고, 답글 작성 포커스는 패널 하단 composer 로 이동한다. (인용 박스를 본문에 삽입하지 않음.)</div>
   </div>
 
   <!-- =========================================================
@@ -1238,10 +1206,10 @@
             <div class="status">접속 중 · 작성 중…</div>
           </div>
           <div class="tools">
-            <div class="t">🔍 검색</div>
             <div class="t">≡ 메뉴</div>
           </div>
         </div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="day-sep">2026년 2월 1일 (월)</div>
           <div class="msg-row right">
@@ -1291,10 +1259,7 @@
               <div class="abtn">🎙️</div>
               <div class="abtn">⋯</div>
               <div class="spacer"></div>
-              <div class="send disabled">
-                <div class="main">전송</div>
-                <div class="arrow">▾</div>
-              </div>
+              <div class="send disabled">전송</div>
             </div>
           </div>
         </div>
@@ -1302,12 +1267,6 @@
 
       <aside class="rp">
         <div class="rp-top">학생 정보</div>
-        <div class="rp-tabs">
-          <div class="tab active">프로필</div>
-          <div class="tab">쓰레드</div>
-          <div class="tab">자료</div>
-          <div class="tab">일정</div>
-        </div>
         <div class="rp-content">
           <div class="stu-profile">
             <div class="av"></div>
@@ -1360,10 +1319,10 @@
             <div class="status">접속 중</div>
           </div>
           <div class="tools">
-            <div class="t">🔍 검색</div>
             <div class="t">≡ 메뉴</div>
           </div>
         </div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="msg-row right">
             <div class="stack">
@@ -1377,7 +1336,6 @@
             <div class="stack">
               <div class="who-name">민수 · 오전 10:51</div>
               <div class="bubble">
-                <div class="reply-quote"><b>Chloe</b> · 안녕하세요! 만나서 반가워요~…</div>
                 안녕하세요, 저는 민수입니다.<br/>
                 정치외교 분야에 관심이 많아서 컨설턴트님과 함께 공부할 수 있게 되어 정말 기대됩니다.
                 일정은 2월 4일(수) 9시가 좋을 것 같아요!
@@ -1392,10 +1350,10 @@
           <div class="action-grid">
             <div class="a hover"><div class="ic">🎥</div>화상수업</div>
             <div class="a"><div class="ic">📋</div>수행평가</div>
-            <div class="a"><div class="ic">📎</div>자료 요청</div>
+            <div class="a"><div class="ic">💳</div>크레딧 청구</div>
             <div class="a"><div class="ic">📌</div>공지 등록</div>
             <div class="a"><div class="ic">🗓️</div>일정 등록</div>
-            <div class="a"><div class="ic">📊</div>설문 / 투표</div>
+            <div class="a"><div class="ic">📝</div>서면수업</div>
             <div class="a"><div class="ic">🖼️</div>이미지</div>
             <div class="a"><div class="ic">📁</div>파일</div>
           </div>
@@ -1429,10 +1387,7 @@
               <div class="abtn">🎙️</div>
               <div class="abtn">⋯</div>
               <div class="spacer"></div>
-              <div class="send disabled">
-                <div class="main">전송</div>
-                <div class="arrow">▾</div>
-              </div>
+              <div class="send disabled">전송</div>
             </div>
           </div>
         </div>
@@ -1440,12 +1395,6 @@
 
       <aside class="rp">
         <div class="rp-top">학생 정보</div>
-        <div class="rp-tabs">
-          <div class="tab active">프로필</div>
-          <div class="tab">쓰레드</div>
-          <div class="tab">자료</div>
-          <div class="tab">일정</div>
-        </div>
         <div class="rp-content">
           <div class="stu-profile">
             <div class="av"></div>
@@ -1498,6 +1447,7 @@
             <div class="t">⋯</div>
           </div>
         </div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="msg-row right" style="position: relative;">
             <div class="stack">
@@ -1509,6 +1459,7 @@
               <div class="tb">😀+</div>
               <div class="tb check">✓</div>
               <div class="tb reply-thread">💬</div>
+              <div class="tb bookmark">🔖</div>
               <div class="tb">⋯</div>
             </div>
           </div>
@@ -1546,7 +1497,7 @@
           </div>
           <div class="rp-item">
             <div class="t">⋯ 더보기</div>
-            <div class="s">답장 인용 / 전달 / 수정 / 삭제 / 공지로 등록 등</div>
+            <div class="s">쓰레드 열기 / 전달 / 수정 / 삭제 / 공지로 등록 등</div>
           </div>
         </div>
       </aside>
@@ -1588,6 +1539,7 @@
             <div class="t">⋯</div>
           </div>
         </div>
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
         <div class="messages">
           <div class="msg-row right">
             <div class="stack">
@@ -1654,7 +1606,7 @@
       <div class="num">08</div>
       <div class="step">Step 4 완료</div>
       <div class="who consultant">컨설턴트</div>
-      <div class="title">채팅 메시지 그대로 + 답글 수 footer 없음 (Slack 모델)</div>
+      <div class="title">채팅 메시지 그대로 + Slack식 댓글 요약 row</div>
     </div>
     <div class="frame has-thread">
       <aside class="sb">
@@ -1675,7 +1627,6 @@
             <div class="status">접속 중</div>
           </div>
           <div class="tools">
-            <div class="t">🔍 검색</div>
             <div class="t">≡ 메뉴</div>
           </div>
         </div>
@@ -1686,14 +1637,17 @@
           <div class="more">공지 1건 더보기</div>
         </div>
 
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
+
         <div class="messages">
           <div class="day-sep">2026년 2월 1일 (월)</div>
 
-          <!-- 쓰레드 시작 메시지 (그대로 남음, footer 답글 라벨 없음) -->
+          <!-- 쓰레드 시작 메시지 (그대로 남고, 답글 1개 이상이면 댓글 요약 row 노출) -->
           <div class="msg-row right">
             <div class="stack">
               <div class="bubble">안녕하세요! 만나서 반가워요~ 이번에 민수 학생과 함께…</div>
               <div class="meta-line">오전 10:42</div>
+              <div class="thread-summary">💬 1개 댓글 <span class="meta">Chloe · 방금</span></div>
             </div>
           </div>
 
@@ -1749,7 +1703,7 @@
         </div>
       </div>
     </div>
-    <div class="desc">C 가 패널에서 첫 답글 전송 → 메인 채팅의 쓰레드 시작 메시지는 <b>아무 메시지도 사라지지 않고</b> 그대로 유지되며, 하단 답글 수 라벨은 표시하지 않는다. 답글 본문은 우측 패널에만 노출 (Slack 모델 — 메인 흐름 미오염).</div>
+    <div class="desc">C 가 패널에서 첫 답글 전송 → 메인 채팅의 쓰레드 시작 메시지는 <b>아무 메시지도 사라지지 않고</b> 그대로 유지되며, 메시지 아래에 <code>💬 1개 댓글</code> 요약 row 가 생긴다. 답글 본문은 우측 패널에만 노출 (Slack 모델 — 메인 흐름 미오염).</div>
   </div>
 
   <!-- =========================================================
@@ -1783,19 +1737,21 @@
             </div>
           </div>
           <div class="tools">
-            <div class="t">🔍</div>
-            <div class="t">⋯</div>
+            <div class="t">≡ 메뉴</div>
           </div>
         </div>
+
+        <div class="maintab-bar"><div class="tab active"><span class="ic">#</span>메시지</div><div class="tab"><span class="ic">🎥</span>화상수업</div><div class="tab"><span class="ic">📎</span>자료실</div><div class="tab"><span class="ic">✱</span>수행평가</div><div class="tab"><span class="ic">🔖</span>메시지 북마크</div><div class="tab"><span class="ic">💳</span>크레딧 사용내역</div><div class="tab"><span class="ic">📝</span>서면수업</div></div>
 
         <div class="messages">
           <div class="day-sep">2026년 2월 1일 (월)</div>
 
-          <!-- 쓰레드 시작 메시지 (답글 2개, footer 답글 라벨 없음) -->
+          <!-- 쓰레드 시작 메시지 (답글 2개, 댓글 요약 row 노출) -->
           <div class="msg-row right" style="position: relative;">
             <div class="stack">
               <div class="bubble" style="border: 1.5px solid #5E27F0; box-shadow: 0 0 0 4px #F4EDFF;">안녕하세요! 만나서 반가워요~ 이번에 민수 학생과 함께…</div>
               <div class="meta-line">오전 10:42 · 쓰레드 선택됨 (일시 강조)</div>
+              <div class="thread-summary">💬 2개 댓글 <span class="meta">민수 · 방금</span></div>
             </div>
           </div>
 
@@ -1851,8 +1807,8 @@
           </div>
 
           <!-- ⋯ Menu popover -->
-          <div style="position: absolute; top: 56px; right: 16px; width: 200px; background: #FFF; border: 1px solid #E5E7EB; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); padding: 6px; font-size: 12px;">
-            <div style="padding: 8px 10px; background: #F4EDFF; color: #5E27F0; font-weight: 600; border-radius: 6px; cursor: pointer;">🔗 링크 복사</div>
+          <div style="position: absolute; top: 56px; right: 16px; width: 200px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); padding: 6px; font-size: 12px;">
+            <div style="padding: 8px 10px; background: var(--color-accent-wash); color: #5E27F0; font-weight: 600; border-radius: 6px; cursor: pointer;">🔗 링크 복사</div>
           </div>
         </div>
         <div class="tp-input">
@@ -1863,7 +1819,7 @@
         </div>
       </div>
     </div>
-    <div class="desc">S 가 답글 추가 → C 시점 패널 답글 리스트에 좌측 정렬 추가 + 메인 채팅은 답글 수 라벨 없이 유지. C 가 패널 헤더의 ⋯ 클릭 → 메뉴에는 <b>링크 복사</b>만 노출. 쓰레드 재진입은 메시지 hover toolbar 의 💬 액션으로 통일한다.</div>
+    <div class="desc">S 가 답글 추가 → C 시점 패널 답글 리스트에 좌측 정렬 추가 + 메인 채팅의 요약 row 는 <code>💬 2개 댓글</code> 로 갱신. C 가 패널 헤더의 ⋯ 클릭 → 메뉴에는 <b>링크 복사</b>만 노출. 쓰레드 재진입은 댓글 요약 row 또는 메시지 hover toolbar 의 💬 액션으로 통일한다.</div>
   </div>
 
 </div>
