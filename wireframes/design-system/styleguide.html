@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Libera Design System — Style Guide</title>
+<link rel="stylesheet" href="./index.css" />
+<style>
+  /* 스타일가이드 문서 전용 chrome (제품 컴포넌트 아님) */
+  body { margin: 0; padding: 0 0 120px; background: var(--bg); font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .sg-hero { background: var(--rail); color: var(--on-dark); padding: 48px 40px 40px; }
+  .sg-hero .logo { width: 44px; height: 44px; border-radius: 12px; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 22px; box-shadow: 0 8px 20px -4px rgba(43,78,216,.7); }
+  .sg-hero h1 { font-size: 28px; font-weight: 800; letter-spacing: -.6px; margin: 18px 0 8px; color: #fff; }
+  .sg-hero p { margin: 0; font-size: 14px; color: var(--on-dark-2); line-height: 1.7; max-width: 720px; }
+  .sg-hero .tags { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+  .sg-hero .tag { font-size: 11px; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.1); color: var(--on-dark); }
+  .sg-wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  .sg-sec { margin-top: 56px; }
+  .sg-sec > h2 { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--brand); margin: 0 0 4px; }
+  .sg-sec > .lead { font-size: 13px; color: var(--ink-3); margin: 0 0 22px; }
+  .sg-card { background: var(--panel); border: 1px solid var(--line-2); border-radius: 14px; padding: 24px; box-shadow: var(--shadow-card); }
+  .sg-grid { display: grid; gap: 12px; }
+  .sg-grid.cols { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .swatch { border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; background: var(--panel); }
+  .swatch .chip { height: 56px; }
+  .swatch .meta { padding: 8px 10px; }
+  .swatch .nm { font-size: 12px; font-weight: 700; }
+  .swatch .vr { font-size: 10.5px; color: var(--ink-3); }
+  .scale-row { display: flex; align-items: baseline; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .scale-row:last-child { border-bottom: none; }
+  .scale-row .tok { width: 90px; font-size: 11px; color: var(--ink-3); flex-shrink: 0; }
+  .demo-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .demo-block { display: flex; flex-direction: column; gap: 10px; }
+  .radii { display: flex; gap: 18px; flex-wrap: wrap; }
+  .radii .b { width: 70px; height: 70px; background: var(--brand-soft); border: 1px solid var(--brand-tint); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; font-size: 10px; color: var(--brand); }
+  .shadows { display: flex; gap: 26px; flex-wrap: wrap; }
+  .shadows .b { width: 120px; height: 70px; background: var(--panel); border-radius: 10px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; font-size: 10px; color: var(--ink-3); }
+  .space-bar { background: var(--brand); height: 14px; border-radius: 3px; }
+  .label { font-size: 11px; color: var(--ink-3); margin-bottom: 8px; font-weight: 600; }
+  .comp-cell { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+</style>
+</head>
+<body class="ds-root">
+
+<header class="sg-hero">
+  <div class="logo">L</div>
+  <h1>Libera Design System</h1>
+  <p>입시 컨설팅 1:1 채팅 UI 디자인 시스템. 방향 = <b style="color:#fff">Crisp SaaS(P3)</b> · 브랜드 = 로열블루 · 본문 = Pretendard. 토큰이 단일 출처이고, 모든 컴포넌트는 토큰을 참조한다.</p>
+  <div class="tags"><span class="tag">brand #2B4ED8</span><span class="tag">Pretendard</span><span class="tag">tabular-nums</span><span class="tag">4px grid</span><span class="tag">activity rail · sidebar · chat · thread</span></div>
+</header>
+
+<div class="sg-wrap">
+
+  <!-- ============ COLOR ============ -->
+  <section class="sg-sec">
+    <h2>Color · 색</h2>
+    <p class="lead">브랜드(로열블루)는 액션·active·강조에만. 중립 표면 + 잉크 스케일이 본문을 받친다. 상태/도메인 종류색은 별도 토큰.</p>
+    <div class="sg-card">
+      <div class="label">Brand</div>
+      <div class="sg-grid cols" style="margin-bottom:22px">
+        <div class="swatch"><div class="chip" style="background:var(--brand)"></div><div class="meta"><div class="nm">brand</div><div class="vr">#2B4ED8</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--brand-deep)"></div><div class="meta"><div class="nm">brand-deep</div><div class="vr">#2140BE · hover</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--brand-soft)"></div><div class="meta"><div class="nm">brand-soft</div><div class="vr">#EAEEFB</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--logo-navy)"></div><div class="meta"><div class="nm">logo-navy</div><div class="vr">#1F2D55 · 보조</div></div></div>
+      </div>
+      <div class="label">Surface & Ink</div>
+      <div class="sg-grid cols" style="margin-bottom:22px">
+        <div class="swatch"><div class="chip" style="background:var(--bg)"></div><div class="meta"><div class="nm">bg</div><div class="vr">#F6F7F9</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--panel);box-shadow:inset 0 0 0 1px var(--line-2)"></div><div class="meta"><div class="nm">panel</div><div class="vr">#FFFFFF</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--rail)"></div><div class="meta"><div class="nm">rail</div><div class="vr">#0F1729</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="meta"><div class="nm">ink</div><div class="vr">#131826</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--ink-2)"></div><div class="meta"><div class="nm">ink-2</div><div class="vr">#4A5568</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--ink-3)"></div><div class="meta"><div class="nm">ink-3</div><div class="vr">#8A93A3</div></div></div>
+      </div>
+      <div class="label">Status & Kind</div>
+      <div class="sg-grid cols">
+        <div class="swatch"><div class="chip" style="background:var(--success)"></div><div class="meta"><div class="nm">success</div><div class="vr">#1F9D57</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--warning)"></div><div class="meta"><div class="nm">warning</div><div class="vr">#9A6510</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--danger)"></div><div class="meta"><div class="nm">danger</div><div class="vr">#D4334A</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--kind-video)"></div><div class="meta"><div class="nm">kind-video</div><div class="vr">#0F766E</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--kind-assignment)"></div><div class="meta"><div class="nm">kind-assignment</div><div class="vr">#9A6510</div></div></div>
+        <div class="swatch"><div class="chip" style="background:var(--kind-material)"></div><div class="meta"><div class="nm">kind-material</div><div class="vr">#5A6275</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TYPE ============ -->
+  <section class="sg-sec">
+    <h2>Typography · 타이포</h2>
+    <p class="lead">Pretendard 단일. 숫자는 tabular-nums 로 정렬(시간·마감·카운트). 영문/숫자 가독성도 함께.</p>
+    <div class="sg-card">
+      <div class="scale-row"><span class="tok">fs-25 / 800</span><span style="font-size:var(--fs-25);font-weight:800;letter-spacing:-.6px">자기소개서 1차 초안 · Libera</span></div>
+      <div class="scale-row"><span class="tok">fs-19 / 700</span><span style="font-size:var(--fs-19);font-weight:700">담당 학생 4명 · 2명 온라인</span></div>
+      <div class="scale-row"><span class="tok">fs-15 / 700</span><span style="font-size:var(--fs-15);font-weight:700">민수 (학생) · 접속 중</span></div>
+      <div class="scale-row"><span class="tok">fs-13 / 400</span><span style="font-size:var(--fs-13)">자기소개서에서 가장 신경 쓸 부분은 “왜 이 학과인가” 의 구체성이에요.</span></div>
+      <div class="scale-row"><span class="tok">fs-11 / 600</span><span style="font-size:var(--fs-11);font-weight:600;color:var(--ink-3)">마감 5월 20일 (화) 18:00 · 0123456789</span></div>
+    </div>
+  </section>
+
+  <!-- ============ RADIUS / SHADOW / SPACE ============ -->
+  <section class="sg-sec">
+    <h2>Radius · Shadow · Space</h2>
+    <div class="sg-card">
+      <div class="label">Radius</div>
+      <div class="radii" style="margin-bottom:26px">
+        <div class="b" style="border-radius:var(--r-xs)">xs 5</div>
+        <div class="b" style="border-radius:var(--r-sm)">sm 6</div>
+        <div class="b" style="border-radius:var(--r-md)">md 7</div>
+        <div class="b" style="border-radius:var(--r-lg)">lg 9</div>
+        <div class="b" style="border-radius:var(--r-xl)">xl 12</div>
+        <div class="b" style="border-radius:var(--r-pill)">pill</div>
+      </div>
+      <div class="label">Shadow</div>
+      <div class="shadows" style="margin-bottom:26px">
+        <div class="b" style="box-shadow:var(--shadow-sm)">sm</div>
+        <div class="b" style="box-shadow:var(--shadow-card)">card</div>
+        <div class="b" style="box-shadow:var(--shadow-pop)">pop</div>
+        <div class="b" style="box-shadow:var(--shadow-frame)">frame</div>
+      </div>
+      <div class="label">Space (4px grid · sp-1…sp-10)</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="space-bar" style="width:4px"></div><div class="space-bar" style="width:8px"></div>
+        <div class="space-bar" style="width:12px"></div><div class="space-bar" style="width:16px"></div>
+        <div class="space-bar" style="width:20px"></div><div class="space-bar" style="width:24px"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMPONENTS ============ -->
+  <section class="sg-sec">
+    <h2>Components · 컴포넌트</h2>
+    <p class="lead">모두 토큰 구동. 아래 class 를 와이어프레임에서 그대로 재사용한다.</p>
+    <div class="sg-card">
+      <div class="sg-grid" style="grid-template-columns:1fr 1fr;gap:22px">
+
+        <div class="comp-cell">
+          <div class="label">Button</div>
+          <div class="demo-row"><button class="btn primary">제출하기</button><button class="btn ghost">자세히</button><button class="btn primary sm">전송</button></div>
+        </div>
+
+        <div class="comp-cell">
+          <div class="label">Kind tag · Status · Badge</div>
+          <div class="demo-row">
+            <span class="kind thread">쓰레드</span><span class="kind assignment">수행평가</span>
+            <span class="kind video">화상수업</span><span class="kind material">자료</span>
+            <span class="status-pill progress">진행 중</span><span class="status-pill done">완료</span>
+            <span class="badge">2</span>
+          </div>
+        </div>
+
+        <div class="comp-cell">
+          <div class="label">Avatar</div>
+          <div class="demo-row">
+            <span class="avatar lg a1 online">민</span><span class="avatar lg a3 online">지</span>
+            <span class="avatar lg a2">예</span><span class="avatar lg consultant">C</span>
+          </div>
+        </div>
+
+        <div class="comp-cell">
+          <div class="label">Tool / kbd</div>
+          <div class="demo-row"><span class="tool">검색 <kbd>⌘K</kbd></span><span class="tool icon">≡</span></div>
+        </div>
+
+        <div class="comp-cell" style="grid-column:1 / -1">
+          <div class="label">Message & Reactions</div>
+          <div class="demo-block">
+            <div class="msg"><span class="avatar consultant">C</span><div class="body">
+              <div class="who"><b>Chloe</b> 컨설턴트<span class="time">10:55</span></div>
+              <div class="bubble">자기소개서에서 가장 신경 쓸 부분은 <span class="hl">“왜 이 학과인가”</span> 의 구체성이에요.</div>
+              <div class="reactions"><span class="reaction">❤️ <b>2</b></span><span class="reaction">👍 <b>1</b></span></div>
+            </div></div>
+            <div class="msg me"><span class="avatar a1">민</span><div class="body">
+              <div class="who"><b>민수</b><span class="time">10:58</span></div>
+              <div class="bubble">학과 선택 이유를 어떻게 풀어야 할지 모르겠어요.</div>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="comp-cell" style="grid-column:1 / -1">
+          <div class="label">BlockKit Card (도메인 객체)</div>
+          <div class="card">
+            <div class="card-head"><span class="kind assignment">수행평가</span><span class="title">자기소개서 1차 초안</span></div>
+            <div class="card-body">
+              <div class="text">학과 지원동기 중심으로 800자 내외 작성. 경험–커리큘럼 연결 1개 이상 포함.</div>
+              <div class="card-meta"><span>마감 <b>5월 20일 (화) 18:00</b></span><span class="status-pill progress">진행 중</span></div>
+              <div class="card-actions"><button class="btn primary">제출하기</button><button class="btn ghost">자세히</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="comp-cell" style="grid-column:1 / -1">
+          <div class="label">Composer</div>
+          <div class="composer-bar"><span class="b">B</span><span class="b">I</span><span class="b">🔗</span><span class="b fx">fx</span></div>
+          <div class="composer focused"><span class="plus">＋</span><span class="field">메시지 입력…</span><button class="send">전송</button></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FULL COMPOSITION ============ -->
+  <section class="sg-sec">
+    <h2>Composition · 풀 화면 조립</h2>
+    <p class="lead">위 컴포넌트들이 실제 채팅 화면으로 조립된 모습 (rail · sidebar · chat · thread panel).</p>
+    <div class="frame">
+      <nav class="rail">
+        <div class="logo">L</div>
+        <div class="ic active">💬</div><div class="ic">📋</div><div class="ic">🎥</div><div class="ic">📂</div>
+        <div class="spacer"></div><div class="me">C</div>
+      </nav>
+      <aside class="sb">
+        <div class="sb-top"><div class="title">담당 학생<small>4명 · 2명 온라인</small></div></div>
+        <div class="sb-section">메시지</div>
+        <div class="sb-list">
+          <div class="row active"><span class="avatar a1 online">민</span><div class="info"><div class="name">민수</div><div class="preview">자기소개서 작성할 때…</div></div></div>
+          <div class="row"><span class="avatar a2">예</span><div class="info"><div class="name">예진</div><div class="preview">네 알겠습니다!</div></div></div>
+          <div class="row"><span class="avatar a3 online">지</span><div class="info"><div class="name">지호</div><div class="preview">수학 풀이 다시 봤어요</div></div><span class="badge">2</span></div>
+          <div class="row"><span class="avatar a4">소</span><div class="info"><div class="name">소율</div><div class="preview">감사합니다 :)</div></div></div>
+        </div>
+      </aside>
+      <main class="chat">
+        <header class="chat-top">
+          <span class="avatar md a1">민</span>
+          <div><div class="name">민수</div><div class="status">학생 · 접속 중</div></div>
+          <div class="tools"><span class="tool">검색 <kbd>⌘K</kbd></span><span class="tool icon">≡</span></div>
+        </header>
+        <div class="messages">
+          <div class="day-sep">5월 13일 (수)</div>
+          <div class="msg"><span class="avatar consultant">C</span><div class="body">
+            <div class="who"><b>Chloe</b><span class="time">10:55</span></div>
+            <div class="bubble">자기소개서에서 가장 신경 쓸 부분은 <span class="hl">“왜 이 학과인가”</span> 의 구체성이에요. 본인의 경험과 학과 커리큘럼이 어떻게 연결되는지를 풀어주세요.</div>
+            <div class="reactions"><span class="reaction">❤️ 2</span><span class="reaction">👍 1</span></div>
+          </div></div>
+          <div class="msg me"><span class="avatar a1">민</span><div class="body">
+            <div class="who"><b>민수</b><span class="time">10:58</span></div>
+            <div class="bubble">학과 선택 이유를 어떻게 풀어야 할지 모르겠어요. 예시 좀 주실 수 있나요?</div>
+          </div></div>
+          <div class="card">
+            <div class="card-head"><span class="kind assignment">수행평가</span><span class="title">자기소개서 1차 초안</span></div>
+            <div class="card-body">
+              <div class="text">학과 지원동기 중심으로 800자 내외 작성. 경험–커리큘럼 연결 1개 이상 포함.</div>
+              <div class="card-meta"><span>마감 <b>5월 20일 (화) 18:00</b></span><span class="status-pill progress">진행 중</span></div>
+              <div class="card-actions"><button class="btn primary">제출하기</button><button class="btn ghost">자세히</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="composer-wrap">
+          <div class="composer-bar"><span class="b">B</span><span class="b">I</span><span class="b">🔗</span><span class="b fx">fx</span></div>
+          <div class="composer focused"><span class="plus">＋</span><span class="field">메시지 입력…</span><button class="send">전송</button></div>
+        </div>
+      </main>
+      <aside class="panel">
+        <header class="panel-top"><span class="eyebrow">thread</span><span class="title">쓰레드</span><span class="close">×</span></header>
+        <div class="panel-body">
+          <div class="panel-root"><div class="msg" style="max-width:100%"><span class="avatar consultant">C</span><div class="body">
+            <div class="who"><b>Chloe</b><span class="time">10:55</span></div>
+            <div class="bubble">자기소개서에서 가장 신경 쓸 부분은 <span class="hl">“왜 이 학과인가”</span> 의 구체성이에요.</div>
+          </div></div></div>
+          <div class="reply-count">답글 2개</div>
+          <div class="replies">
+            <div class="msg"><span class="avatar a1">민</span><div class="body"><div class="who"><b>민수</b><span class="time">11:01</span></div><div class="bubble">아 이해됐어요! 제 동아리 활동이랑 엮어볼게요.</div></div></div>
+            <div class="msg"><span class="avatar consultant">C</span><div class="body"><div class="who"><b>Chloe</b><span class="time">11:03</span></div><div class="bubble">좋아요 👍 초안 올려주면 같이 다듬어요.</div></div></div>
+          </div>
+        </div>
+        <div class="panel-composer"><div class="composer"><span class="plus">＋</span><span class="field">답글…</span><button class="send">전송</button></div></div>
+      </aside>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

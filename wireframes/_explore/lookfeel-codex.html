@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>리베라입시컨설팅 채팅 화면</title>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+    @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap');
+
+    :root {
+      --brand: #2b4ed8;
+      --brand-2: #4568f0;
+      --navy: #1f2d55;
+      --navy-2: #263763;
+      --ink: #182033;
+      --ink-2: #4d5870;
+      --ink-3: #858da0;
+      --line: rgba(31, 45, 85, 0.12);
+      --line-strong: rgba(31, 45, 85, 0.18);
+      --surface-0: #f4f6fb;
+      --surface-1: #fffefa;
+      --surface-2: #f7f8fc;
+      --surface-3: #eef2f9;
+      --bubble-them: #ffffff;
+      --bubble-me: #eaf0ff;
+      --success: #25c16f;
+      --warning: #f5b443;
+      --shadow-1: 0 20px 45px rgba(31, 45, 85, 0.18);
+      --shadow-2: 0 2px 8px rgba(31, 45, 85, 0.06), 0 48px 90px rgba(31, 45, 85, 0.16);
+      --display: "DM Serif Display", "Pretendard", serif;
+      --body: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 28px;
+      color: var(--ink);
+      font-family: var(--body);
+      letter-spacing: 0;
+      background:
+        radial-gradient(circle at 18% 10%, rgba(43, 78, 216, 0.14), transparent 32%),
+        radial-gradient(circle at 76% 88%, rgba(31, 45, 85, 0.12), transparent 34%),
+        linear-gradient(135deg, #eef2f8 0%, #f9faf7 54%, #eef3fb 100%);
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .screen {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr) 360px;
+      width: 1180px;
+      height: 660px;
+      overflow: hidden;
+      background: var(--surface-1);
+      border: 1px solid rgba(31, 45, 85, 0.16);
+      border-radius: 18px;
+      box-shadow: var(--shadow-2);
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      color: rgba(255, 255, 255, 0.86);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 31%),
+        linear-gradient(165deg, var(--navy) 0%, #172346 100%);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 88px;
+      padding: 0 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-mark {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      color: #ffffff;
+      font-family: var(--display);
+      font-size: 24px;
+      line-height: 1;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 11px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .brand-mark::after {
+      position: absolute;
+      right: -3px;
+      top: 6px;
+      width: 6px;
+      height: 20px;
+      content: "";
+      background: var(--brand-2);
+      border-radius: 99px;
+      box-shadow: 0 0 18px rgba(69, 104, 240, 0.72);
+    }
+
+    .wordmark {
+      position: relative;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .wordmark::after {
+      width: 6px;
+      height: 6px;
+      margin-left: 1px;
+      content: "";
+      background: var(--brand-2);
+      border-radius: 999px;
+      transform: translateY(-12px);
+    }
+
+    .brand-sub {
+      margin-top: 3px;
+      color: rgba(255, 255, 255, 0.54);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 22px 10px;
+      color: rgba(255, 255, 255, 0.52);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .student-list {
+      display: grid;
+      gap: 6px;
+      padding: 0 12px;
+    }
+
+    .student-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 10px;
+      min-height: 64px;
+      padding: 10px 10px 10px 11px;
+      color: rgba(255, 255, 255, 0.86);
+      border-radius: 12px;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+
+    .student-row:hover {
+      background: rgba(255, 255, 255, 0.07);
+      transform: translateX(1px);
+    }
+
+    .student-row.is-active {
+      background: rgba(255, 255, 255, 0.105);
+      box-shadow: inset 3px 0 0 var(--brand-2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .avatar {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      color: var(--navy);
+      font-size: 14px;
+      font-weight: 900;
+      background: linear-gradient(145deg, #ffffff, #dfe7ff);
+      border-radius: 999px;
+      box-shadow: 0 8px 18px rgba(8, 15, 34, 0.18);
+    }
+
+    .avatar.is-consultant {
+      color: #ffffff;
+      background: linear-gradient(145deg, var(--navy), var(--brand));
+    }
+
+    .online-dot {
+      position: absolute;
+      right: 0;
+      bottom: 1px;
+      width: 10px;
+      height: 10px;
+      background: var(--success);
+      border: 2px solid var(--navy);
+      border-radius: 999px;
+    }
+
+    .student-copy {
+      min-width: 0;
+    }
+
+    .student-name {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .student-preview {
+      overflow: hidden;
+      margin-top: 4px;
+      color: rgba(255, 255, 255, 0.52);
+      font-size: 12px;
+      line-height: 1.25;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .unread-badge {
+      display: grid;
+      place-items: center;
+      min-width: 21px;
+      height: 21px;
+      padding: 0 6px;
+      color: #ffffff;
+      font-family: var(--display);
+      font-size: 13px;
+      background: var(--brand-2);
+      border-radius: 999px;
+      box-shadow: 0 0 0 0 rgba(69, 104, 240, 0.55);
+      animation: unread-pulse 2.2s ease-out infinite;
+    }
+
+    @keyframes unread-pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(69, 104, 240, 0.46);
+      }
+      74% {
+        box-shadow: 0 0 0 9px rgba(69, 104, 240, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(69, 104, 240, 0);
+      }
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 18px 22px 22px;
+      color: rgba(255, 255, 255, 0.47);
+      font-size: 12px;
+      line-height: 1.45;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .chat {
+      display: grid;
+      grid-template-rows: 72px minmax(0, 1fr) 86px;
+      min-width: 0;
+      background:
+        linear-gradient(180deg, rgba(43, 78, 216, 0.025), transparent 26%),
+        var(--surface-0);
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: rgba(255, 254, 250, 0.92);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .student-heading {
+      min-width: 0;
+    }
+
+    .student-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 19px;
+      font-weight: 850;
+      letter-spacing: 0;
+    }
+
+    .student-title span {
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .status-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 5px;
+      color: var(--ink-3);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 999px;
+      box-shadow: 0 0 0 4px rgba(37, 193, 111, 0.12);
+    }
+
+    .header-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      color: var(--ink-2);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .icon-button:hover {
+      color: var(--brand);
+      background: #ffffff;
+      border-color: rgba(43, 78, 216, 0.28);
+    }
+
+    .icon-button svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .messages {
+      min-height: 0;
+      overflow: auto;
+      padding: 20px 24px 24px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(31, 45, 85, 0.24) transparent;
+    }
+
+    .day-divider {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin: 1px 0 20px;
+      color: var(--ink-3);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .day-divider::before,
+    .day-divider::after {
+      height: 1px;
+      content: "";
+      background: linear-gradient(90deg, transparent, rgba(31, 45, 85, 0.16));
+    }
+
+    .day-divider::after {
+      background: linear-gradient(90deg, rgba(31, 45, 85, 0.16), transparent);
+    }
+
+    .message-flow {
+      position: relative;
+      display: grid;
+      gap: 14px;
+    }
+
+    .message-flow::before {
+      position: absolute;
+      left: 18px;
+      top: 34px;
+      bottom: 106px;
+      width: 1px;
+      content: "";
+      background: linear-gradient(
+        180deg,
+        rgba(43, 78, 216, 0),
+        rgba(43, 78, 216, 0.38) 16%,
+        rgba(43, 78, 216, 0.26) 74%,
+        rgba(43, 78, 216, 0)
+      );
+    }
+
+    .message-row {
+      position: relative;
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .message-row.is-student {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: end;
+      padding-left: 62px;
+    }
+
+    .timeline-node {
+      position: absolute;
+      left: 14px;
+      top: 44px;
+      z-index: 1;
+      width: 9px;
+      height: 9px;
+      background: var(--surface-0);
+      border: 2px solid rgba(43, 78, 216, 0.55);
+      border-radius: 999px;
+      box-shadow: 0 0 0 5px rgba(43, 78, 216, 0.065);
+    }
+
+    .message-card {
+      max-width: 100%;
+    }
+
+    .sender-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 6px;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .sender-line time,
+    .thread-time,
+    .meta-time {
+      color: var(--ink-3);
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .bubble {
+      position: relative;
+      padding: 14px 15px;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.68;
+      background: var(--bubble-them);
+      border: 1px solid rgba(31, 45, 85, 0.105);
+      border-radius: 15px;
+      box-shadow: 0 8px 22px rgba(31, 45, 85, 0.055);
+    }
+
+    .bubble.has-thread {
+      border-color: rgba(43, 78, 216, 0.2);
+      box-shadow: 0 10px 26px rgba(31, 45, 85, 0.07), inset 3px 0 0 rgba(43, 78, 216, 0.68);
+    }
+
+    .bubble.me {
+      width: min(100%, 358px);
+      color: #1a2850;
+      background: linear-gradient(180deg, #eef3ff, var(--bubble-me));
+      border-color: rgba(43, 78, 216, 0.16);
+    }
+
+    .reactions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 9px;
+    }
+
+    .reaction {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 24px;
+      padding: 0 8px;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 850;
+      background: var(--surface-2);
+      border: 1px solid rgba(31, 45, 85, 0.1);
+      border-radius: 999px;
+    }
+
+    .thread-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 850;
+      background: transparent;
+      border-radius: 8px;
+    }
+
+    .thread-link::before {
+      width: 18px;
+      height: 1px;
+      content: "";
+      background: rgba(43, 78, 216, 0.42);
+    }
+
+    .assignment {
+      position: relative;
+      overflow: hidden;
+      padding: 16px 17px 15px 18px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(31, 45, 85, 0.12);
+      border-left: 4px solid var(--brand);
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(31, 45, 85, 0.075);
+    }
+
+    .assignment::after {
+      position: absolute;
+      right: -20px;
+      top: -16px;
+      width: 88px;
+      height: 88px;
+      content: "";
+      background: conic-gradient(from 45deg, rgba(43, 78, 216, 0.06), rgba(43, 78, 216, 0), rgba(43, 78, 216, 0.08));
+      border-radius: 50%;
+    }
+
+    .assignment-kicker {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 9px;
+      color: var(--brand);
+      font-size: 11px;
+      font-weight: 900;
+      background: rgba(43, 78, 216, 0.08);
+      border-radius: 999px;
+    }
+
+    .assignment-title {
+      margin: 10px 0 6px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .assignment-body {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 13px;
+      line-height: 1.62;
+    }
+
+    .assignment-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      color: var(--ink-3);
+      font-size: 12px;
+      font-weight: 760;
+    }
+
+    .assignment-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 78px;
+      height: 34px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 850;
+      border-radius: 10px;
+    }
+
+    .btn-primary {
+      color: #ffffff;
+      background: var(--brand);
+      box-shadow: 0 8px 16px rgba(43, 78, 216, 0.23);
+    }
+
+    .btn-ghost {
+      color: var(--ink-2);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+
+    .composer {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: rgba(255, 254, 250, 0.96);
+      border-top: 1px solid var(--line);
+    }
+
+    .format-toolbar {
+      display: inline-flex;
+      gap: 4px;
+      padding: 5px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .tool-button {
+      display: grid;
+      place-items: center;
+      width: 27px;
+      height: 27px;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 900;
+      background: transparent;
+      border-radius: 8px;
+    }
+
+    .tool-button:hover {
+      color: var(--brand);
+      background: #ffffff;
+    }
+
+    .tool-button.is-italic {
+      font-style: italic;
+    }
+
+    .composer-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 15px;
+      color: var(--ink);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: 0;
+    }
+
+    .composer-input:focus {
+      background: #ffffff;
+      border-color: rgba(43, 78, 216, 0.38);
+      box-shadow: 0 0 0 4px rgba(43, 78, 216, 0.08);
+    }
+
+    .send-button {
+      height: 44px;
+      padding: 0 18px;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      background: var(--brand);
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(43, 78, 216, 0.24);
+    }
+
+    .thread-panel {
+      display: grid;
+      grid-template-rows: 66px minmax(0, 1fr) 76px;
+      min-width: 0;
+      background:
+        linear-gradient(180deg, rgba(31, 45, 85, 0.035), transparent 26%),
+        #fbfcff;
+      border-left: 1px solid var(--line-strong);
+    }
+
+    .thread-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .thread-title {
+      font-size: 16px;
+      font-weight: 920;
+      letter-spacing: 0;
+    }
+
+    .close-button {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      color: var(--ink-3);
+      font-size: 21px;
+      line-height: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .thread-scroll {
+      min-height: 0;
+      overflow: auto;
+      padding: 18px 20px 20px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(31, 45, 85, 0.24) transparent;
+    }
+
+    .thread-root {
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(43, 78, 216, 0.14);
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(31, 45, 85, 0.06);
+    }
+
+    .thread-sender {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 7px;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .thread-root p,
+    .reply-text {
+      margin: 0;
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.58;
+    }
+
+    .reply-divider {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 16px;
+      color: var(--ink-3);
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .reply-divider::before,
+    .reply-divider::after {
+      height: 1px;
+      content: "";
+      background: var(--line);
+    }
+
+    .reply {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .reply-avatar {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 900;
+      background: #e8eeff;
+      border-radius: 999px;
+    }
+
+    .reply-avatar.is-consultant {
+      color: #ffffff;
+      background: linear-gradient(145deg, var(--navy), var(--brand));
+    }
+
+    .reply-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      margin-bottom: 4px;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .thread-composer {
+      display: flex;
+      align-items: center;
+      padding: 14px 20px 16px;
+      background: rgba(255, 254, 250, 0.94);
+      border-top: 1px solid var(--line);
+    }
+
+    .reply-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+      color: var(--ink);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      outline: 0;
+    }
+
+    .reply-input:focus {
+      background: #ffffff;
+      border-color: rgba(43, 78, 216, 0.36);
+      box-shadow: 0 0 0 4px rgba(43, 78, 216, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <main class="screen" aria-label="리베라입시컨설팅 채팅 화면">
+    <aside class="sidebar" aria-label="담당 학생 목록">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">L</div>
+        <div>
+          <div class="wordmark">리베라</div>
+          <div class="brand-sub">입시 컨설팅</div>
+        </div>
+      </div>
+
+      <div class="section-label">
+        <span>담당 학생</span>
+        <span>4명</span>
+      </div>
+
+      <nav class="student-list" aria-label="학생 선택">
+        <button class="student-row is-active" type="button">
+          <span class="avatar">민<span class="online-dot" aria-label="접속 중"></span></span>
+          <span class="student-copy">
+            <span class="student-name">민수</span>
+            <span class="student-preview">초안 방향 확인 부탁드려요</span>
+          </span>
+        </button>
+
+        <button class="student-row" type="button">
+          <span class="avatar">예</span>
+          <span class="student-copy">
+            <span class="student-name">예진</span>
+            <span class="student-preview">면접 예상 질문 정리했어요</span>
+          </span>
+        </button>
+
+        <button class="student-row" type="button">
+          <span class="avatar">지</span>
+          <span class="student-copy">
+            <span class="student-name">지호</span>
+            <span class="student-preview">생활기록부 검토 가능할까요</span>
+          </span>
+          <span class="unread-badge">2</span>
+        </button>
+
+        <button class="student-row" type="button">
+          <span class="avatar">소</span>
+          <span class="student-copy">
+            <span class="student-name">소율</span>
+            <span class="student-preview">지원 대학 목록 다시 보냈어요</span>
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        이번 주 상담 집중 기간<br>
+        자기소개서 초안 검토 우선
+      </div>
+    </aside>
+
+    <section class="chat" aria-label="민수 학생 채팅">
+      <header class="chat-header">
+        <div class="student-heading">
+          <div class="student-title">민수 <span>학생</span></div>
+          <div class="status-line"><span class="status-dot"></span>접속 중</div>
+        </div>
+        <div class="header-tools" aria-label="채팅 도구">
+          <button class="icon-button" type="button" aria-label="검색">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+          </button>
+          <button class="icon-button" type="button" aria-label="메뉴">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16"></path>
+              <path d="M4 12h16"></path>
+              <path d="M4 17h16"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="messages" aria-label="대화 내용">
+        <div class="day-divider">5월 13일 (수)</div>
+
+        <div class="message-flow">
+          <article class="message-row">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="avatar is-consultant">C</div>
+            <div class="message-card">
+              <div class="sender-line">Chloe (컨설턴트) · <time>10:55</time></div>
+              <div class="bubble has-thread">
+                자기소개서에서 가장 신경 쓸 부분은 왜 이 학과인가 의 구체성이에요. 본인의 경험과 학과 커리큘럼이 어떻게 연결되는지를 풀어주세요.
+                <div class="reactions" aria-label="반응">
+                  <span class="reaction">❤️ 2</span>
+                  <span class="reaction">👍 1</span>
+                </div>
+                <button class="thread-link" type="button">답글 2개 보기</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="message-row is-student">
+            <div class="message-card">
+              <div class="sender-line">민수 · <time>10:58</time></div>
+              <div class="bubble me">
+                학과 선택 이유를 어떻게 풀어야 할지 모르겠어요. 예시 좀 주실 수 있나요?
+              </div>
+            </div>
+          </article>
+
+          <article class="message-row">
+            <span class="timeline-node" aria-hidden="true"></span>
+            <div class="avatar is-consultant">과</div>
+            <div class="assignment">
+              <span class="assignment-kicker">과제</span>
+              <h2 class="assignment-title">자기소개서 1차 초안</h2>
+              <p class="assignment-body">학과 지원동기 중심으로 800자 내외 작성. 경험–커리큘럼 연결 1개 이상 포함.</p>
+              <div class="assignment-meta">
+                <span>마감 <span class="meta-time">5/20</span> (화) <span class="meta-time">18:00</span></span>
+                <span>·</span>
+                <span>상태 진행 중</span>
+              </div>
+              <div class="assignment-actions">
+                <button class="btn btn-primary" type="button">제출하기</button>
+                <button class="btn btn-ghost" type="button">자세히</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <footer class="composer" aria-label="메시지 작성">
+        <div class="format-toolbar" aria-label="서식 도구">
+          <button class="tool-button" type="button" aria-label="굵게">B</button>
+          <button class="tool-button is-italic" type="button" aria-label="기울임">I</button>
+          <button class="tool-button" type="button" aria-label="링크">🔗</button>
+          <button class="tool-button" type="button" aria-label="수식">fx</button>
+        </div>
+        <input class="composer-input" type="text" placeholder="메시지를 입력하세요…" aria-label="메시지 입력">
+        <button class="send-button" type="button">전송</button>
+      </footer>
+    </section>
+
+    <aside class="thread-panel" aria-label="쓰레드">
+      <header class="thread-header">
+        <div class="thread-title">쓰레드</div>
+        <button class="close-button" type="button" aria-label="닫기">×</button>
+      </header>
+
+      <div class="thread-scroll">
+        <article class="thread-root">
+          <div class="thread-sender">Chloe (컨설턴트) · <span class="thread-time">10:55</span></div>
+          <p>자기소개서에서 가장 신경 쓸 부분은 왜 이 학과인가 의 구체성이에요. 경험과 학과 커리큘럼의 연결을 보여주세요.</p>
+        </article>
+
+        <div class="reply-divider">답글 2개</div>
+
+        <article class="reply">
+          <div class="reply-avatar">민</div>
+          <div>
+            <div class="reply-meta">민수 <span class="thread-time">11:01</span></div>
+            <p class="reply-text">아 이해됐어요! 제 동아리 활동이랑 엮어볼게요.</p>
+          </div>
+        </article>
+
+        <article class="reply">
+          <div class="reply-avatar is-consultant">C</div>
+          <div>
+            <div class="reply-meta">Chloe <span class="thread-time">11:03</span></div>
+            <p class="reply-text">좋아요 👍 초안 올려주면 같이 다듬어요.</p>
+          </div>
+        </article>
+      </div>
+
+      <footer class="thread-composer">
+        <input class="reply-input" type="text" placeholder="답글 남기기…" aria-label="답글 입력">
+      </footer>
+    </aside>
+  </main>
+</body>
+</html>

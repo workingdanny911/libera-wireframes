@@ -1,0 +1,96 @@
+/* ============================================================
+   Libera Design System — TOKENS
+   방향: P3 "Crisp SaaS" · 브랜드 로열블루 · 본문 Pretendard
+   단일 출처(source of truth). 컴포넌트는 절대 #hex / 임의 px 를
+   직접 쓰지 말고 반드시 아래 토큰(var)을 참조한다.
+   ============================================================ */
+
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+:root {
+  /* ---------- Brand (로열블루) ---------- */
+  --brand:        #2b4ed8;  /* primary · CTA · active · 링크 */
+  --brand-deep:   #2140be;  /* hover */
+  --brand-press:  #1b35a0;  /* pressed */
+  --brand-soft:   #eaeefb;  /* 연한 배경 tint (chip/active wash) */
+  --brand-tint:   #dde4fa;  /* 보더 tint */
+  --brand-ink:    #ffffff;  /* brand 위 텍스트 */
+  --logo-navy:    #1f2d55;  /* 로고 네이비 — 로그인/마케팅 등 보조 chrome */
+
+  /* ---------- Surface (중립 배경) ---------- */
+  --bg:           #f6f7f9;  /* 페이지/캔버스 바깥 */
+  --panel:        #ffffff;  /* 메인 패널·카드 */
+  --side:         #fbfcfd;  /* 사이드바·우측 패널 배경 */
+  --rail:         #0f1729;  /* 좌측 액티비티 레일 (다크) */
+  --rail-2:       #33406b;  /* 레일 내 보조(아바타 등) */
+  --hover:        #eef1f5;  /* row hover */
+
+  /* ---------- Ink (텍스트) ---------- */
+  --ink:          #131826;  /* 본문 강 */
+  --ink-2:        #4a5568;  /* 보조 */
+  --ink-3:        #8a93a3;  /* 메타 */
+  --ink-4:        #aab2bf;  /* placeholder/disabled */
+  --on-dark:      #e9ecf5;  /* rail/navy 위 텍스트 */
+  --on-dark-2:    #9aa3bd;  /* rail/navy 위 보조 */
+
+  /* ---------- Line ---------- */
+  --line:         #eef1f5;  /* 약한 디바이더 */
+  --line-2:       #e1e6ec;  /* 보더 */
+
+  /* ---------- Status ---------- */
+  --success:      #1f9d57;  --success-soft: #e6f6ed;
+  --warning:      #9a6510;  --warning-soft: #fbf1dc;
+  --danger:       #d4334a;  --danger-soft:  #fde7ea;
+
+  /* ---------- Activity kinds (도메인 객체 시그니처 색) ---------- */
+  --kind-thread:      #2b4ed8;  --kind-thread-soft:     #eaeefb;  /* 쓰레드 */
+  --kind-assignment:  #9a6510;  --kind-assignment-soft: #fbf1dc;  /* 수행평가 */
+  --kind-video:       #0f766e;  --kind-video-soft:      #e3f3f0;  /* 화상수업 */
+  --kind-material:    #5a6275;  --kind-material-soft:   #eef0f3;  /* 자료 */
+
+  /* ---------- Avatar 팔레트 (학생 구분) ---------- */
+  --av-1: linear-gradient(135deg, #4a63e6, #2b4ed8);  /* primary/active */
+  --av-2: #7a8398;
+  --av-3: #3f8fd0;
+  --av-4: #9aa0b2;
+  --av-consultant: #33406b;
+
+  /* ---------- Typography ---------- */
+  --font: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  /* 숫자(시간/마감/카운트)는 컴포넌트에서 font-variant-numeric: tabular-nums 권장 */
+
+  --fs-10: 10px;   --fs-11: 11px;   --fs-12: 12px;   --fs-13: 13px;
+  --fs-14: 14px;   --fs-15: 15px;   --fs-17: 17px;   --fs-19: 19px;
+  --fs-22: 22px;   --fs-25: 25px;
+
+  --fw-regular: 400;  --fw-medium: 500;  --fw-semibold: 600;
+  --fw-bold: 700;     --fw-extrabold: 800;
+
+  --lh-tight: 1.3;    --lh-snug: 1.5;    --lh-normal: 1.6;    --lh-relaxed: 1.72;
+
+  /* ---------- Space (4px grid) ---------- */
+  --sp-1: 4px;   --sp-2: 6px;   --sp-3: 8px;   --sp-4: 10px;
+  --sp-5: 12px;  --sp-6: 14px;  --sp-7: 16px;  --sp-8: 18px;
+  --sp-9: 20px;  --sp-10: 24px;
+
+  /* ---------- Radius ---------- */
+  --r-xs: 5px;   --r-sm: 6px;   --r-md: 7px;   --r-lg: 9px;
+  --r-xl: 12px;  --r-pill: 999px;
+
+  /* ---------- Shadow ---------- */
+  --shadow-sm:    0 1px 2px rgba(19,24,38,.04);
+  --shadow-card:  0 1px 2px rgba(19,24,38,.04), 0 6px 16px -10px rgba(19,24,38,.18);
+  --shadow-pop:   0 10px 28px -8px rgba(19,24,38,.22);
+  --shadow-frame: 0 18px 50px -28px rgba(19,24,38,.45);
+  --shadow-brand: 0 6px 16px -6px rgba(43,78,216,.6);
+
+  /* ---------- Layout ---------- */
+  --rail-w:     54px;   /* 좌측 액티비티 레일 */
+  --sidebar-w:  234px;  /* 학생 리스트 */
+  --panel-w:    356px;  /* 우측 쓰레드 패널 */
+  --topbar-h:   58px;   /* 헤더/패널 헤더 높이 */
+
+  /* ---------- Motion ---------- */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --dur-fast: .12s;   --dur: .18s;   --dur-slow: .4s;
+}

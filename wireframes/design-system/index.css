@@ -1,0 +1,7 @@
+/* ============================================================
+   Libera Design System — entry
+   와이어프레임은 이 한 줄만 link 하면 된다:
+   <link rel="stylesheet" href="../design-system/index.css">
+   ============================================================ */
+@import url("./tokens.css");
+@import url("./components.css");

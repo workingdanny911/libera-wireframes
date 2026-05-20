@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>P2 · Editorial Light</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<style>@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');</style>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#f1efe8; --panel:#fffefa; --side:#f6f4ec;
+  --ink:#1c2130; --ink-2:#585e6d; --ink-3:#8f93a1; --ink-4:#b0b4c0;
+  --line:rgba(28,33,48,.09); --line-2:rgba(28,33,48,.15);
+  --brand:#2b4ed8; --brand-deep:#2140be; --brand-soft:#eef1fd; --brand-tint:#dfe5fb;
+  --amber:#9a6510; --green:#1f9d57;
+  --serif:"Newsreader",Georgia,serif; --kserif:"Nanum Myeongjo",serif; --sans:"Pretendard",system-ui,sans-serif;
+}
+*{box-sizing:border-box;}
+body{margin:0;padding:46px 28px 110px;background:var(--paper);font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;}
+.head{max-width:1180px;margin:0 auto 24px;}
+.head .eg{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--brand);}
+.head h1{font-size:25px;margin:5px 0 8px;font-weight:800;letter-spacing:-.5px;}
+.head p{margin:0;font-size:13px;color:var(--ink-2);line-height:1.7;max-width:740px;}
+.frame{max-width:1180px;height:700px;margin:0 auto;display:grid;grid-template-columns:256px 1fr 372px;background:var(--panel);
+  border:1px solid var(--line-2);border-radius:14px;overflow:hidden;box-shadow:0 24px 60px -34px rgba(28,33,48,.4);}
+
+.sb{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;}
+.sb-brand{height:70px;padding:0 22px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);}
+.sb-brand .logo{width:34px;height:34px;border-radius:8px;background:var(--brand);color:#fff;font-family:var(--serif);font-weight:600;font-size:19px;display:flex;align-items:center;justify-content:center;}
+.sb-brand .en{font-family:var(--serif);font-size:20px;font-weight:600;line-height:1;}
+.sb-brand .ko{font-size:10px;color:var(--ink-3);margin-top:3px;letter-spacing:.4px;}
+.sb-sec{padding:20px 22px 8px;font-family:var(--serif);font-style:italic;font-size:13px;color:var(--ink-3);}
+.sb-list{padding:0 12px;flex:1;}
+.r{display:flex;align-items:center;gap:12px;padding:10px 11px;border-radius:8px;position:relative;}
+.r:hover{background:rgba(28,33,48,.04);}
+.r.on{background:rgba(43,78,216,.06);}
+.r.on::before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:3px;background:var(--brand);border-radius:0 3px 3px 0;}
+.av{width:34px;height:34px;border-radius:50%;flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;font-family:var(--kserif);}
+.av.dot::after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:var(--green);border:2.5px solid var(--side);}
+.r .nm{font-family:var(--kserif);font-size:14px;font-weight:700;color:var(--ink);}
+.r .lm{font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;}
+.meta{min-width:0;flex:1;}
+.badge{font-size:10px;font-weight:700;color:var(--brand);font-family:var(--serif);}
+.sb-me{padding:14px 18px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;}
+.sb-me .av{width:30px;height:30px;}
+.sb-me .nm{font-family:var(--kserif);font-size:13px;font-weight:700;}
+.sb-me .role{font-size:10.5px;color:var(--ink-3);}
+
+.chat{display:flex;flex-direction:column;min-width:0;background:var(--panel);}
+.top{height:70px;padding:0 28px;display:flex;align-items:center;gap:13px;border-bottom:1px solid var(--line);}
+.top .av{width:40px;height:40px;background:linear-gradient(135deg,#4a63e6,#2b4ed8);}
+.top .nm{font-family:var(--kserif);font-size:17px;font-weight:700;}
+.top .st{font-size:11.5px;color:var(--ink-3);}
+.top .tools{margin-left:auto;display:flex;gap:18px;}
+.top .tool{font-size:12.5px;color:var(--ink-2);font-family:var(--serif);}
+.canvas{flex:1;padding:26px 28px 6px;overflow:hidden;display:flex;flex-direction:column;gap:22px;}
+.day{display:flex;align-items:center;gap:16px;font-family:var(--serif);font-style:italic;font-size:12px;color:var(--ink-3);}
+.day::before,.day::after{content:"";flex:1;height:1px;background:var(--line);}
+.msg{display:flex;gap:14px;max-width:80%;}
+.msg .av{width:38px;height:38px;}
+.who{font-size:12px;color:var(--ink-3);margin-bottom:6px;}
+.who b{font-family:var(--kserif);font-weight:700;color:var(--ink);font-size:13.5px;}
+.who .role{color:var(--ink-4);}
+.who .t{font-family:var(--serif);font-size:12px;color:var(--ink-4);margin-left:6px;}
+.say{font-size:14.5px;line-height:1.85;color:#2a3042;}
+.say .hl{color:var(--brand);font-weight:600;}
+.react{margin-top:10px;font-size:12px;color:var(--ink-3);display:flex;gap:14px;font-family:var(--serif);}
+.react b{color:var(--ink-2);}
+.msg.me{margin-left:auto;flex-direction:row-reverse;text-align:right;}
+.msg.me .body{display:flex;flex-direction:column;align-items:flex-end;}
+.msg.me .say{color:#2a3042;border-top:1px solid var(--brand-tint);padding-top:10px;}
+
+.card{max-width:82%;border:1px solid var(--line-2);border-radius:6px;background:var(--panel);}
+.card .pad{padding:20px 22px;}
+.card .eg{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--brand);}
+.card .tt{font-family:var(--kserif);font-size:18px;font-weight:800;margin-top:4px;letter-spacing:-.3px;}
+.card .dv{height:1px;background:var(--line);margin:15px 0;}
+.card .bd{font-size:13.5px;color:var(--ink-2);line-height:1.75;}
+.card .mrow{display:flex;gap:22px;margin-top:14px;font-size:12.5px;color:var(--ink-3);font-family:var(--serif);}
+.card .mrow b{color:var(--ink);font-weight:600;font-family:var(--sans);}
+.card .acts{display:flex;gap:10px;margin-top:18px;}
+.btn{font-size:13px;font-weight:600;padding:10px 20px;border-radius:6px;border:1px solid transparent;font-family:var(--sans);}
+.btn.pri{background:var(--brand);color:#fff;}
+.btn.gho{background:transparent;color:var(--ink-2);border-color:var(--line-2);}
+.composer{padding:16px 26px 22px;border-top:1px solid var(--line);}
+.cbar{display:flex;gap:16px;margin-bottom:11px;font-family:var(--serif);font-size:13px;color:var(--ink-3);}
+.cbar .fx{font-style:italic;color:var(--brand);}
+.cinput{display:flex;align-items:center;gap:12px;border-bottom:1.5px solid var(--ink);padding:8px 2px;}
+.cinput .ph{flex:1;font-size:14px;color:var(--ink-4);}
+.cinput .send{font-size:13px;font-weight:600;color:#fff;background:var(--brand);border:none;padding:9px 20px;border-radius:6px;}
+
+.panel{background:var(--side);border-left:1px solid var(--line);display:flex;flex-direction:column;}
+.ptop{height:70px;padding:0 24px;display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--line);}
+.ptop .eg{font-family:var(--serif);font-style:italic;font-size:13px;color:var(--brand);}
+.ptop .tt{font-family:var(--kserif);font-size:15px;font-weight:700;}
+.ptop .x{margin-left:auto;color:var(--ink-3);font-size:18px;align-self:center;}
+.pbody{flex:1;padding:22px 24px;overflow:hidden;}
+.proot{padding-bottom:18px;border-bottom:1px solid var(--line);}
+.rcount{font-family:var(--serif);font-style:italic;font-size:12px;color:var(--ink-3);margin:16px 0 12px;}
+.preplies{display:flex;flex-direction:column;gap:18px;}
+.preplies .msg{max-width:100%;}.preplies .av{width:32px;height:32px;}
+.pcomp{padding:0 24px 22px;}
+.pcomp .cinput{border-bottom-color:var(--line-2);}
+
+.a-mn{background:linear-gradient(135deg,#4a63e6,#2b4ed8);}.a-c{background:linear-gradient(135deg,#33406b,#1d2950);}
+.a-ye{background:#7a8398;}.a-ji{background:#3f8fd0;}.a-so{background:#9aa0b2;}
+</style></head>
+<body>
+<div class="head"><div class="eg">P2 — editorial light</div><h1>전면 라이트 · 조판된 컨설팅 문서</h1>
+<p>다크 chrome 없이 ivory 페이퍼. Newsreader × 나눔명조 serif 전면, 버블 없는 평면 읽기, 넉넉한 행간·여백, 헤어라인 룰. 로열블루는 강조에만.</p></div>
+<div class="frame">
+  <aside class="sb">
+    <div class="sb-brand"><div class="logo">L</div><div><div class="en">Libera</div><div class="ko">리베라입시컨설팅</div></div></div>
+    <div class="sb-sec">담당 학생</div>
+    <div class="sb-list">
+      <div class="r on"><div class="av a-mn dot">민</div><div class="meta"><div class="nm">민수</div><div class="lm">자기소개서 작성할 때…</div></div></div>
+      <div class="r"><div class="av a-ye">예</div><div class="meta"><div class="nm">예진</div><div class="lm">네 알겠습니다!</div></div></div>
+      <div class="r"><div class="av a-ji dot">지</div><div class="meta"><div class="nm">지호</div><div class="lm">수학 풀이 다시 봤어요</div></div><div class="badge">2 NEW</div></div>
+      <div class="r"><div class="av a-so">소</div><div class="meta"><div class="nm">소율</div><div class="lm">감사합니다 :)</div></div></div>
+    </div>
+    <div class="sb-me"><div class="av a-c">C</div><div class="meta"><div class="nm">Chloe</div><div class="role">컨설턴트 · 온라인</div></div></div>
+  </aside>
+  <main class="chat">
+    <header class="top"><div class="av"></div><div><div class="nm">민수</div><div class="st">학생 · 접속 중</div></div>
+      <div class="tools"><div class="tool">검색</div><div class="tool">메뉴</div></div></header>
+    <div class="canvas">
+      <div class="day">5월 13일 수요일</div>
+      <div class="msg"><div class="av a-c">C</div><div class="body">
+        <div class="who"><b>Chloe</b> <span class="role">컨설턴트</span><span class="t">10:55</span></div>
+        <div class="say">자기소개서에서 가장 신경 쓸 부분은 <span class="hl">“왜 이 학과인가”</span> 의 구체성이에요. 본인의 경험과 학과 커리큘럼이 어떻게 연결되는지를 풀어주세요.</div>
+        <div class="react"><span>❤️ <b>2</b></span><span>👍 <b>1</b></span><span>＋ 반응</span></div></div></div>
+      <div class="msg me"><div class="av a-mn">민</div><div class="body">
+        <div class="who"><b>민수</b><span class="t">10:58</span></div>
+        <div class="say">학과 선택 이유를 어떻게 풀어야 할지 모르겠어요. 예시 좀 주실 수 있나요?</div></div></div>
+      <div class="card"><div class="pad">
+        <div class="eg">수행평가</div><div class="tt">자기소개서 1차 초안</div><div class="dv"></div>
+        <div class="bd">학과 지원동기 중심으로 800자 내외 작성. 경험–커리큘럼 연결을 1개 이상 포함하세요.</div>
+        <div class="mrow"><span>마감 <b>5/20 (화) 18:00</b></span><span>상태 <b>진행 중</b></span></div>
+        <div class="acts"><button class="btn pri">제출하기</button><button class="btn gho">자세히 보기</button></div></div></div>
+    </div>
+    <div class="composer"><div class="cbar"><span>B</span><span>I</span><span>링크</span><span class="fx">fx</span></div>
+      <div class="cinput"><div class="ph">민수에게 메시지 보내기…</div><button class="send">전송</button></div></div>
+  </main>
+  <aside class="panel">
+    <header class="ptop"><span class="eg">thread</span><span class="tt">쓰레드</span><span class="x">×</span></header>
+    <div class="pbody"><div class="proot"><div class="msg" style="max-width:100%"><div class="av a-c">C</div><div class="body">
+      <div class="who"><b>Chloe</b><span class="t">10:55</span></div>
+      <div class="say">자기소개서에서 가장 신경 쓸 부분은 <span class="hl">“왜 이 학과인가”</span> 의 구체성이에요.</div></div></div></div>
+      <div class="rcount">답글 2개</div>
+      <div class="preplies">
+        <div class="msg"><div class="av a-mn">민</div><div class="body"><div class="who"><b>민수</b><span class="t">11:01</span></div><div class="say">아 이해됐어요! 제 동아리 활동이랑 엮어볼게요.</div></div></div>
+        <div class="msg"><div class="av a-c">C</div><div class="body"><div class="who"><b>Chloe</b><span class="t">11:03</span></div><div class="say">좋아요 👍 초안 올려주면 같이 다듬어요.</div></div></div>
+      </div></div>
+    <div class="pcomp"><div class="cinput"><div class="ph">답글 남기기…</div><button class="send">전송</button></div></div>
+  </aside>
+</div></body></html>

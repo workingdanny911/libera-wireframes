@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Look & Feel 탐색 ③ — 브랜드 네이비 고정, 스타일 변형 (S1·S2·S3)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   PAGE CHROME
+============================================================ */
+* { box-sizing: border-box; }
+body { margin: 0; padding: 40px 28px 120px; background: #e9eaee; color: #1f2328;
+  font-family: "Pretendard", -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.page-head { max-width: 1180px; margin: 0 auto 8px; }
+.page-head .tag { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #2b4ed8; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .4px; }
+.page-head h1 { font-size: 24px; margin: 14px 0 6px; font-weight: 800; letter-spacing: -.4px; }
+.page-head p { margin: 0; font-size: 13px; color: #5b626c; line-height: 1.7; max-width: 820px; }
+.brandbar { max-width: 1180px; margin: 16px auto 36px; padding: 12px 16px; background: #fff; border: 1px solid #e2e4ea; border-radius: 10px; display: flex; align-items: center; gap: 18px; font-size: 12px; color: #5b626c; }
+.brandbar .chip { display: inline-flex; align-items: center; gap: 7px; font-family: "JetBrains Mono", monospace; font-size: 11px; }
+.brandbar .dot { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(0,0,0,.12); }
+.theme { max-width: 1180px; margin: 0 auto 56px; }
+.dir-head { display: flex; align-items: flex-end; gap: 16px; margin: 0 0 14px; flex-wrap: wrap; }
+.dir-head .idx { font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #fff; background: #2b4ed8; padding: 4px 9px; border-radius: 6px; }
+.dir-head .dt { font-size: 19px; font-weight: 800; letter-spacing: -.3px; }
+.dir-head .ds { font-size: 12.5px; color: #5b626c; }
+
+/* ============================================================
+   PRODUCT COMPONENTS — 토큰 구동 (동일 베이스)
+============================================================ */
+.frame { display: grid; grid-template-columns: 248px 1fr 360px; height: 660px; background: var(--panel);
+  border: 1px solid var(--line-2); border-radius: var(--r-lg); overflow: hidden; font-family: var(--font); color: var(--ink); box-shadow: var(--shadow); }
+.sb { background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; }
+.sb-brand { height: 56px; padding: 0 16px; display: flex; align-items: center; gap: 9px; border-bottom: 1px solid var(--line); font-weight: 800; font-size: 14px; font-family: var(--font-display); letter-spacing: var(--brand-ls); }
+.sb-brand .logo { width: 26px; height: 26px; border-radius: var(--r-sm); background: var(--brand); color: var(--brand-ink); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
+.sb-sec { padding: 16px 16px 6px; font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--ink-3); text-transform: uppercase; }
+.sb-list { padding: 4px 8px; flex: 1; }
+.row-item { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: var(--r-sm); margin-bottom: 2px; }
+.row-item:hover { background: var(--side-hover); }
+.row-item.active { background: var(--side-active); }
+.row-item.active .nm { color: var(--side-active-ink); font-weight: 700; }
+.row-item.active .last { color: var(--side-active-sub); }
+.av { width: 30px; height: 30px; border-radius: var(--av-r); position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 11px; font-weight: 700; }
+.av.on::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 9px; height: 9px; border-radius: 50%; background: var(--success); border: 2px solid var(--side); }
+.row-item .info { min-width: 0; flex: 1; }
+.nm { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.last { font-size: 10.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.unread { background: var(--danger); color: #fff; font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 999px; }
+.chat { display: flex; flex-direction: column; min-width: 0; background: var(--panel); }
+.chat-top { height: 56px; padding: 0 18px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 11px; }
+.chat-top .who .name { font-size: 14px; font-weight: 700; font-family: var(--font-display); }
+.chat-top .who .st { font-size: 11px; color: var(--ink-3); }
+.chat-top .tools { margin-left: auto; display: flex; gap: 7px; }
+.chat-top .tool { height: 30px; padding: 0 11px; display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: var(--r-sm); background: var(--chip-bg); }
+.messages { flex: 1; padding: 18px; overflow: hidden; display: flex; flex-direction: column; gap: var(--msg-gap, 14px); }
+.day { align-self: center; font-size: 10.5px; color: var(--ink-3); padding: 3px 12px; border-radius: 999px; background: var(--chip-bg); border: 1px solid var(--line); }
+.msg { display: flex; gap: 10px; max-width: 86%; }
+.msg.me { margin-left: auto; flex-direction: row-reverse; }
+.msg .stack { min-width: 0; }
+.msg.me .stack { display: flex; flex-direction: column; align-items: flex-end; }
+.whoname { font-size: 11px; color: var(--ink-3); margin: 0 2px 4px; font-weight: 600; }
+.whoname b { color: var(--ink-2); }
+.bubble { background: var(--bubble-them); border: var(--bubble-border); color: var(--ink); padding: 10px 13px; border-radius: var(--bubble-r); font-size: 13px; line-height: 1.6; box-shadow: var(--bubble-shadow); }
+.bubble b { color: var(--brand); font-weight: 700; }
+.msg.me .bubble { background: var(--bubble-me); border: var(--bubble-me-border); color: var(--bubble-me-ink); border-radius: var(--bubble-me-r); }
+.msg.me .bubble b { color: var(--bubble-me-ink); }
+.reactions { display: flex; gap: 5px; margin: 6px 2px 0; }
+.rx { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--chip-bg); border: 1px solid var(--line-2); color: var(--ink-2); }
+.bk { background: var(--bk-bg); border: 1px solid var(--line-2); border-left: 3px solid var(--accent); border-radius: var(--r); padding: 13px 15px; max-width: 86%; }
+.bk .bk-h { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; font-family: var(--font-display); }
+.bk .kind { font-size: 10px; font-weight: 700; letter-spacing: .5px; color: var(--accent); background: var(--accent-soft); padding: 2px 7px; border-radius: 5px; }
+.bk .bk-div { height: 1px; background: var(--line); margin: 10px 0; }
+.bk .bk-body { font-size: 12.5px; color: var(--ink-2); line-height: 1.6; }
+.bk .bk-meta { display: flex; gap: 14px; margin-top: 10px; font-size: 11px; color: var(--ink-3); }
+.bk .bk-meta b { color: var(--ink); font-weight: 600; }
+.bk .bk-act { display: flex; gap: 8px; margin-top: 13px; }
+.btn { font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: var(--btn-r); border: 1px solid transparent; font-family: var(--font); }
+.btn.pri { background: var(--brand); color: var(--brand-ink); }
+.btn.sec { background: var(--chip-bg); color: var(--ink-2); border-color: var(--line-2); }
+.composer-wrap { padding: 12px 16px 16px; border-top: 1px solid var(--line); }
+.toolbar { display: flex; gap: 4px; margin-bottom: 7px; }
+.toolbar .tb { width: 26px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--ink-3); border-radius: var(--r-sm); font-weight: 700; }
+.composer { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line-2); border-radius: var(--composer-r); padding: 7px 8px 7px 12px; background: var(--composer-bg); }
+.composer .plus { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--chip-bg); color: var(--ink-2); font-size: 15px; }
+.composer .field { flex: 1; font-size: 13px; color: var(--ink-4); }
+.composer .send { font-size: 12px; font-weight: 700; padding: 7px 15px; border-radius: var(--btn-r); border: none; background: var(--brand); color: var(--brand-ink); }
+.panel { background: var(--panel); border-left: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; }
+.panel-top { height: 56px; padding: 0 16px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; }
+.panel-top .pt-title { font-size: 13px; font-weight: 700; font-family: var(--font-display); }
+.panel-top .pt-x { margin-left: auto; color: var(--ink-3); font-size: 16px; }
+.panel-body { flex: 1; padding: 16px; overflow: hidden; display: flex; flex-direction: column; gap: 12px; }
+.panel-root { border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.reply-count { font-size: 11px; color: var(--ink-3); font-weight: 600; }
+.panel .composer { margin: 0 16px 16px; }
+
+/* ============================================================
+   공통 브랜드 토큰 (3 스타일이 색은 동일하게 공유)
+============================================================ */
+.theme {
+  --brand: #2b4ed8; --brand-ink: #ffffff; --brand-deep: #1f3bb0; --brand-soft: #e8ecfc;
+  --accent: #2b4ed8; --accent-soft: #e8ecfc;
+  --success: #15803d; --danger: #d4334a;
+}
+
+/* ============================================================
+   S1 — NAVY WORKSPACE  (sans · filled bubble)
+============================================================ */
+.theme.s1 {
+  --font: "Pretendard", system-ui, sans-serif; --font-display: "Pretendard", system-ui, sans-serif; --brand-ls: -.2px;
+  --panel: #ffffff; --side: #f8f9fb; --bg: #f4f5f8;
+  --side-hover: #eef0f4; --side-active: #2b4ed8; --side-active-ink: #ffffff; --side-active-sub: #aab2c6;
+  --ink: #1b2436; --ink-2: #545b6b; --ink-3: #8a91a0; --ink-4: #aab0bc;
+  --line: #eceef2; --line-2: #e0e3ea; --chip-bg: #f1f3f7; --bk-bg: #ffffff; --composer-bg: #ffffff;
+  --bubble-them: #f2f4f8; --bubble-border: 1px solid #eaedf3; --bubble-r: 11px; --bubble-shadow: none;
+  --bubble-me: #2b4ed8; --bubble-me-ink: #fff; --bubble-me-border: 1px solid #2b4ed8; --bubble-me-r: 11px;
+  --r-sm: 7px; --r: 9px; --r-lg: 13px; --btn-r: 8px; --composer-r: 10px; --av-r: 50%;
+  --shadow: 0 8px 30px rgba(20,30,70,.08); --shadow-pop: 0 4px 14px rgba(0,0,0,.10);
+}
+.theme.s1 .av { background: linear-gradient(135deg,#4a63e6,#2b4ed8); }
+.theme.s1 .av.s2 { background: linear-gradient(135deg,#5a6480,#3a435c); }
+.theme.s1 .av.s3 { background: linear-gradient(135deg,#3f7fb0,#3f6fe0); }
+.theme.s1 .av.s4 { background: linear-gradient(135deg,#7a8398,#5a6275); }
+
+/* ============================================================
+   S2 — NAVY EDITORIAL  (serif heading · flat reading)
+============================================================ */
+.theme.s2 {
+  --font: "IBM Plex Sans KR", system-ui, sans-serif; --font-display: "Gowun Batang", serif; --brand-ls: .2px;
+  --panel: #ffffff; --side: #f6f6f4; --bg: #f1f1ee;
+  --side-hover: #eeeeeb; --side-active: #1f3bb0; --side-active-ink: #ffffff; --side-active-sub: #a7adbf;
+  --ink: #1a1f2b; --ink-2: #555c6a; --ink-3: #8b92a1; --ink-4: #b3b8c2;
+  --line: #ededeb; --line-2: #e3e3e0; --chip-bg: #f3f3f0; --bk-bg: #ffffff; --composer-bg: #ffffff;
+  --bubble-them: transparent; --bubble-border: none; --bubble-r: 0; --bubble-shadow: none;
+  --bubble-me: transparent; --bubble-me-ink: var(--ink); --bubble-me-border: none; --bubble-me-r: 0;
+  --r-sm: 4px; --r: 4px; --r-lg: 6px; --btn-r: 4px; --composer-r: 5px; --av-r: 50%; --msg-gap: 18px;
+  --shadow: 0 1px 0 rgba(26,31,43,.04), 0 22px 46px -30px rgba(26,31,43,.5); --shadow-pop: 0 6px 18px rgba(26,31,43,.13);
+}
+.theme.s2 .bubble { padding: 2px 0 13px; border-bottom: 1px solid var(--line) !important; }
+.theme.s2 .msg.me .bubble { padding: 2px 0 13px; text-align: right; }
+.theme.s2 .bubble b { color: var(--brand); font-weight: 700; }
+.theme.s2 .whoname { font-family: var(--font-display); font-size: 12.5px; color: var(--ink-2); letter-spacing: .2px; }
+.theme.s2 .av { background: #1f3bb0; font-family: var(--font-display); }
+.theme.s2 .av.s2 { background: #5b6478; } .theme.s2 .av.s3 { background: #3f6fe0; } .theme.s2 .av.s4 { background: #7a8398; }
+.theme.s2 .kind { border-radius: 2px; letter-spacing: 1.2px; }
+
+/* ============================================================
+   S3 — NAVY PRECISE  (sans · outline bubble · tight)
+============================================================ */
+.theme.s3 {
+  --font: "Pretendard", system-ui, sans-serif; --font-display: "Pretendard", system-ui, sans-serif; --brand-ls: -.3px;
+  --panel: #ffffff; --side: #fbfcfd; --bg: #f6f7f9;
+  --side-hover: #eef1f5; --side-active: #2b4ed8; --side-active-ink: #ffffff; --side-active-sub: #a6adc0;
+  --ink: #161c28; --ink-2: #4c5566; --ink-3: #8b93a2; --ink-4: #aeb5c1;
+  --line: #eef0f4; --line-2: #e2e6ec; --chip-bg: #f3f5f8; --bk-bg: #fbfcfd; --composer-bg: #ffffff;
+  --bubble-them: transparent; --bubble-border: 1px solid #e2e6ec; --bubble-r: 7px; --bubble-shadow: none;
+  --bubble-me: #2b4ed8; --bubble-me-ink: #fff; --bubble-me-border: 1px solid #2b4ed8; --bubble-me-r: 7px;
+  --r-sm: 6px; --r: 6px; --r-lg: 10px; --btn-r: 6px; --composer-r: 8px; --av-r: 8px; --msg-gap: 11px;
+  --shadow: 0 10px 34px -14px rgba(22,28,40,.14); --shadow-pop: 0 4px 14px rgba(22,28,40,.12);
+}
+.theme.s3 .av { background: #2b4ed8; border-radius: 8px; }
+.theme.s3 .av.s2 { background: #3a435c; } .theme.s3 .av.s3 { background: #3f6fe0; } .theme.s3 .av.s4 { background: #5a6275; }
+.theme.s3 .av.on::after { border-radius: 50%; }
+.theme.s3 .kind { border-radius: 4px; }
+.theme.s3 .row-item.active { box-shadow: inset 2px 0 0 #7088f0; }
+</style>
+</head>
+<body>
+
+<div class="page-head">
+  <span class="tag">LOOK &amp; FEEL ④ · 로열블루 고정 · 스타일만 변형</span>
+  <h1>리베라 로열블루 — 같은 색, 3가지 스타일</h1>
+  <p>레퍼런스의 밝은 로열블루(<b>#2B4ED8</b>)에 고정하고, 타이포·버블 형태·라운드·밀도만 바꿔 탐색했다. 버블을 다루는 방식으로 갈랐다 — <b>채움(S1) / 평면(S2) / 아웃라인(S3)</b>.</p>
+</div>
+
+<div class="brandbar">
+  <span style="font-weight:700;color:#2b4ed8;">브랜드 팔레트</span>
+  <span class="chip"><span class="dot" style="background:#2b4ed8"></span>#2B4ED8 로열블루</span>
+  <span class="chip"><span class="dot" style="background:#1f3bb0"></span>#1F3BB0 딥</span>
+  <span class="chip"><span class="dot" style="background:#8A91A0"></span>#8A91A0 그레이</span>
+  <span class="chip"><span class="dot" style="background:#e8ecfc"></span>#E8ECFC 틴트</span>
+  <span style="color:#8a91a0;">— 세 스타일 모두 동일 색, 형태/타이포만 다름</span>
+</div>
+
+<section class="theme s1">
+  <div class="dir-head"><span class="idx">S1</span><span class="dt">Royal Workspace</span>
+    <span class="ds">sans (Pretendard) · 채운 버블 · 블루 사이드바 · 편안한 기본</span></div>
+</section>
+
+<section class="theme s2">
+  <div class="dir-head"><span class="idx">S2</span><span class="dt">Royal Editorial</span>
+    <span class="ds">serif 헤딩(고운바탕) · 버블 없는 평면 읽기 · 흰 여백 · 프리미엄 컨설팅</span></div>
+</section>
+
+<section class="theme s3">
+  <div class="dir-head"><span class="idx">S3</span><span class="dt">Royal Precise</span>
+    <span class="ds">sans · 아웃라인 버블 · 각진 아바타 · 타이트·정밀 (모던 SaaS)</span></div>
+</section>
+
+<script>
+const FRAME = `
+<div class="frame">
+  <aside class="sb">
+    <div class="sb-brand"><div class="logo">L</div>리베라</div>
+    <div class="sb-sec">담당 학생</div>
+    <div class="sb-list">
+      <div class="row-item active"><div class="av on">민</div><div class="info"><div class="nm">민수</div><div class="last">자기소개서 작성할 때…</div></div></div>
+      <div class="row-item"><div class="av s2">예</div><div class="info"><div class="nm">예진</div><div class="last">네 알겠습니다!</div></div></div>
+      <div class="row-item"><div class="av s3 on">지</div><div class="info"><div class="nm">지호</div><div class="last">수학 풀이 다시 봤어요</div></div><div class="unread">2</div></div>
+      <div class="row-item"><div class="av s4">소</div><div class="info"><div class="nm">소율</div><div class="last">감사합니다 :)</div></div></div>
+    </div>
+  </aside>
+  <main class="chat">
+    <header class="chat-top">
+      <div class="av on">민</div>
+      <div class="who"><div class="name">민수 (학생)</div><div class="st">접속 중</div></div>
+      <div class="tools"><div class="tool">🔍 검색</div><div class="tool">≡ 메뉴</div></div>
+    </header>
+    <div class="messages">
+      <div class="day">5월 13일 (수)</div>
+      <div class="msg">
+        <div class="av">C</div>
+        <div class="stack">
+          <div class="whoname"><b>Chloe (컨설턴트)</b> · 10:55</div>
+          <div class="bubble">자기소개서에서 가장 신경 쓸 부분은 <b>"왜 이 학과인가"</b> 의 구체성이에요. 본인의 경험과 학과 커리큘럼이 어떻게 연결되는지를 풀어주세요.</div>
+          <div class="reactions"><span class="rx">❤️ 2</span><span class="rx">👍 1</span></div>
+        </div>
+      </div>
+      <div class="msg me">
+        <div class="av s2">민</div>
+        <div class="stack"><div class="whoname">민수 · 10:58</div>
+          <div class="bubble">학과 선택 이유를 어떻게 풀어야 할지 모르겠어요. 예시 좀 주실 수 있나요?</div>
+        </div>
+      </div>
+      <div class="bk">
+        <div class="bk-h"><span class="kind">수행평가</span> 자기소개서 1차 초안</div>
+        <div class="bk-div"></div>
+        <div class="bk-body">학과 지원동기 중심으로 800자 내외 작성. 경험–커리큘럼 연결 1개 이상 포함.</div>
+        <div class="bk-meta"><span>마감 <b>5/20 (화) 18:00</b></span><span>상태 <b>진행 중</b></span></div>
+        <div class="bk-act"><button class="btn pri">제출하기</button><button class="btn sec">자세히</button></div>
+      </div>
+    </div>
+    <div class="composer-wrap">
+      <div class="toolbar"><span class="tb">B</span><span class="tb">I</span><span class="tb">🔗</span><span class="tb">fx</span></div>
+      <div class="composer"><div class="plus">+</div><div class="field">메시지를 입력하세요…</div><button class="send">전송</button></div>
+    </div>
+  </main>
+  <aside class="panel">
+    <header class="panel-top"><span class="pt-title">쓰레드</span><span class="pt-x">×</span></header>
+    <div class="panel-body">
+      <div class="panel-root">
+        <div class="msg"><div class="av">C</div><div class="stack">
+          <div class="whoname"><b>Chloe</b> · 10:55</div>
+          <div class="bubble">자기소개서에서 가장 신경 쓸 부분은 <b>"왜 이 학과인가"</b> 의 구체성이에요.</div>
+        </div></div>
+      </div>
+      <div class="reply-count">답글 2개</div>
+      <div class="msg"><div class="av s4">민</div><div class="stack">
+        <div class="whoname"><b>민수</b> · 11:01</div>
+        <div class="bubble">아 이해됐어요! 제 동아리 활동이랑 엮어볼게요.</div>
+      </div></div>
+      <div class="msg"><div class="av">C</div><div class="stack">
+        <div class="whoname"><b>Chloe</b> · 11:03</div>
+        <div class="bubble">좋아요 👍 초안 올려주면 같이 다듬어요.</div>
+      </div></div>
+    </div>
+    <div class="composer"><div class="plus">+</div><div class="field">답글 남기기…</div><button class="send">전송</button></div>
+  </aside>
+</div>`;
+document.querySelectorAll('.theme').forEach(sec => sec.insertAdjacentHTML('beforeend', FRAME));
+</script>
+</body>
+</html>

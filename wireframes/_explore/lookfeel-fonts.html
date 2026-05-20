@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>P3 · 한글 폰트 비교 (직접 토글)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+@import url('https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css');
+@import url('https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css');
+@import url('https://spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css');
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --side:#fbfcfd; --rail:#0f1729;
+  --ink:#131826; --ink-2:#4a5568; --ink-3:#8a93a3; --ink-4:#aab2bf;
+  --line:#eef1f5; --line-2:#e1e6ec;
+  --brand:#2b4ed8; --brand-deep:#2140be; --brand-soft:#eaeefb; --brand-tint:#dde4fa;
+  --green:#1f9d57; --amber:#9a6510; --amber-soft:#fbf1dc;
+  --sans:"Pretendard",system-ui,sans-serif; --mono:"Pretendard",system-ui,sans-serif;
+}
+*{box-sizing:border-box;}
+body{margin:0;padding:28px 28px 110px;background:var(--bg);font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;}
+
+/* font toolbar */
+.toolbar{position:sticky;top:14px;z-index:20;max-width:1180px;margin:0 auto 18px;background:#fff;border:1px solid var(--line-2);border-radius:14px;padding:14px 16px;box-shadow:0 12px 30px -18px rgba(19,24,38,.5);}
+.toolbar .lab{font-size:11.5px;color:var(--ink-3);font-weight:600;margin-bottom:10px;}
+.toolbar .lab b{color:var(--ink);} .toolbar .lab #cur{color:var(--brand);font-weight:700;}
+#fbar{display:flex;gap:8px;flex-wrap:wrap;}
+.fbtn{font-size:15px;font-weight:600;padding:9px 15px;border-radius:10px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);cursor:pointer;transition:.12s;}
+.fbtn:hover{border-color:var(--brand-tint);color:var(--brand);}
+.fbtn.on{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 6px 16px -6px rgba(43,78,216,.6);}
+#sample{max-width:1180px;margin:0 auto 22px;padding:0 4px;font-size:19px;color:var(--ink);line-height:1.5;letter-spacing:-.2px;}
+#sample .sm{font-size:13px;color:var(--ink-3);display:block;margin-top:4px;letter-spacing:0;}
+
+.frame{max-width:1180px;height:700px;margin:0 auto;display:grid;grid-template-columns:54px 234px 1fr 356px;background:var(--panel);
+  border:1px solid var(--line-2);border-radius:12px;overflow:hidden;box-shadow:0 18px 50px -28px rgba(19,24,38,.45);font-variant-numeric:tabular-nums;}
+.rail{background:var(--rail);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:6px;}
+.rail .logo{width:30px;height:30px;border-radius:8px;background:var(--brand);color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;box-shadow:0 4px 12px -2px rgba(43,78,216,.7);}
+.rail .ic{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#8b94ac;}
+.rail .ic.on{background:rgba(255,255,255,.1);color:#fff;}
+.rail .sp{flex:1;}
+.rail .me{width:30px;height:30px;border-radius:8px;background:#33406b;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.sb{background:var(--side);border-right:1px solid var(--line-2);display:flex;flex-direction:column;}
+.sb-top{height:58px;padding:0 16px;display:flex;align-items:center;border-bottom:1px solid var(--line);}
+.sb-top .tt{font-size:14px;font-weight:700;letter-spacing:-.2px;}
+.sb-top .tt small{display:block;font-size:9px;color:var(--ink-3);font-weight:500;letter-spacing:.3px;margin-top:1px;}
+.sb-sec{padding:14px 16px 6px;font-size:9.5px;font-weight:600;letter-spacing:1px;color:var(--ink-3);text-transform:uppercase;}
+.sb-list{padding:0 8px;flex:1;}
+.r{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:7px;position:relative;}
+.r:hover{background:#eef1f5;}
+.r.on{background:#fff;box-shadow:inset 0 0 0 1px var(--line-2),0 1px 2px rgba(19,24,38,.04);}
+.r.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--brand);}
+.av{width:28px;height:28px;border-radius:7px;flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;}
+.av.dot::after{content:"";position:absolute;right:-2px;bottom:-2px;width:9px;height:9px;border-radius:50%;background:var(--green);border:2px solid var(--side);}
+.r.on .av.dot::after{border-color:#fff;}
+.meta{min-width:0;flex:1;}
+.nm{font-size:12.5px;font-weight:600;}
+.lm{font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.badge{min-width:17px;height:17px;padding:0 5px;border-radius:6px;background:var(--brand);color:#fff;font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;}
+.chat{display:flex;flex-direction:column;min-width:0;background:var(--panel);}
+.top{height:58px;padding:0 18px;display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--line);}
+.top .av{width:32px;height:32px;background:linear-gradient(135deg,#4a63e6,#2b4ed8);}
+.top .nm{font-size:14px;font-weight:700;}
+.top .st{font-size:10.5px;color:var(--ink-3);}
+.top .tools{margin-left:auto;display:flex;gap:8px;align-items:center;}
+.top .k{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;border:1px solid var(--line-2);border-radius:7px;font-size:11.5px;color:var(--ink-3);}
+.top .k kbd{font-size:10px;background:var(--bg);border:1px solid var(--line-2);border-radius:4px;padding:1px 5px;color:var(--ink-2);}
+.top .ic{width:30px;height:30px;border:1px solid var(--line-2);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-2);}
+.canvas{flex:1;padding:16px 18px 6px;overflow:hidden;display:flex;flex-direction:column;gap:11px;}
+.day{align-self:center;font-size:10px;color:var(--ink-3);background:var(--bg);border:1px solid var(--line);padding:3px 10px;border-radius:6px;}
+.msg{display:flex;gap:9px;max-width:80%;}
+.msg .av{width:30px;height:30px;}
+.who{font-size:11px;color:var(--ink-3);margin-bottom:3px;}
+.who b{font-weight:700;color:var(--ink);font-size:12px;}
+.who .t{font-size:10px;color:var(--ink-4);margin-left:5px;}
+.bub{background:#f4f6f9;border:1px solid var(--line);color:#222a3a;padding:9px 12px;border-radius:8px;font-size:13px;line-height:1.6;}
+.bub .hl{color:var(--brand);font-weight:600;}
+.react{display:flex;gap:5px;margin-top:6px;}
+.rx{font-size:10.5px;color:var(--ink-2);background:#fff;border:1px solid var(--line-2);padding:2px 7px;border-radius:6px;}
+.msg.me{margin-left:auto;flex-direction:row-reverse;}
+.msg.me .body{display:flex;flex-direction:column;align-items:flex-end;}
+.msg.me .bub{background:var(--brand);border-color:var(--brand);color:#fff;}
+.card{max-width:82%;border:1px solid var(--line-2);border-radius:9px;overflow:hidden;background:var(--panel);box-shadow:0 1px 2px rgba(19,24,38,.04);}
+.card .hd{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--side);}
+.card .tag{font-size:9.5px;font-weight:600;letter-spacing:.5px;color:var(--brand);background:var(--brand-soft);border:1px solid var(--brand-tint);padding:2px 7px;border-radius:5px;}
+.card .tt{font-size:13px;font-weight:700;}
+.card .pad{padding:13px 14px;}
+.card .bd{font-size:12.5px;color:var(--ink-2);line-height:1.6;}
+.card .mrow{display:flex;gap:14px;margin-top:11px;font-size:10.5px;color:var(--ink-3);align-items:center;}
+.card .mrow b{color:var(--ink);font-weight:600;}
+.card .stat{color:var(--amber);background:var(--amber-soft);padding:2px 7px;border-radius:5px;font-weight:600;}
+.card .acts{display:flex;gap:7px;margin-top:13px;}
+.btn{font-size:12px;font-weight:600;padding:7px 14px;border-radius:7px;border:1px solid transparent;font-family:var(--sans);}
+.btn.pri{background:var(--brand);color:#fff;box-shadow:0 2px 6px -2px rgba(43,78,216,.5);}
+.btn.gho{background:#fff;color:var(--ink-2);border-color:var(--line-2);}
+.composer{padding:12px 18px 16px;border-top:1px solid var(--line);}
+.cbar{display:flex;gap:2px;margin-bottom:8px;}
+.cbar .b{width:26px;height:24px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--ink-3);border-radius:6px;font-weight:700;}
+.cbar .b.fx{color:var(--brand);background:var(--brand-soft);}
+.cinput{display:flex;align-items:center;gap:10px;border:1px solid var(--line-2);border-radius:9px;padding:7px 7px 7px 12px;background:#fff;}
+.cinput.foc{box-shadow:0 0 0 3px var(--brand-soft);border-color:var(--brand-tint);}
+.cinput .plus{width:26px;height:26px;border-radius:7px;background:var(--bg);border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;color:var(--ink-2);font-size:14px;}
+.cinput .ph{flex:1;font-size:13px;color:var(--ink-4);}
+.cinput .send{font-size:12px;font-weight:600;color:#fff;background:var(--brand);border:none;padding:7px 15px;border-radius:7px;}
+.panel{background:var(--side);border-left:1px solid var(--line-2);display:flex;flex-direction:column;}
+.ptop{height:58px;padding:0 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);background:var(--panel);}
+.ptop .eg{font-size:9.5px;color:var(--brand);letter-spacing:.5px;text-transform:uppercase;}
+.ptop .tt{font-size:13.5px;font-weight:700;}
+.ptop .x{margin-left:auto;width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:15px;}
+.pbody{flex:1;padding:14px 16px;overflow:hidden;}
+.proot{background:var(--panel);border:1px solid var(--line-2);border-radius:9px;padding:12px;}
+.rcount{font-size:10px;color:var(--ink-3);margin:13px 2px 8px;letter-spacing:.5px;}
+.preplies{position:relative;padding-left:13px;display:flex;flex-direction:column;gap:12px;}
+.preplies::before{content:"";position:absolute;left:3px;top:4px;bottom:4px;width:1.5px;background:var(--line-2);}
+.preplies .msg{max-width:100%;gap:8px;}.preplies .av{width:26px;height:26px;}
+.preplies .bub{background:var(--panel);}
+.pcomp{padding:0 16px 16px;}
+.a-mn{background:linear-gradient(135deg,#4a63e6,#2b4ed8);}.a-c{background:#33406b;}
+.a-ye{background:#7a8398;}.a-ji{background:#3f8fd0;}.a-so{background:#9aa0b2;}
+</style></head>
+<body>
+
+<div class="toolbar">
+  <div class="lab">한글 폰트 비교 · 클릭해서 실시간으로 바꿔보기 — 현재: <span id="cur">Pretendard</span></div>
+  <div id="fbar"></div>
+</div>
+<div id="sample">리베라입시컨설팅 · 자기소개서 1차 초안
+  <span class="sm">마감 5월 20일 (화) 18:00 · 진행 중 · 답글 2개 · Libera Consulting · 0123456789</span>
+</div>
+
+<div class="frame">
+  <nav class="rail"><div class="logo">L</div>
+    <div class="ic on">💬</div><div class="ic">📋</div><div class="ic">🎥</div><div class="ic">📂</div>
+    <div class="sp"></div><div class="me">C</div></nav>
+  <aside class="sb">
+    <div class="sb-top"><div class="tt">담당 학생<small>4명 · 2명 온라인</small></div></div>
+    <div class="sb-sec">메시지</div>
+    <div class="sb-list">
+      <div class="r on"><div class="av a-mn dot">민</div><div class="meta"><div class="nm">민수</div><div class="lm">자기소개서 작성할 때…</div></div></div>
+      <div class="r"><div class="av a-ye">예</div><div class="meta"><div class="nm">예진</div><div class="lm">네 알겠습니다!</div></div></div>
+      <div class="r"><div class="av a-ji dot">지</div><div class="meta"><div class="nm">지호</div><div class="lm">수학 풀이 다시 봤어요</div></div><div class="badge">2</div></div>
+      <div class="r"><div class="av a-so">소</div><div class="meta"><div class="nm">소율</div><div class="lm">감사합니다 :)</div></div></div>
+    </div>
+  </aside>
+  <main class="chat">
+    <header class="top"><div class="av"></div><div><div class="nm">민수</div><div class="st">학생 · 접속 중</div></div>
+      <div class="tools"><div class="k">검색 <kbd>⌘K</kbd></div><div class="ic">≡</div></div></header>
+    <div class="canvas">
+      <div class="day">5월 13일 (수)</div>
+      <div class="msg"><div class="av a-c">C</div><div class="body">
+        <div class="who"><b>Chloe</b><span class="t">10:55</span></div>
+        <div class="bub">자기소개서에서 가장 신경 쓸 부분은 <span class="hl">“왜 이 학과인가”</span> 의 구체성이에요. 본인의 경험과 학과 커리큘럼이 어떻게 연결되는지를 풀어주세요.</div>
+        <div class="react"><span class="rx">❤️ 2</span><span class="rx">👍 1</span></div></div></div>
+      <div class="msg me"><div class="av a-mn">민</div><div class="body">
+        <div class="who"><b>민수</b><span class="t">10:58</span></div>
+        <div class="bub">학과 선택 이유를 어떻게 풀어야 할지 모르겠어요. 예시 좀 주실 수 있나요?</div></div></div>
+      <div class="card">
+        <div class="hd"><span class="tag">수행평가</span><span class="tt">자기소개서 1차 초안</span></div>
+        <div class="pad"><div class="bd">학과 지원동기 중심으로 800자 내외 작성. 경험–커리큘럼 연결 1개 이상 포함.</div>
+        <div class="mrow"><span>마감 <b>5월 20일 (화) 18:00</b></span><span class="stat">진행 중</span></div>
+        <div class="acts"><button class="btn pri">제출하기</button><button class="btn gho">자세히</button></div></div></div>
+    </div>
+    <div class="composer"><div class="cbar"><span class="b">B</span><span class="b">I</span><span class="b">🔗</span><span class="b fx">fx</span></div>
+      <div class="cinput foc"><div class="plus">＋</div><div class="ph">메시지 입력…</div><button class="send">전송</button></div></div>
+  </main>
+  <aside class="panel">
+    <header class="ptop"><span class="eg">thread</span><span class="tt">쓰레드</span><span class="x">×</span></header>
+    <div class="pbody"><div class="proot"><div class="msg" style="max-width:100%"><div class="av a-c">C</div><div class="body">
+      <div class="who"><b>Chloe</b><span class="t">10:55</span></div>
+      <div class="bub">자기소개서에서 가장 신경 쓸 부분은 <span class="hl">“왜 이 학과인가”</span> 의 구체성이에요.</div></div></div></div>
+      <div class="rcount">답글 2개</div>
+      <div class="preplies">
+        <div class="msg"><div class="av a-mn">민</div><div class="body"><div class="who"><b>민수</b><span class="t">11:01</span></div><div class="bub">아 이해됐어요! 제 동아리 활동이랑 엮어볼게요.</div></div></div>
+        <div class="msg"><div class="av a-c">C</div><div class="body"><div class="who"><b>Chloe</b><span class="t">11:03</span></div><div class="bub">좋아요 👍 초안 올려주면 같이 다듬어요.</div></div></div>
+      </div></div>
+    <div class="pcomp"><div class="cinput"><div class="plus">＋</div><div class="ph">답글…</div><button class="send">전송</button></div></div>
+  </aside>
+</div>
+
+<script>
+const FONTS = [
+  { key:"pretendard", label:"Pretendard",          stack:'"Pretendard", system-ui, sans-serif' },
+  { key:"wanted",     label:"Wanted Sans",          stack:'"Wanted Sans Variable", system-ui, sans-serif' },
+  { key:"suit",       label:"SUIT",                 stack:'"SUIT Variable", system-ui, sans-serif' },
+  { key:"plex",       label:"IBM Plex Sans KR",     stack:'"IBM Plex Sans KR", system-ui, sans-serif' },
+  { key:"noto",       label:"Noto Sans KR (본고딕)", stack:'"Noto Sans KR", system-ui, sans-serif' },
+  { key:"spoqa",      label:"Spoqa Han Sans Neo",   stack:'"Spoqa Han Sans Neo", system-ui, sans-serif' },
+];
+const frame = document.querySelector(".frame");
+const sample = document.getElementById("sample");
+const cur = document.getElementById("cur");
+const bar = document.getElementById("fbar");
+function setFont(f){
+  frame.style.setProperty("--sans", f.stack);
+  frame.style.setProperty("--mono", f.stack);
+  frame.style.fontFamily = f.stack;   /* 상속으로 자식 전체에 적용 */
+  sample.style.fontFamily = f.stack;
+  cur.textContent = f.label; cur.style.fontFamily = f.stack;
+  document.querySelectorAll(".fbtn").forEach(b => b.classList.toggle("on", b.dataset.k === f.key));
+}
+FONTS.forEach(f => {
+  const b = document.createElement("button");
+  b.className = "fbtn"; b.dataset.k = f.key; b.textContent = f.label;
+  b.style.fontFamily = f.stack; b.onclick = () => setFont(f);
+  bar.appendChild(b);
+});
+setFont(FONTS[0]);
+</script>
+</body>
+</html>
